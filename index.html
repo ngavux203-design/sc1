@@ -1,0 +1,3392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiếng Hàn Sơ Cấp 1 — Luyện tập 7 Dạng Bài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #1E293B;
+      --muted: #64748B;
+      --blue: #2563EB;
+      --blue-dark: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --green: #10B981;
+      --green-dark: #059669;
+      --green-soft: #ECFDF5;
+      --green-border: #A7F3D0;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --rose-border: #FECDD3;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --kb-left: #FFF1E0;
+      --kb-right: #E0F2FE;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .kr {
+      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    }
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mobile-menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .mobile-title-wrap { min-width: 0; flex: 1; }
+    .mobile-title { font-size: 14px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mobile-sub { font-size: 11px; font-weight: 600; color: var(--blue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mobile-speed {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 45;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 312px;
+      flex-shrink: 0;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+    }
+    .sb-top {
+      padding: 16px;
+      border-bottom: 1px solid #F1F5F9;
+      background: linear-gradient(145deg, #EFF6FF 0%, #ECFDF5 100%);
+      flex-shrink: 0;
+    }
+    .sb-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sb-title { font-size: 16px; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .sb-subtitle { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+    .sb-close-btn {
+      display: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      align-items: center;
+      justify-content: center;
+    }
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--green-border);
+      color: var(--green-dark);
+    }
+    .save-pill.saving {
+      border-color: var(--blue-border);
+      color: var(--blue-dark);
+    }
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--green);
+      display: inline-block;
+    }
+    .save-pill.saving .save-dot {
+      background: var(--blue);
+      animation: pulse 0.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    /* 2x2 Stat Grid */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .stat-card.clickable { cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+    .stat-card.clickable:hover { background: var(--rose-soft); border-color: var(--rose-border); }
+    .stat-label { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+    .stat-value { font-size: 14px; font-weight: 800; margin-top: 2px; }
+    .stat-value.blue { color: var(--blue-dark); }
+    .stat-value.green { color: var(--green-dark); }
+    .stat-value.amber { color: var(--amber); }
+    .stat-value.rose { color: var(--rose); }
+    .stat-denom { font-size: 11px; font-weight: 500; color: #94A3B8; }
+
+    /* Speed Box */
+    .sb-speed-wrap {
+      padding: 10px 12px 6px;
+      flex-shrink: 0;
+    }
+    .speed-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .speed-label { font-size: 12px; font-weight: 700; color: #475569; }
+    .speed-btns { display: flex; gap: 4px; }
+    .speed-btn {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: #475569;
+      transition: all 0.15s;
+    }
+    .speed-btn:hover { background: var(--blue-soft); color: var(--blue-dark); }
+    .speed-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Lesson List */
+    .sb-lessons {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 12px 16px;
+    }
+    .sb-section-label {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 8px 4px 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94A3B8;
+      z-index: 2;
+    }
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .lesson-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: #FFFFFF;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .lesson-item:hover { background: #F8FAFC; border-color: #E2E8F0; }
+    .lesson-item.active {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue-dark);
+      font-weight: 700;
+    }
+    .lesson-name {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .progress-ring-svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .progress-ring-arc {
+      transition: stroke-dashoffset 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Main Workspace */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      padding: 20px 24px 48px;
+      max-width: 1040px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .workspace-header {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .wh-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wh-title-group { flex: 1; min-width: 220px; }
+    .wh-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .wh-title { font-size: 20px; font-weight: 800; color: var(--text); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .badge-green { background: var(--green-soft); color: var(--green-dark); border: 1px solid var(--green-border); }
+    .badge-green-solid { background: var(--green); color: #FFFFFF; }
+    .badge-blue { background: var(--blue-soft); color: var(--blue-dark); border: 1px solid var(--blue-border); }
+    .badge-gray { background: #F1F5F9; color: var(--muted); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+
+    .bar-track {
+      width: 100%;
+      max-width: 440px;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--green) 100%);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .wh-divider {
+      border-top: 1px solid #F1F5F9;
+      padding-top: 10px;
+    }
+
+    /* 7 Module Horizontal Tabs */
+    .mod-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .mod-tab {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      color: #475569;
+      transition: all 0.15s;
+    }
+    .mod-tab:hover { background: var(--blue-soft); color: var(--blue-dark); border-color: var(--blue-border); }
+    .mod-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 9px; }
+    .btn-lg { padding: 11px 20px; font-size: 13.5px; border-radius: 13px; }
+    .btn-blue { background: var(--blue); color: #FFFFFF; box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25); }
+    .btn-blue:hover { background: var(--blue-dark); }
+    .btn-green { background: var(--green-dark); color: #FFFFFF; box-shadow: 0 1px 3px rgba(5, 150, 105, 0.25); }
+    .btn-green:hover { background: #047857; }
+    .btn-rose { background: var(--rose); color: #FFFFFF; }
+    .btn-rose:hover { background: #BE123C; }
+    .btn-gray { background: #F1F5F9; color: #334155; border: 1px solid var(--border); }
+    .btn-gray:hover { background: #E2E8F0; }
+    .btn-white { background: #FFFFFF; color: #334155; border: 1px solid var(--border); }
+    .btn-white:hover { background: var(--blue-soft); border-color: var(--blue-border); color: var(--blue-dark); }
+    .btn-amber { background: var(--amber-soft); color: #B45309; border: 1px solid var(--amber-border); }
+    .btn-amber:hover { background: #FEF3C7; }
+
+    .text-input, .text-area {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .text-input:focus, .text-area:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    /* Spacing helpers */
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .between { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-m1 { display: grid; grid-template-columns: 7fr 5fr; gap: 16px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+
+    /* Sub-tabs & Filter Chips */
+    .pill-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 13px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+    }
+    .filter-chip {
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #F1F5F9;
+      color: #475569;
+      transition: all 0.15s;
+    }
+    .filter-chip:hover { background: var(--blue-soft); color: var(--blue-dark); }
+    .filter-chip.active { background: var(--blue); color: #FFFFFF; }
+
+    /* Flashcard 3D */
+    .perspective { perspective: 1000px; cursor: pointer; }
+    .flip-inner {
+      position: relative;
+      min-height: 215px;
+      transition: transform 0.5s;
+      transform-style: preserve-3d;
+    }
+    .flip-inner.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 24px 18px;
+      min-height: 215px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .flip-front {
+      background: linear-gradient(155deg, #EFF6FF 0%, #FFFFFF 100%);
+      border: 2px solid #DBEAFE;
+    }
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, #ECFDF5 0%, #FFFFFF 100%);
+      border: 2px solid #A7F3D0;
+    }
+    .fc-word { font-size: 34px; font-weight: 800; color: var(--text); margin-bottom: 14px; }
+    .fc-meaning { font-size: 22px; font-weight: 800; color: var(--green-dark); margin-bottom: 8px; }
+    .fc-note {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      background: #FFFFFF;
+      border: 1px solid var(--green-border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin-top: 4px;
+    }
+
+    /* Word List Item */
+    .word-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid #F1F5F9;
+      background: #F8FAFC;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .word-row:hover { border-color: #CBD5E1; background: #FFFFFF; }
+    .word-row.active { background: var(--blue-soft); border-color: #93C5FD; }
+    .word-list-scroll { max-height: 315px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+
+    /* Matching Game */
+    .match-btn {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .match-btn:hover:not(:disabled) { border-color: #93C5FD; background: var(--blue-soft); }
+    .match-btn.selected { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+    .match-btn.matched { background: var(--green-soft); border-color: var(--green-border); color: var(--green-dark); opacity: 0.7; }
+
+    /* Shadowing */
+    .blind-blur { filter: blur(7px); user-select: none; transition: filter 0.2s; cursor: pointer; }
+    .blind-blur.revealed { filter: blur(0); }
+    .sh-line {
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+    .sh-line.speaking {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Feedback Boxes */
+    .feedback-ok {
+      padding: 14px;
+      border-radius: 13px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: #065F46;
+      font-size: 13px;
+    }
+    .feedback-err {
+      padding: 14px;
+      border-radius: 13px;
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: #9F1239;
+      font-size: 13px;
+    }
+    .feedback-warn {
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #92400E;
+      font-size: 13px;
+    }
+    .diff-wrong {
+      background: #FFE4E6;
+      color: #BE123C;
+      font-weight: 800;
+      padding: 0 3px;
+      border-radius: 4px;
+      text-decoration: underline;
+    }
+    .diff-ok { color: var(--green-dark); font-weight: 800; }
+
+    /* IME Toolbar & Visual 2-Beolsik Keyboard */
+    .ime-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #EFF6FF 0%, #ECFDF5 100%);
+      border: 1px solid var(--blue-border);
+      margin-bottom: 10px;
+    }
+    .ime-bar.compact {
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+    .ime-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: #475569;
+      transition: all 0.15s;
+    }
+    .ime-toggle.on {
+      background: var(--green-dark);
+      border-color: #047857;
+      color: #FFFFFF;
+    }
+    .ime-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #94A3B8;
+    }
+    .ime-toggle.on .ime-dot { background: #A7F3D0; }
+
+    .kb-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .kb-zone-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+    .kb-board {
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #F8FAFC;
+    }
+    .kb-row {
+      display: flex;
+      width: 100%;
+    }
+    .kb-row + .kb-row {
+      border-top: 1px solid rgba(255, 255, 255, 0.75);
+    }
+    .kb-zone-left {
+      background: var(--kb-left);
+      border-right: 2px dashed #38BDF8;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      padding: 6px 7px;
+    }
+    .kb-zone-right {
+      background: var(--kb-right);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 5px;
+      padding: 6px 7px;
+    }
+    .kb-row-0 .kb-zone-left { flex: 5; padding-left: 8px; }
+    .kb-row-0 .kb-zone-right { flex: 5; padding-right: 8px; }
+    .kb-row-1 .kb-zone-left { flex: 5.45; padding-left: 4.5%; }
+    .kb-row-1 .kb-zone-right { flex: 4.55; padding-right: 4%; }
+    .kb-row-2 .kb-zone-left { flex: 4.9; padding-left: 9%; }
+    .kb-row-2 .kb-zone-right { flex: 5.1; padding-right: 2%; }
+
+    .keycap {
+      position: relative;
+      flex: 1;
+      min-width: 26px;
+      max-width: 58px;
+      height: 52px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1.5px solid #CBD5E1;
+      box-shadow: 0 3px 0 #94A3B8, 0 4px 6px rgba(15, 23, 42, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4px 6px;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.08s ease, border-color 0.08s ease;
+    }
+    .keycap:hover {
+      border-color: #60A5FA;
+      background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+    }
+    .keycap:active, .keycap.kb-pressed {
+      transform: translateY(2.5px);
+      box-shadow: 0 0.5px 0 #64748B;
+      border-color: var(--blue);
+      background: linear-gradient(180deg, #DBEAFE 0%, #BFDBFE 100%);
+    }
+    .keycap-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      width: 100%;
+      line-height: 1;
+    }
+    .key-en {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94A3B8;
+    }
+    .key-shift {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--blue);
+      transition: transform 0.1s ease;
+    }
+    .key-base {
+      width: 100%;
+      text-align: right;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1;
+      color: #DC2626;
+      transition: opacity 0.1s ease, transform 0.1s ease;
+    }
+    .kb-shift-on .key-shift {
+      transform: scale(1.22);
+      color: #1D4ED8;
+    }
+    .kb-shift-on .key-base.has-shift {
+      opacity: 0.32;
+      transform: scale(0.9);
+    }
+
+    .kb-func-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .kb-func-btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1.5px solid #CBD5E1;
+      box-shadow: 0 3px 0 #94A3B8;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+    .kb-func-btn:active, .kb-func-btn.kb-pressed {
+      transform: translateY(2.5px);
+      box-shadow: 0 0.5px 0 #64748B;
+    }
+    .kb-func-btn.shift-active {
+      background: var(--blue);
+      border-color: var(--blue-dark);
+      box-shadow: 0 1px 0 #1E3A8A;
+      color: #FFFFFF;
+    }
+    .kb-func-btn.space-btn { flex: 1; min-width: 110px; max-width: 240px; }
+    .kb-func-btn.bksp-btn {
+      background: linear-gradient(180deg, #FFF1F2 0%, #FFE4E6 100%);
+      border-color: #FDA4AF;
+      box-shadow: 0 3px 0 #FB7185;
+      color: #BE123C;
+    }
+    .kb-func-btn.enter-btn {
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      border-color: #047857;
+      box-shadow: 0 3px 0 #065F46;
+      color: #FFFFFF;
+    }
+
+    .kb-legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+      font-size: 11.5px;
+    }
+    .kb-leg-box {
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .kb-leg-left { background: rgba(255, 241, 224, 0.75); border: 1px solid #FDE68A; }
+    .kb-leg-right { background: rgba(224, 242, 254, 0.75); border: 1px solid #BAE6FD; }
+    .kb-leg-title { font-weight: 800; margin-bottom: 4px; }
+    .kb-leg-items { display: flex; flex-wrap: wrap; gap: 6px 12px; color: #334155; font-weight: 600; }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      padding: 10px 15px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: #1E293B;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.success { background: var(--green-dark); }
+    .toast.warn { background: var(--amber); }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .app-shell { flex-direction: column; }
+      .mobile-header { display: flex; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        box-shadow: 8px 0 28px rgba(15, 23, 42, 0.16);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sb-close-btn { display: inline-flex; }
+      .main-area { padding: 14px 12px 36px; }
+      .grid-m1 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .kb-legend { grid-template-columns: 1fr; }
+      .kb-wrap { padding: 10px 8px; }
+      .kb-zone-left, .kb-zone-right { gap: 3px; padding: 5px 4px; }
+      .keycap { height: 44px; padding: 3px 3px; border-radius: 7px; }
+      .key-en { font-size: 8.5px; }
+      .key-shift { font-size: 9.5px; }
+      .key-base { font-size: 13.5px; }
+      .fc-word { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast-container" class="toast-wrap"></div>
+
+  <div class="app-shell">
+    <!-- Mobile Top Bar -->
+    <header class="mobile-header">
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Mở danh sách bài học">☰</button>
+      <div class="mobile-title-wrap">
+        <div class="mobile-title">Tiếng Hàn Sơ Cấp 1</div>
+        <div id="mobile-subtitle" class="mobile-sub">Bài 1 (0%) · Giới thiệu</div>
+      </div>
+      <select id="mobile-speed" class="mobile-speed" aria-label="Tốc độ đọc">
+        <option value="0.7">0.7x</option>
+        <option value="0.85" selected>0.85x</option>
+        <option value="1">1.0x</option>
+      </select>
+    </header>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- LEFT SIDEBAR (EXACTLY 4 CLEAN BLOCKS) -->
+    <aside id="sidebar" class="sidebar">
+      <!-- Block 1 & 2: Header + 2x2 Stats -->
+      <div class="sb-top">
+        <div class="sb-header-row">
+          <div>
+            <h1 class="sb-title">Tiếng Hàn Sơ Cấp 1</h1>
+            <p class="sb-subtitle">15 Bài · 433 Từ · 45 Ngữ pháp</p>
+            <div id="save-status-pill" class="save-pill" title="Tiến độ được tự động lưu ngầm">
+              <span class="save-dot"></span>
+              <span id="save-status-text">Đã tự động lưu</span>
+            </div>
+          </div>
+          <button type="button" id="close-sidebar-btn" class="sb-close-btn" aria-label="Đóng menu">✕</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label">Từ đã thuộc</div>
+            <div class="stat-value blue"><span id="stat-vocab">0</span><span class="stat-denom">/433</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Câu tủ đã chốt</div>
+            <div class="stat-value green"><span id="stat-grammar">0</span><span class="stat-denom">/45</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Chuỗi ngày</div>
+            <div class="stat-value amber">🔥 <span id="stat-streak">1</span> ngày</div>
+          </div>
+          <div id="stat-errors-card" class="stat-card clickable" title="Bấm để luyện ngay Sổ lỗi 24h ở Dạng 4">
+            <div class="stat-label">Sổ lỗi 24h</div>
+            <div class="stat-value rose">🎯 <span id="stat-errors">0</span> từ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 3: Korean Voice Speed -->
+      <div class="sb-speed-wrap">
+        <div class="speed-box">
+          <span class="speed-label">🔊 Giọng Hàn (ko-KR)</span>
+          <div class="speed-btns" id="speed-btns">
+            <button type="button" class="speed-btn" data-speed="0.7">0.7x</button>
+            <button type="button" class="speed-btn active" data-speed="0.85">0.85x</button>
+            <button type="button" class="speed-btn" data-speed="1">1.0x</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 4: 15 Lessons Vertical Menu with Auto SVG Progress Ring -->
+      <div class="sb-lessons">
+        <div class="sb-section-label">Danh sách 15 bài học</div>
+        <nav id="lesson-menu" class="lesson-list"></nav>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN WORKSPACE -->
+    <main class="main-area">
+      <section class="card workspace-header">
+        <div class="wh-top">
+          <div class="wh-title-group">
+            <div class="wh-title-line">
+              <h2 id="header-title" class="wh-title">Bài 1: Giới thiệu</h2>
+              <span id="header-pct-badge" class="badge badge-green">0%</span>
+              <span id="header-items-badge" class="badge badge-blue">0/33 mục</span>
+            </div>
+            <div class="bar-track">
+              <div id="header-progress-bar" class="bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wh-divider">
+          <div id="module-tabs" class="mod-tabs"></div>
+        </div>
+      </section>
+
+      <div id="app-content" class="stack"></div>
+    </main>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================================
+     1. COMPACT CURRICULUM DATA (15 LESSONS · 433 WORDS · 45 GRAMMARS)
+     ========================================================================== */
+  const RAW_LESSONS = [
+    {
+      id: 1, title: 'Giới thiệu',
+      words: '안녕하세요^Xin chào (lịch sự)^|안녕하십니까^Xin chào (trang trọng)^[안녕하심니까] (ㅂ+ㄴ→ㅁ)|이름^Tên^Nối âm: 이름이 [이르미]|저^Tôi (khiêm nhường)^|나^Tôi, mình (thân mật)^|제^Của tôi (저+의)^|씨^Anh/chị/bạn (gọi tên)^Âm căng ㅆ|사람^Người^Nối âm: 사람이 [사라미]|한국^Hàn Quốc^Gốc 국 (Quốc)|베트남^Việt Nam^Nguyên âm ㅔ|중국^Trung Quốc^Gốc 국 (Quốc)|일본^Nhật Bản^|미국^Mỹ^Gốc 국 (Quốc)|말레이시아^Malaysia^|호주^Úc^|학생^Học sinh^[학쌩] (Căng âm)|대학생^Sinh viên đại học^[대학쌩] (Căng âm)|대학교^Trường đại học^[대학꾜] (Căng âm)|회사원^Nhân viên công ty^Gốc 원 (Viên)|은행원^Nhân viên ngân hàng^Gốc 원 (Viên)|의사^Bác sĩ^|선생님^Giáo viên^Gốc 생 (Sinh)|한국어^Tiếng Hàn^[한구거] (Nối âm)|베트남어^Tiếng Việt^[베트나머] (Nối âm)|한국어과^Khoa tiếng Hàn^[한구거과]|만나다^Gặp gỡ^|반갑다^Vui mừng (khi gặp)^[반갑따] (Căng âm)|만나서 반갑습니다^Rất vui được gặp bạn^[반갑씀니다]|네^Vâng, dạ^Nguyên âm ㅔ|아니요^Không^',
+      grammars: 'N + 입니다 / 입니까?^Đuôi câu trần thuật / nghi vấn trang trọng ("Là...")^저는 회사원입니다.^Tôi là nhân viên công ty.|Quốc gia + 사람^Nói quốc tịch ("Người nước...")^저는 베트남 사람입니다.^Tôi là người Việt Nam.|N + 은 / 는^Tiểu từ chủ đề (có patchim +은, không patchim +는)^제 이름은 민수입니다.^Tên của tôi là Minsu.',
+      dialogue: '박준영^안녕하세요? 저는 박준영입니다.^Xin chào? Tôi là Park Jun-young.|흐엉^안녕하세요? 제 이름은 흐엉입니다.^Xin chào? Tên tôi là Hương.|박준영^흐엉 씨는 베트남 사람입니까?^Chị Hương là người Việt Nam phải không?|흐엉^네, 베트남 사람입니다. 만나서 반갑습니다.^Vâng, tôi là người Việt Nam. Rất vui được gặp anh.',
+      reading: '안녕하십니까? 저는 베트남 사람입니다.^Xin chào? Tôi là người Việt Nam.|제 이름은 란입니다.^Tên tôi là Lan.|저는 대학교 한국어과 학생입니다.^Tôi là sinh viên khoa tiếng Hàn của trường đại học.|만나서 반갑습니다.^Rất vui được gặp mọi người.',
+      drillA: { tpl: '저는 [ ___ ]입니다.', items: '회사원^저는 회사원입니다.|한국 사람^저는 한국 사람입니다.|대학생^저는 대학생입니다.' }
+    },
+    {
+      id: 2, title: 'Trường học',
+      words: '학교^Trường học^[학꾜] (Căng âm)|도서관^Thư viện^|학생식당^Nhà ăn sinh viên^[학쌩식땅]|식당^Nhà ăn, nhà hàng^[식땅] (Căng âm)|교실^Phòng học^Gốc 실 (Thất)|강의실^Giảng đường^[강이실]|휴게실^Phòng nghỉ^Nguyên âm ㅔ|랩실^Phòng lab^|어학실^Phòng ngoại ngữ^Gốc 학 (Học)|동아리방^Phòng câu lạc bộ^Gốc 방 (Phòng)|사무실^Văn phòng^Gốc 실 (Thất)|화장실^Nhà vệ sinh^Gốc 실 (Thất)|세미나실^Phòng hội thảo^Nguyên âm ㅔ|병원^Bệnh viện^Gốc 원 (Viện)|은행^Ngân hàng^|백화점^Trung tâm thương mại^[배콰점] (Bật hơi)|약국^Hiệu thuốc^[약꾹] (Căng âm)|가게^Cửa hàng^Nguyên âm ㅔ|여기^Ở đây^|거기^Ở đó^|저기^Ở kia^|책상^Bàn học^[책쌍] (Căng âm)|의자^Ghế^|칠판^Bảng đen^|문^Cửa^|창문^Cửa sổ^|시계^Đồng hồ^[시게]|가방^Cặp sách, túi^|컴퓨터^Máy tính^|책^Sách^|공책^Vở ghi chép^Gốc 공',
+      grammars: '여기/거기/저기 & 이것/그것/저것^Chỉ vị trí (đây/đó/kia) và đồ vật (cái này/đó/kia)^여기는 사무실입니다. 이것은 노트북입니다.^Đây là văn phòng. Cái này là laptop.|N(địa điểm) + 에 있습니다/없습니다^Diễn tả sự tồn tại ("Có / Không có ở...")^사무실에 커피가 있습니다.^Ở văn phòng có cà phê.|N + 이/가 아닙니다^Phủ định danh từ ("Không phải là...")^저는 한국 사람이 아닙니다.^Tôi không phải là người Hàn Quốc.',
+      dialogue: '유나^여기가 어디입니까?^Đây là đâu vậy ạ?|남^여기는 도서관입니다.^Đây là thư viện.|유나^도서관에 컴퓨터가 있습니까?^Ở thư viện có máy tính không?|남^네, 컴퓨터가 있습니다. 그런데 시계는 없습니다.^Vâng, có máy tính. Nhưng đồng hồ thì không có.',
+      reading: '여기는 우리 학교입니다.^Đây là trường học của chúng tôi.|학교에 도서관과 학생식당이 있습니다.^Ở trường có thư viện và nhà ăn sinh viên.|강의실에 책상과 의자가 있습니다.^Trong giảng đường có bàn học và ghế.|칠판도 있습니다.^Cũng có cả bảng đen nữa.',
+      drillA: { tpl: '교실에 [ ___ ] 있습니다.', items: '책상^교실에 책상이 있습니다.|의자^교실에 의자가 있습니다.|컴퓨터^교실에 컴퓨터가 있습니다.' }
+    },
+    {
+      id: 3, title: 'Sinh hoạt hàng ngày',
+      words: '가다^Đi^|오다^Đến^|자다^Ngủ^|먹다^Ăn^[먹따]|마시다^Uống^|이야기하다^Nói chuyện^|읽다^Đọc^[익따 / 일거요] (Patchim kép ㄺ)|듣다^Nghe^[듣따 / 들어요] (BQT ㄷ)|보다^Xem, nhìn^|일하다^Làm việc^[이라다] (Nhược âm ㅎ)|공부하다^Học bài^|운동하다^Tập thể dục^|쉬다^Nghỉ ngơi^|만나다^Gặp gỡ (sinh hoạt)^|사다^Mua^|좋아하다^Thích^[조아하다] (Nhược âm ㅎ)|싫어하다^Ghét^[시러하다] (Nhược âm ㅎ)|재미있다^Thú vị, hay^[재미읻따 / 재미이써요]|재미없다^Chán, không thú vị^[재미업따 / 재미업써요]|공원^Công viên^Gốc 원|커피숍^Quán cà phê^|서점^Hiệu sách^|극장^Rạp chiếu phim^[극짱] (Căng âm)|영화^Phim ảnh^Gốc 화|음악^Âm nhạc^[으막] (Nối âm)|신문^Báo chí^|친구^Bạn bè^|차^Trà^|축구하다^Đá bóng^[축꾸하다] (Căng âm)',
+      grammars: 'V/A + -ㅂ니다 / -습니다^Đuôi câu trang trọng cho động/tính từ^저는 매일 한국어를 공부합니다.^Mỗi ngày tôi đều học tiếng Hàn.|N + 을 / 를^Tiểu từ tân ngữ trực tiếp (có patchim +을, không +를)^저녁에 책을 읽습니다.^Buổi tối tôi đọc sách.|에 vs 에서^에 chỉ đích đến/tồn tại; 에서 chỉ nơi diễn ra hành động^집에 있습니다. 집에서 공부합니다.^Tôi ở nhà. Tôi học ở nhà.',
+      dialogue: '민준^오늘 무엇을 합니까?^Hôm nay bạn làm gì?|하^도서관에서 한국어를 공부합니다.^Tôi học tiếng Hàn ở thư viện.|민준^저녁에는 무엇을 합니까?^Còn buổi tối bạn làm gì?|하^극장에서 친구와 영화를 봅니다.^Tôi xem phim với bạn ở rạp chiếu phim.',
+      reading: '저는 오늘 공원에 갑니다.^Hôm nay tôi đi công viên.|공원에서 운동합니다.^Tôi tập thể dục ở công viên.|그리고 커피숍에서 차를 마십니다.^Sau đó tôi uống trà ở quán cà phê.|한국 음악을 좋아합니다.^Tôi thích âm nhạc Hàn Quốc.',
+      drillA: { tpl: '도서관에서 [ ___ ] 읽습니다.', items: '책^도서관에서 책을 읽습니다.|신문^도서관에서 신문을 읽습니다.|한국어 책^도서관에서 한국어 책을 읽습니다.' }
+    },
+    {
+      id: 4, title: 'Ngày và thứ',
+      words: '일^Số 1 (Hán Hàn)^|이^Số 2 (Hán Hàn)^|삼^Số 3 (Hán Hàn)^|사^Số 4 (Hán Hàn)^|오^Số 5 (Hán Hàn)^|육^Số 6 (Hán Hàn)^|칠^Số 7 (Hán Hàn)^|팔^Số 8 (Hán Hàn)^|구^Số 9 (Hán Hàn)^|십^Số 10 (Hán Hàn)^|월요일^Thứ Hai^[워료일] (Nối âm)|화요일^Thứ Ba^Nguyên âm đôi ㅘ|수요일^Thứ Tư^|목요일^Thứ Năm^[모교일] (Nối âm)|금요일^Thứ Sáu^[그묘일] (Nối âm)|토요일^Thứ Bảy^|일요일^Chủ Nhật^[이료일] (Nối âm)|어제^Hôm qua^|오늘^Hôm nay^|내일^Ngày mai^|모레^Ngày kia^|주말^Cuối tuần^Gốc 주|평일^Ngày thường^Gốc 일|지난주^Tuần trước^Gốc 주|이번 주^Tuần này^Gốc 주|다음 주^Tuần sau^Gốc 주|매일^Mỗi ngày^Gốc 일|생일^Sinh nhật^Gốc 생/일|시험^Kỳ thi^|시험공부하다^Ôn thi^|공항^Sân bay^Gốc 공|몇 월^Tháng mấy^[며둴] (Đặc biệt)',
+      grammars: '년 → 월 → 일^Cách nói ngày tháng năm bằng số Hán Hàn^제 생일은 3월 20일입니다.^Sinh nhật tôi là ngày 20 tháng 3.|N1 + 와 / 과 + N2^Liên từ nối danh từ ("Và / Cùng với")^가방에 공책과 책이 있습니다.^Trong cặp có vở và sách.|Thời gian + 에^Chỉ mốc thời gian diễn ra hành động (trừ 어제/오늘/내일)^토요일에 학교에 갑니다.^Thứ Bảy tôi đi đến trường.',
+      dialogue: '지원^오늘이 몇 월 며칠입니까?^Hôm nay là ngày mấy tháng mấy?|투이^5월 15일입니다.^Là ngày 15 tháng 5.|지원^무슨 요일입니까?^Là thứ mấy vậy?|투이^금요일입니다. 내일 토요일에 공항에 갑니다.^Là thứ Sáu. Ngày mai thứ Bảy tôi đi sân bay.',
+      reading: '다음 주 월요일에 한국어 시험이 있습니다.^Thứ Hai tuần sau có kỳ thi tiếng Hàn.|그래서 주말에 도서관에서 시험공부합니다.^Vì vậy cuối tuần tôi ôn thi ở thư viện.|평일에는 학교에 갑니다.^Ngày thường tôi đi học.|일요일에는 집에서 쉽니다.^Chủ Nhật tôi nghỉ ngơi ở nhà.',
+      drillA: { tpl: '[ ___ ]에 친구를 만납니다.', items: '토요일^토요일에 친구를 만납니다.|주말^주말에 친구를 만납니다.|일요일^일요일에 친구를 만납니다.' }
+    },
+    {
+      id: 5, title: 'Công việc trong ngày',
+      words: '일어나다^Thức dậy^[이러나다] (Nối âm)|세수하다^Rửa mặt^|이를 닦다^Đánh răng^[딱따]|식사하다^Dùng bữa^[식싸하다] (Căng âm)|출근하다^Đi làm^Đối lập 퇴근하다|퇴근하다^Tan làm^Đối lập 출근하다|시작하다^Bắt đầu^[시자카다] (Bật hơi)|끝나다^Kết thúc^[끈나다] (Mũi hóa)|숙제하다^Làm bài tập^[숙쩨하다] (Căng âm)|요리하다^Nấu ăn^|청소하다^Dọn dẹp^|빨래하다^Giặt giũ^Âm căng ㅃ|아침^Buổi sáng / Bữa sáng^|점심^Buổi trưa / Bữa trưa^|저녁^Buổi tối / Bữa tối^|밤^Ban đêm^|오전^Buổi sáng (AM)^|오후^Buổi chiều (PM)^|지금^Bây giờ^|시^Giờ (đi với số Thuần Hàn)^|분^Phút (đi với số Hán Hàn)^|반^Rưỡi (30 phút)^|방학^Kỳ nghỉ (học sinh)^Gốc 학|컴퓨터실^Phòng máy tính^Gốc 실|지각하다^Đi muộn^[지가카다] (Bật hơi)|일과^Công việc hằng ngày^Gốc 일',
+      grammars: 'Giờ (Thuần) 시 + Phút (Hán) 분^Cách nói giờ và phút trong tiếng Hàn^아침 일곱 시 삼십 분에 일어나요.^Tôi dậy lúc 7 giờ 30 sáng.|V/A + -아요 / -어요 / -해요^Đuôi câu lịch sự thân mật (thông dụng nhất trong giao tiếp)^아침에 회사에 가요.^Buổi sáng tôi đi đến công ty.|안 + V/A (N + 안 + 하다)^Phủ định mang tính chủ ý ("Không...")^일요일에는 출근 안 해요.^Chủ Nhật tôi không đi làm.',
+      dialogue: '수진^아침 몇 시에 일어나요?^Buổi sáng bạn dậy lúc mấy giờ?|화^일곱 시 반에 일어나요.^Tôi dậy lúc 7 giờ rưỡi.|수진^회사는 몇 시에 끝나요?^Công ty mấy giờ tan làm?|화^오후 여섯 시에 퇴근해요. 저녁에는 요리해요.^Tôi tan làm lúc 6 giờ chiều. Buổi tối tôi nấu ăn.',
+      reading: '저는 오전 아홉 시에 출근해요.^Tôi đi làm lúc 9 giờ sáng.|열두 시에 동료와 식사해요.^12 giờ tôi dùng bữa với đồng nghiệp.|오후 여섯 시에 일이 끝나요.^6 giờ chiều công việc kết thúc.|밤에는 숙제하고 열한 시에 자요.^Buổi tối tôi làm bài tập và ngủ lúc 11 giờ.',
+      drillA: { tpl: '일요일에는 [ ___ ] 안 해요.', items: '출근^일요일에는 출근 안 해요.|공부^일요일에는 공부 안 해요.|요리^일요일에는 요리 안 해요.' }
+    },
+    {
+      id: 6, title: 'Cuối tuần',
+      words: '영화관^Rạp chiếu phim^Gốc 화/관|시장^Chợ^Gốc 장|산^Núi^|바다^Biển^|수영장^Bể bơi^Gốc 장|등산하다^Leo núi^|산책하다^Đi dạo^[산채카다] (Bật hơi)|여행하다^Đi du lịch^|구경하다^Tham quan, ngắm^|쇼핑하다^Đi mua sắm^|수영하다^Bơi lội^|농구^Bóng rổ^Gốc 구|야구^Bóng chày^Gốc 구|배구^Bóng chuyền^Gốc 구|배드민턴^Cầu lông^Nguyên âm ㅐ|테니스^Quần vợt^Nguyên âm ㅔ|김밥^Cơm cuộn^[김빱] (Căng âm)|불고기^Thịt bò nướng^|일찍^Sớm^Đối lập 늦게|늦게^Muộn^[늗께] (Căng âm)|보통^Thông thường^|자주^Thường xuyên^|가끔^Thỉnh thoảng^|아주^Rất^|너무^Quá, rất^|같이^Cùng nhau^[가치] (Vòm hóa)|혼자^Một mình^|보내다^Trải qua / Gửi^|값^Giá cả^[갑] (Patchim kép ㅄ)|무슨^Gì, nào^',
+      grammars: '무슨 / 어떤 / 어느 + N^Từ để hỏi trước danh từ (Gì / Như thế nào / Nào trong nhóm)^무슨 음식을 좋아해요?^Bạn thích món ăn gì?|V/A + -았/었/했어요^Thì quá khứ ("Đã...")^어제 친구를 만났어요.^Hôm qua tôi đã gặp bạn.|V + -(으)ㅂ시다^Câu rủ rê, đề nghị ("Hãy cùng nhau...")^주말에 같이 영화 봅시다.^Cuối tuần chúng ta cùng xem phim nhé.',
+      dialogue: '현우^주말을 잘 보냈어요?^Cuối tuần bạn đã trải qua vui vẻ chứ?|린^네, 토요일에 친구와 산에 갔어요.^Vâng, thứ Bảy tôi đã đi leo núi với bạn.|현우^재미있었어요?^Có thú vị không?|린^네, 아주 좋았어요. 다음 주말에 같이 등산합시다.^Vâng, rất tuyệt. Cuối tuần sau chúng ta cùng đi leo núi nhé.',
+      reading: '저는 보통 주말에 공원에서 산책해요.^Cuối tuần tôi thường đi dạo ở công viên.|어제는 시장에서 김밥을 샀어요.^Hôm qua tôi đã mua cơm cuộn ở chợ.|오후에는 영화관에서 한국 영화를 봤어요.^Buổi chiều tôi đã xem phim Hàn ở rạp.|주말이 너무 재미있었어요.^Cuối tuần đã rất thú vị.',
+      drillA: { tpl: '어제 친구와 [ ___ ].', items: '만나다^어제 친구와 만났어요.|영화 보다^어제 친구와 영화 봤어요.|산책하다^어제 친구와 산책했어요.' }
+    },
+    {
+      id: 7, title: 'Mua sắm',
+      words: '하나^1 (Thuần Hàn → 한)^|둘^2 (Thuần Hàn → 두)^|셋^3 (Thuần Hàn → 세)^|넷^4 (Thuần Hàn → 네)^|다섯^5 (Thuần Hàn)^|여섯^6 (Thuần Hàn)^|일곱^7 (Thuần Hàn)^|여덟^8 (Thuần Hàn)^[여덜]|아홉^9 (Thuần Hàn)^|열^10 (Thuần Hàn)^|개^Cái, quả (đơn vị)^|명^Người (đơn vị)^|분^Vị (đơn vị kính ngữ)^|마리^Con (động vật)^|병^Chai, lọ^|잔^Ly, tách^|권^Quyển (sách)^|대^Chiếc (máy móc, xe)^|벌^Bộ (quần áo)^|켤레^Đôi (giày, tất)^|장^Tờ, tấm (giấy, ảnh)^|송이^Bông, chùm (hoa, nho)^|사과^Quả táo^|오렌지^Quả cam^|포도^Quả nho^|수박^Dưa hấu^|딸기^Dâu tây^|빵^Bánh mì^Âm căng ㅃ|옷^Quần áo^Patchim ㅅ|바지^Quần^|치마^Váy^|운동화^Giày thể thao^|싸다^Rẻ^Âm căng ㅆ|비싸다^Đắt^Âm căng ㅆ|가볍다^Nhẹ^BQT ㅂ (가벼워요)|무겁다^Nặng^BQT ㅂ (무거워요)|좁다^Chật, hẹp^Đối lập 넓다|넓다^Rộng^[널따 / 널버요] (Patchim kép ㄼ)',
+      grammars: 'Số thuần Hàn + Đơn vị đếm^Đếm đồ vật/người (한, 두, 세, 네 rút gọn trước đơn vị)^커피 한 잔하고 빵 두 개를 샀어요.^Tôi đã mua 1 ly cà phê và 2 cái bánh mì.|V + -고 싶다^Diễn tả mong muốn của bản thân ("Muốn làm...")^저는 한국에 여행 가고 싶어요.^Tôi muốn đi du lịch Hàn Quốc.|얼마예요? / N에 + giá + 원^Hỏi và báo giá sản phẩm^사과 세 개에 오천 원이에요.^Ba quả táo giá 5.000 won.',
+      dialogue: '손님^사과가 얼마예요?^Táo bao nhiêu tiền ạ?|점원^한 개에 천 원이에요.^Một quả 1.000 won ạ.|손님^그럼 사과 다섯 개하고 우유 두 병 주세요.^Vậy cho tôi 5 quả táo và 2 chai sữa.|점원^모두 칠천 원이에요.^Tổng cộng là 7.000 won ạ.',
+      reading: '오늘 백화점에 옷을 사러 갔어요.^Hôm nay tôi đi trung tâm thương mại mua quần áo.|하얀 치마가 예쁘지만 조금 비쌌어요.^Chiếc váy trắng đẹp nhưng hơi đắt.|그래서 가벼운 운동화 한 켤레를 샀어요.^Vì vậy tôi đã mua một đôi giày thể thao nhẹ.|다음에는 가방도 사고 싶어요.^Lần sau tôi cũng muốn mua túi xách nữa.',
+      drillA: { tpl: '저는 [ ___ ]고 싶어요.', items: '가다^저는 가고 싶어요.|사다^저는 사고 싶어요.|먹다^저는 먹고 싶어요.' }
+    },
+    {
+      id: 8, title: 'Thức ăn',
+      words: '음식^Thức ăn, món ăn^Gốc 식|한식^Món ăn Hàn Quốc^|밥^Cơm^|국^Canh^|반찬^Món ăn kèm^|김치^Kim chi^|김치찌개^Canh kim chi^Âm căng ㅉ|된장찌개^Canh tương đậu^Âm căng ㅉ|비빔밥^Cơm trộn^[비빔빱] (Căng âm)|삼계탕^Gà hầm sâm^|갈비^Sườn nướng^|냉면^Mì lạnh^|국수^Mì nước^[국쑤] (Căng âm)|라면^Mì gói^|고기^Thịt^|소고기^Thịt bò^|돼지고기^Thịt lợn^|닭고기^Thịt gà^[닥꼬기] (Patchim kép ㄺ)|생선^Cá^Gốc 생|물^Nước^|주스^Nước ép^|우유^Sữa^|맥주^Bia^|맛있다^Ngon^[마딛따 / 마시써요]|맛없다^Không ngon^[마덥따 / 마덥써요]|맵다^Cay^BQT ㅂ (매워요)|달다^Ngọt^|짜다^Mặn^Âm căng ㅉ|시다^Chua^|싱겁다^Nhạt^BQT ㅂ (싱거워요)|앉다^Ngồi^[안따 / 안즈세요] (Patchim kép ㄵ)|메뉴^Thực đơn^Nguyên âm ㅔ',
+      grammars: 'V + -겠-^Ý chí tức thì tại thời điểm nói (gọi món, lời hứa)^저는 비빔밥을 먹겠습니다.^Tôi sẽ ăn cơm trộn.|V/A + -지 않다^Phủ định dài ("Không...")^저는 밤에 커피를 마시지 않아요.^Buổi tối tôi không uống cà phê.|V + -(으)세요^Đề nghị / Mệnh lệnh lịch sự ("Hãy / Vui lòng...")^물 한 잔 주세요.^Vui lòng cho tôi một ly nước ạ.',
+      dialogue: '직원^어서 오세요. 이쪽에 앉으세요.^Xin chào quý khách. Mời ngồi bên này ạ.|민^여기 메뉴 좀 주세요. 불고기하고 비빔밥을 먹겠습니다.^Cho tôi xem thực đơn. Tôi sẽ gọi thịt bò nướng và cơm trộn.|직원^김치찌개는 안 드세요?^Quý khách không dùng canh kim chi ạ?|민^네, 매운 음식을 잘 먹지 않아요.^Vâng, tôi không ăn được đồ cay.',
+      reading: '저는 한국 음식을 아주 좋아해요.^Tôi rất thích món ăn Hàn Quốc.|특히 불고기하고 삼계탕이 맛있어요.^Đặc biệt thịt bò nướng và gà hầm sâm rất ngon.|김치찌개는 조금 맵지만 맛있어요.^Canh kim chi hơi cay nhưng ngon.|오늘 저녁에는 친구와 갈비를 먹을 거예요.^Tối nay tôi sẽ ăn sườn nướng cùng bạn.',
+      drillA: { tpl: '저는 [ ___ ]을/를 먹겠습니다.', items: '비빔밥^저는 비빔밥을 먹겠습니다.|국수^저는 국수를 먹겠습니다.|불고기^저는 불고기를 먹겠습니다.' }
+    },
+    {
+      id: 9, title: 'Nhà cửa',
+      words: '집^Nhà^|방^Phòng^Gốc 방|거실^Phòng khách^Gốc 실|부엌^Nhà bếp^Patchim ㅋ|베란다^Ban công^|기숙사^Ký túc xá^[기숙싸] (Căng âm)|하숙집^Nhà trọ (bao ăn)^[하숙찝] (Căng âm)|아파트^Chung cư^|침대^Giường^|소파^Ghế sofa^|텔레비전^Tivi^|냉장고^Tủ lạnh^|에어컨^Điều hòa^|위^Bên trên^Đối lập 아래/밑|아래^Bên dưới^Đối lập 위|밑^Phía dưới^Patchim ㅌ|앞^Phía trước^Patchim ㅍ|뒤^Phía sau^Đối lập 앞|안^Bên trong^Đối lập 밖|밖^Bên ngoài^Patchim ㄲ|옆^Bên cạnh^Patchim ㅍ|사이^Ở giữa^|오른쪽^Bên phải^Âm căng ㅉ|왼쪽^Bên trái^Âm căng ㅉ|가깝다^Gần^BQT ㅂ (가까워요)|멀다^Xa^Đối lập 가깝다|깨끗하다^Sạch sẽ^[깨끄타다] (Bật hơi)|더럽다^Bẩn^BQT ㅂ (더러워요)|조용하다^Yên tĩnh^Đối lập 시끄럽다|시끄럽다^Ồn ào^BQT ㅂ (시끄러워요)|편리하다^Tiện lợi^[펼리하다] (Lỏng hóa)|불편하다^Bất tiện^Đối lập 편리하다',
+      grammars: 'N(hướng) + (으)로 가다/오다^Chỉ phương hướng di chuyển (patchim +으로, không/ㄹ +로)^오른쪽으로 가세요.^Hãy đi về phía bên phải.|V + -(으)ㄹ래요?^Hỏi ý thích / rủ rê thân mật ("Cậu muốn ... không?")^퇴근하고 같이 저녁 먹을래요?^Tan làm xong đi ăn tối cùng nhau không?|N + 도^Tiểu từ bổ sung ("Cũng...")^저는 커피도 좋아하고 차도 좋아해요.^Tôi thích cà phê và cũng thích trà.',
+      dialogue: '지민^기숙사 방이 어때요?^Phòng ký túc xá của bạn thế nào?|안^조금 좁지만 아주 깨끗하고 조용해요.^Hơi nhỏ nhưng rất sạch sẽ và yên tĩnh.|지민^학교에서 가까워요?^Có gần trường không?|안^네, 아주 편리해요. 오늘 우리 방에 놀러 올래요?^Có, rất tiện lợi. Hôm nay bạn có muốn qua phòng tôi chơi không?',
+      reading: '우리 집은 학교 옆에 있어요.^Nhà tôi ở ngay cạnh trường học.|집 앞에 공원이 있고 뒤에는 시장이 있어요.^Trước nhà có công viên và phía sau có chợ.|거실에 소파하고 텔레비전이 있어요.^Trong phòng khách có ghế sofa và tivi.|내 방에는 책상 옆에 침대가 있어요.^Trong phòng tôi, cạnh bàn học có chiếc giường.',
+      drillA: { tpl: '[ ___ ](으)로 가세요.', items: '오른쪽^오른쪽으로 가세요.|왼쪽^왼쪽으로 가세요.|앞^앞으로 가세요.' }
+    },
+    {
+      id: 10, title: 'Gia đình',
+      words: '가족^Gia đình^Gốc 족|가족사진^Ảnh gia đình^[가족싸진] (Căng âm)|대가족^Đại gia đình^Gốc 족|핵가족^Gia đình hạt nhân^[핵까족] (Căng âm)|할아버지^Ông nội/ngoại^[하라버지] (Nối âm)|할머니^Bà nội/ngoại^|부모님^Bố mẹ^|아버지^Bố^|어머니^Mẹ^|큰아버지^Bác trai^[크나버지] (Nối âm)|오빠^Anh trai (nữ gọi)^Âm căng ㅃ|형^Anh trai (nam gọi)^|언니^Chị gái (nữ gọi)^|누나^Chị gái (nam gọi)^|동생^Em^|남동생^Em trai^Gốc 생|여동생^Em gái^Gốc 생|남편^Chồng^|아내^Vợ^|아들^Con trai^|딸^Con gái^Âm căng ㄸ|외아들^Con trai một^Nguyên âm đôi ㅚ|살다^Sống^BQT ㄹ (사세요)|결혼하다^Kết hôn^|결혼식^Lễ cưới^Gốc 식|성함^Quý danh (kính ngữ 이름)^|연세^Tuổi tác (kính ngữ 나이)^|계시다^Có/Ở (kính ngữ 있다)^|드시다^Ăn/Uống (kính ngữ 먹다)^|주무시다^Ngủ (kính ngữ 자다)^|말씀하시다^Nói (kính ngữ 말하다)^|돌아가시다^Qua đời^[도라가시다] (Nối âm)|스물^20 (Thuần Hàn → 스무)^|서른^30 (Thuần Hàn)^|일흔^70 (Thuần Hàn)^',
+      grammars: 'N + 께서 / 께서는^Tiểu từ chủ ngữ kính ngữ (thay cho 이/가, 은/는)^부모님께서는 건강하십니다.^Bố mẹ tôi đều khỏe mạnh.|V/A + -(으)시-^Đuôi kính ngữ tôn trọng chủ thể hành động^할머니께서는 일찍 주무십니다.^Bà tôi đi ngủ sớm.|Tuổi kính ngữ & Giản lược ㄹ^연세가 어떻게 되세요? và lược ㄹ trước ㄴ/ㅂ/ㅅ (살다→사세요)^할아버지께서는 일흔 살이십니다.^Ông tôi 70 tuổi ạ.',
+      dialogue: '태현^가족이 모두 몇 명이에요?^Gia đình bạn có tổng cộng mấy người?|마이^모두 네 명이에요. 부모님하고 남동생이 있어요.^Tổng cộng 4 người. Có bố mẹ và em trai.|태현^부모님께서는 어디에 사세요?^Bố mẹ bạn sống ở đâu ạ?|마이^하노이에 계세요. 두 분 다 건강하세요.^Bố mẹ sống ở Hà Nội. Cả hai đều khỏe mạnh ạ.',
+      reading: '이것은 우리 가족사진이에요.^Đây là bức ảnh gia đình của tôi.|아버지께서는 회사원이시고 어머니께서는 선생님이세요.^Bố tôi là nhân viên công ty còn mẹ tôi là giáo viên.|할아버지께서는 연세가 일흔 살이세요.^Ông nội tôi năm nay 70 tuổi.|주말에 가족이 모두 모여 식사해요.^Cuối tuần cả gia đình tụ họp ăn cơm cùng nhau.',
+      drillA: { tpl: '부모님께서는 [ ___ ](으)세요.', items: '건강하다^부모님께서는 건강하세요.|살다^부모님께서는 사세요.|일하다^부모님께서는 일하세요.' }
+    },
+    {
+      id: 11, title: 'Thời tiết',
+      words: '날씨^Thời tiết^Âm căng ㅆ|계절^Mùa^[계절 / 게절]|봄^Mùa xuân^|여름^Mùa hè^|가을^Mùa thu^|겨울^Mùa đông^|덥다^Nóng^BQT ㅂ (더워요)|춥다^Lạnh^BQT ㅂ (추워요)|따뜻하다^Ấm áp^[따뜨타다] (Bật hơi)|시원하다^Mát mẻ^|쌀쌀하다^Se lạnh^Âm căng ㅆ|맑다^Trong xanh^[막따 / 말가요] (Patchim kép ㄺ)|흐리다^Âm u, nhiều mây^|비가 오다^Trời mưa^|눈이 오다^Tuyết rơi^|바람이 불다^Gió thổi^|구름^Đám mây^|우산^Cái ô, dù^|스키장^Khu trượt tuyết^Gốc 장|스키를 타다^Trượt tuyết^|스케이트^Trượt băng^|눈사람^Người tuyết^|꽃^Hoa^Patchim ㅊ, âm căng ㄲ|단풍^Lá phong đỏ^|피다^Nở (hoa)^|그치다^Tạnh (mưa/tuyết)^|기온^Nhiệt độ^|도^Độ (°C)^|일기예보^Dự báo thời tiết^',
+      grammars: '-고 & 부터 ~ 까지^Nối hai vế đẳng lập/trình tự (-고) và mốc thời gian (Từ ~ Đến)^9시부터 6시까지 일하고 집에 가요.^Tôi làm từ 9h đến 6h rồi về nhà.|V + -(으)ㄹ 거예요^Thì tương lai diễn tả kế hoạch/dự đoán ("Sẽ...")^이번 주말에 집에서 쉴 거예요.^Cuối tuần này tôi sẽ nghỉ ngơi ở nhà.|Bất quy tắc ㅂ^Gốc tính từ kết thúc ㅂ + nguyên âm → ㅂ biến thành 우 (춥다→추워요)^오늘 날씨가 아주 추워요.^Thời tiết hôm nay rất lạnh.',
+      dialogue: '소라^하노이 날씨는 어때요?^Thời tiết Hà Nội thế nào?|남^가을에는 하늘이 맑고 아주 시원해요.^Mùa thu trời trong xanh và rất mát mẻ.|소라^내일도 맑을까요?^Ngày mai trời cũng nắng đẹp chứ?|남^일기예보에서 오후부터 비가 올 거예요. 우산을 준비하세요.^Dự báo thời tiết nói từ chiều sẽ mưa. Hãy chuẩn bị ô nhé.',
+      reading: '한국에는 봄, 여름, 가을, 겨울 사계절이 있어요.^Hàn Quốc có bốn mùa xuân, hạ, thu, đông.|봄에는 꽃이 피고 따뜻해요.^Mùa xuân hoa nở và ấm áp.|가을에는 단풍이 아주 예뻐요.^Mùa thu lá phong đỏ rất đẹp.|겨울에는 눈이 와서 스키장에 갈 거예요.^Mùa đông tuyết rơi nên tôi sẽ đi khu trượt tuyết.',
+      drillA: { tpl: '오늘 날씨가 아주 [ ___ ].', items: '춥다^오늘 날씨가 아주 추워요.|덥다^오늘 날씨가 아주 더워요.|맑다^오늘 날씨가 아주 맑아요.' }
+    },
+    {
+      id: 12, title: 'Điện thoại',
+      words: '전화^Điện thoại^Gốc 전/화|휴대전화^Điện thoại di động^|공중전화^Điện thoại công cộng^Gốc 공|국제전화^Điện thoại quốc tế^[국쩨전화] (Căng âm)|전화번호^Số điện thoại^|연락처^Thông tin liên lạc^[열락처] (Lỏng hóa)|전화를 걸다^Gọi điện thoại^|전화를 받다^Nghe điện thoại^|전화를 끊다^Cúp máy^[끈타] (Bật hơi)|통화하다^Nói chuyện điện thoại^|통화 중이다^Máy đang bận^|전화를 바꾸다^Chuyển máy^|잘못 걸었습니다^Gọi nhầm số rồi^[잘몯 거러씀니다]|문자^Tin nhắn^|메시지^Tin nhắn (message)^Nguyên âm ㅔ|보내다^Gửi tin nhắn^|남기다^Để lại (lời nhắn)^|여보세요^Alo^|잠깐만 기다리세요^Vui lòng chờ một lát^',
+      grammars: 'N(người) + 에게 / 한테 / 께^Chỉ đối tượng nhận hành động ("Cho / Tới ai", 께 là kính ngữ)^친구한테 문자를 보냈어요.^Tôi đã nhắn tin cho bạn.|V/A + -지만^Liên từ tương phản ("Nhưng...")^한국어는 어렵지만 재미있어요.^Tiếng Hàn khó nhưng thú vị.|V + -(으)려고 하다^Diễn tả ý định, kế hoạch rõ ràng ("Định làm...")^내년에 한국어를 잘하려고 해요.^Năm sau tôi định giỏi tiếng Hàn.',
+      dialogue: '준호^여보세요? 민지 씨 계세요?^Alo? Có bạn Minji ở đó không ạ?|엄마^잠깐만 기다리세요. 바꿔 드릴게요.^Chờ một lát nhé. Bác chuyển máy cho.|민지^여보세요? 준호 씨, 무슨 일이에요?^Alo? Junho à, có chuyện gì thế?|준호^내일 약속 시간을 바꾸려고 전화했어요.^Mình gọi vì định đổi giờ hẹn ngày mai.',
+      reading: '어제 친구한테 전화를 걸었어요.^Hôm qua tôi đã gọi điện cho bạn.|그런데 계속 통화 중이었어요.^Nhưng máy cứ báo bận mãi.|그래서 문자 메시지를 남겼어요.^Vì vậy tôi đã để lại tin nhắn.|조금 후에 친구가 다시 전화를 걸어 줬어요.^Một lúc sau bạn đã gọi lại cho tôi.',
+      drillA: { tpl: '주말에 친구를 [ ___ ](으)려고 해요.', items: '만나다^주말에 친구를 만나려고 해요.|전화하다^주말에 친구를 전화하려고 해요.|먹다^주말에 친구를 먹으려고 해요.' }
+    },
+    {
+      id: 13, title: 'Sinh nhật',
+      words: '생신^Sinh nhật (kính ngữ)^Gốc 생|파티^Bữa tiệc^|생일 파티^Tiệc sinh nhật^|초대하다^Mời^|축하하다^Chúc mừng^[추카하다] (Bật hơi)|선물^Quà tặng^|선물을 주다^Tặng quà^|선물을 받다^Nhận quà^|케이크^Bánh kem^|촛불^Nến sinh nhật^|카드^Thiệp^|장미꽃^Hoa hồng^Patchim ㅊ|화장품^Mỹ phẩm^|향수^Nước hoa^|목도리^Khăn quàng cổ^|모자^Mũ, nón^|이탈리아 식당^Nhà hàng Ý^Gốc 식|뷔페^Tiệc buffet^Nguyên âm ㅔ|스파게티^Mì Ý^Nguyên âm ㅔ|부르다^Hát / Gọi^BQT 르 (불러요)|기쁘다^Vui mừng^Âm căng ㅃ, BQT ㅡ|즐겁다^Vui vẻ^BQT ㅂ (즐거워요)|준비하다^Chuẩn bị^',
+      grammars: 'V/A + -아/어서^Nguyên nhân - kết quả ("Vì... nên...", không đi với mệnh lệnh/rủ rê)^비가 와서 집에 있었어요.^Vì trời mưa nên tôi đã ở nhà.|V + -(으)ㄹ까요?^Hỏi ý kiến / gợi ý lịch sự ("Chúng ta ... nhé?")^내일 몇 시에 만날까요?^Ngày mai mấy giờ chúng ta gặp nhau nhỉ?|못 + V^Phủ định bất khả kháng / không thể làm được^바빠서 운동을 못 했어요.^Vì bận nên tôi không thể tập thể dục.',
+      dialogue: '유진^이번 토요일이 제 생일이에요. 파티에 올 수 있어요?^Thứ Bảy này là sinh nhật mình. Cậu đến dự tiệc được không?|화^축하해요! 무엇을 준비할까요?^Chúc mừng nhé! Mình chuẩn bị gì nhỉ?|유진^아무것도 안 사 와도 돼요. 같이 케이크 먹어요.^Không cần mua gì đâu. Cùng ăn bánh kem nhé.|화^알았어요. 장미꽃하고 카드를 사 갈게요.^Biết rồi. Mình sẽ mua hoa hồng và thiệp mang tới.',
+      reading: '어제는 어머니 생신이었어요.^Hôm qua là sinh nhật mẹ tôi.|가족이 모두 이탈리아 식당에서 저녁을 먹었어요.^Cả nhà đã ăn tối ở nhà hàng Ý.|저는 어머니께 화장품과 꽃을 선물했어요.^Tôi đã tặng mẹ mỹ phẩm và hoa.|어머니께서 아주 기뻐하셔서 저도 즐거웠어요.^Mẹ rất vui nên tôi cũng cảm thấy hạnh phúc.',
+      drillA: { tpl: '바빠서 [ ___ ] 못 했어요.', items: '운동^바빠서 운동을 못 했어요.|숙제^바빠서 숙제를 못 했어요.|요리^바빠서 요리를 못 했어요.' }
+    },
+    {
+      id: 14, title: 'Sở thích',
+      words: '취미^Sở thích^|특기^Sở trường^[특끼] (Căng âm)|독서^Đọc sách^[독써] (Căng âm)|낚시^Câu cá^[낙씨] (Căng âm)|여행^Du lịch^|요리^Nấu ăn^|사진^Ảnh^|사진을 찍다^Chụp ảnh^[찍따] (Âm căng ㅉ)|그림을 그리다^Vẽ tranh^|피아노를 치다^Chơi đàn piano^|기타를 치다^Chơi đàn guitar^|노래하다^Hát^|노래방^Phòng karaoke^Gốc 방|춤을 추다^Nhảy múa^|텔레비전을 보다^Xem tivi^|게임을 하다^Chơi game^|인터넷을 하다^Lướt mạng^|한국 문화^Văn hóa Hàn Quốc^Gốc 화|모으다^Sưu tầm^BQT ㅡ (모아요)|배우다^Học (kỹ năng)^|가르치다^Dạy^',
+      grammars: 'V + -(으)ㄹ 수 있다 / 없다^Diễn tả năng lực hoặc khả năng ("Có thể / Không thể...")^저는 한국어를 조금 읽을 수 있어요.^Tôi có thể đọc tiếng Hàn một chút.|V + -기^Danh từ hóa động từ ("Việc làm...")^제 취미는 음악 듣기예요.^Sở thích của tôi là nghe nhạc.|V + -아/어 보다 & BQT ㄷ^Trải nghiệm/thử làm gì (듣다→들어 보세요, 걷다→걸어 보세요)^이 한국 노래를 들어 보세요.^Hãy thử nghe bài hát Hàn này xem.',
+      dialogue: '민수^취미가 뭐예요?^Sở thích của bạn là gì?|란^제 취미는 사진 찍기하고 여행이에요.^Sở thích của tôi là chụp ảnh và du lịch.|민수^한국 노래도 좋아해요?^Bạn cũng thích nhạc Hàn chứ?|란^네, 주말에 친구들과 노래방에 자주 가요. 이 노래를 들어 보세요.^Có, cuối tuần tôi hay đi karaoke với bạn. Hãy nghe thử bài này xem.',
+      reading: '저는 시간이 있을 때 독서를 해요.^Khi có thời gian tôi thường đọc sách.|요즘은 기타를 배우고 있어요.^Dạo này tôi đang học đàn guitar.|아직 잘 칠 수 없지만 연습이 재미있어요.^Chưa thể chơi giỏi nhưng luyện tập rất thú vị.|나중에 한국 노래를 치면서 부르고 싶어요.^Sau này tôi muốn vừa đánh đàn vừa hát nhạc Hàn.',
+      drillA: { tpl: '저는 [ ___ ](으)ㄹ 수 있어요.', items: '요리하다^저는 요리할 수 있어요.|수영하다^저는 수영할 수 있어요.|읽다^저는 읽을 수 있어요.' }
+    },
+    {
+      id: 15, title: 'Giao thông',
+      words: '교통^Giao thông^|버스^Xe buýt^|지하철^Tàu điện ngầm^|기차^Tàu hỏa^Gốc 차|택시^Taxi^|비행기^Máy bay^|배^Tàu thủy^|자전거^Xe đạp^Gốc 차|오토바이^Xe máy^|자동차^Ô tô^Gốc 차|버스 정류장^Trạm xe buýt^[정뉴장] (Mũi hóa)|지하철역^Ga tàu điện ngầm^[지하철력] (Thêm âm ㄴ)|기차역^Ga tàu hỏa^Gốc 역|타다^Lên xe, đi (phương tiện)^|내리다^Xuống xe^|갈아타다^Chuyển tuyến, đổi xe^[가라타다] (Nối âm)|걸어가다^Đi bộ đến^[거러가다] (Nối âm)|걸어오다^Đi bộ tới^[거러오다] (Nối âm)|걸리다^Mất (thời gian)^|도착하다^Đến nơi^[도차카다] (Bật hơi)|출발하다^Xuất phát^|길이 막히다^Tắc đường^[기리 마키다] (Bật hơi)|빠르다^Nhanh^BQT 르 (빨라요)|느리다^Chậm^|교통카드^Thẻ giao thông^|환승하다^Chuyển tuyến^',
+      grammars: 'N1에서 ~ N2까지^Khoảng cách địa điểm ("Từ nơi này đến nơi kia")^집에서 회사까지 20분 걸려요.^Từ nhà đến công ty mất 20 phút.|N(phương tiện) + (으)로^Chỉ phương tiện di chuyển ("Bằng xe...")^매일 오토바이로 출근해요.^Mỗi ngày tôi đi làm bằng xe máy.|V + -(으)러 가다/오다^Chỉ mục đích di chuyển ("Đi / Đến để làm...")^점심을 먹으러 식당에 가요.^Tôi đến nhà hàng để ăn trưa.',
+      dialogue: '지수^집에서 회사까지 어떻게 가요?^Từ nhà đến công ty bạn đi bằng gì?|하^보통 오토바이로 가요. 이십 분쯤 걸려요.^Tôi thường đi bằng xe máy. Mất khoảng 20 phút.|지수^출근 시간에 길이 많이 막히지 않아요?^Giờ đi làm đường không bị tắc nhiều sao?|하^조금 막혀요. 비가 올 때는 버스를 타고 갈아타요.^Hơi tắc ạ. Khi trời mưa tôi đi xe buýt rồi đổi tuyến.',
+      reading: '저는 주말에 친구를 만나러 시내에 가요.^Cuối tuần tôi vào nội thành để gặp bạn.|집 앞 버스 정류장에서 2호선 지하철역까지 버스로 가요.^Từ trạm xe buýt trước nhà tôi đi xe buýt tới ga tàu điện tuyến 2.|지하철은 길이 안 막혀서 아주 빨라요.^Tàu điện ngầm không bị tắc đường nên rất nhanh.|모두 삼십 분쯤 걸려요.^Tổng cộng mất khoảng 30 phút.',
+      drillA: { tpl: '저는 [ ___ ](으)로 출근해요.', items: '버스^저는 버스로 출근해요.|지하철^저는 지하철로 출근해요.|오토바이^저는 오토바이로 출근해요.' }
+    }
+  ];
+
+  // Parse compact data into structured LESSONS, ALL_WORDS (433), ALL_GRAMMARS (45)
+  const LESSONS = [];
+  const ALL_WORDS = [];
+  const ALL_GRAMMARS = [];
+  let gCounter = 1;
+
+  RAW_LESSONS.forEach(raw => {
+    const words = raw.words.split('|').filter(Boolean).map((entry, idx) => {
+      const parts = entry.split('^');
+      const w = {
+        id: `b${raw.id}_w${idx + 1}`,
+        lessonId: raw.id,
+        kr: (parts[0] || '').trim(),
+        vi: (parts[1] || '').trim(),
+        note: (parts[2] || '').trim()
+      };
+      ALL_WORDS.push(w);
+      return w;
+    });
+
+    // Split ~6 words/day
+    const days = [];
+    for (let i = 0; i < words.length; i += 6) {
+      days.push(words.slice(i, i + 6));
+    }
+
+    const grammars = raw.grammars.split('|').filter(Boolean).map(entry => {
+      const parts = entry.split('^');
+      const g = {
+        id: gCounter++,
+        lessonId: raw.id,
+        formula: (parts[0] || '').trim(),
+        desc: (parts[1] || '').trim(),
+        anchor: (parts[2] || '').trim(),
+        meaning: (parts[3] || '').trim()
+      };
+      ALL_GRAMMARS.push(g);
+      return g;
+    });
+
+    const dialogue = raw.dialogue.split('|').filter(Boolean).map(entry => {
+      const parts = entry.split('^');
+      return { sp: parts[0] || '', kr: parts[1] || '', vi: parts[2] || '' };
+    });
+
+    const reading = raw.reading.split('|').filter(Boolean).map(entry => {
+      const parts = entry.split('^');
+      return { kr: parts[0] || '', vi: parts[1] || '' };
+    });
+
+    const drillA = {
+      template: raw.drillA.tpl,
+      prompts: raw.drillA.items.split('|').filter(Boolean).map(entry => {
+        const parts = entry.split('^');
+        return { word: parts[0] || '', ans: parts[1] || '' };
+      })
+    };
+
+    LESSONS.push({
+      id: raw.id,
+      title: raw.title,
+      words,
+      days,
+      grammars,
+      dialogue,
+      reading,
+      drillA
+    });
+  });
+
+  // 14 Hanja Roots & 4 Native Systems
+  const HANJA_ROOTS = [
+    { root: '학 (Học)', words: ['학생', '대학생', '대학교', '학교', '학생식당', '어학실', '방학'], chunks: ['대학교에 다니다 (học đại học)', '방학이 시작하다 (kỳ nghỉ bắt đầu)'] },
+    { root: '실 / 방 (Thất / Phòng)', words: ['교실', '강의실', '휴게실', '사무실', '화장실', '컴퓨터실', '거실', '노래방'], chunks: ['사무실에서 일하다 (làm ở văn phòng)', '노래방에 가다 (đi karaoke)'] },
+    { root: '식 (Thực / Thức)', words: ['식당', '학생식당', '식사하다', '음식', '이탈리아 식당', '결혼식'], chunks: ['한국 음식을 먹다 (ăn món Hàn)', '식당에서 식사하다 (dùng bữa ở nhà hàng)'] },
+    { root: '일 (Nhật — Ngày)', words: ['월요일', '평일', '매일', '생일', '일과'], chunks: ['평일에 출근하다 (ngày thường đi làm)', '매일 공부하다 (học mỗi ngày)'] },
+    { root: '생 (Sinh)', words: ['학생', '선생님', '생일', '생선', '남동생', '여동생', '생신'], chunks: ['생일 파티에 초대하다 (mời tiệc sinh nhật)', '생선을 사다 (mua cá)'] },
+    { root: '원 (Viên / Viện)', words: ['회사원', '은행원', '병원', '공원'], chunks: ['공원에서 산책하다 (đi dạo công viên)', '병원에 가다 (đi bệnh viện)'] },
+    { root: '국 / 어 (Quốc / Ngữ)', words: ['한국', '중국', '미국', '약국', '국제전화', '한국어', '베트남어'], chunks: ['한국어를 배우다 (học tiếng Hàn)', '약국에서 약을 사다 (mua thuốc ở hiệu thuốc)'] },
+    { root: '전 / 화 (Điện / Thoại)', words: ['영화', '영화관', '전화', '휴대전화', '공중전화', '전화번호', '한국 문화'], chunks: ['전화를 걸다/받다/끊다 (gọi/nghe/cúp máy)', '영화관에서 영화를 보다 (xem phim ở rạp)'] },
+    { root: '장 (Trường / Trạm)', words: ['극장', '시장', '수영장', '스키장', '버스 정류장'], chunks: ['시장에서 사과를 사다 (mua táo ở chợ)', '버스 정류장에서 내리다 (xuống trạm buýt)'] },
+    { root: '구 (Cầu — Bóng)', words: ['축구하다', '농구', '야구', '배구'], chunks: ['공원에서 축구하다 (đá bóng ở công viên)', '야구를 구경하다 (xem bóng chày)'] },
+    { root: '주 (Chu — Tuần)', words: ['주말', '지난주', '이번 주', '다음 주'], chunks: ['주말을 잘 보내다 (trải qua cuối tuần vui)', '다음 주에 시험을 보다 (tuần sau thi)'] },
+    { root: '공 (Công / Không)', words: ['공책', '공원', '공항', '시험공부하다', '공중전화'], chunks: ['공항에 도착하다 (đến sân bay)', '공책에 쓰다 (viết vào vở)'] },
+    { root: '족 (Tộc — Gia đình)', words: ['가족', '가족사진', '대가족', '핵가족'], chunks: ['가족사진을 찍다 (chụp ảnh gia đình)'] },
+    { root: '차 / 역 (Xa / Ga)', words: ['기차', '기차역', '지하철역', '자전거', '자동차'], chunks: ['지하철역에서 갈아타다 (đổi tuyến ở ga tàu điện)', '기차를 타다 (đi tàu hỏa)'] }
+  ];
+
+  const NATIVE_SYSTEMS = [
+    { title: 'Cặp tính từ đối lập', items: ['좋아하다 ↔ 싫어하다', '재미있다 ↔ 재미없다', '싸다 ↔ 비싸다', '가볍다 ↔ 무겁다', '좁다 ↔ 넓다', '맛있다 ↔ 맛없다', '가깝다 ↔ 멀다', '깨끗하다 ↔ 더럽다', '조용하다 ↔ 시끄럽다', '덥다 ↔ 춥다', '맑다 ↔ 흐리다'] },
+    { title: 'Vị trí & Di chuyển đối lập', items: ['위 ↔ 아래/밑', '앞 ↔ 뒤', '안 ↔ 밖', '오른쪽 ↔ 왼쪽', '출근하다 ↔ 퇴근하다', '시작하다 ↔ 끝나다', '타다 ↔ 내리다', '걸어가다 ↔ 걸어오다'] },
+    { title: 'Đơn vị đếm gắn số Thuần Hàn', items: ['사과 한 개', '학생 두 명', '선생님 세 분', '강아지 한 마리', '물 두 병', '커피 한 잔', '책 한 권', '컴퓨터 한 대', '옷 한 벌', '운동화 한 켤레', '사진 두 장', '장미꽃 한 송이'] },
+    { title: 'Cặp từ thường → Kính ngữ', items: ['이름 → 성함', '나이 → 연세', '생일 → 생신', '있다 → 계시다', '먹다 → 드시다', '자다 → 주무시다', '말하다 → 말씀하시다', '죽다 → 돌아가시다'] }
+  ];
+
+  // Pronunciation Bank (Dạng 2)
+  const PRONUNCIATION_BANK = [
+    { lesson: 1, group: 'Mũi hóa / Lỏng hóa', word: '안녕하십니까', ans: '안녕하심니까', opts: ['안녕하심니까', '안녕하십니까', '안녕하싱니까', '안녕하심니가'], rule: 'Mũi hóa: patchim ㅂ gặp ㄴ biến thành ㅁ.' },
+    { lesson: 1, group: 'Nối âm', word: '한국어', ans: '한구거', opts: ['한구거', '한국어', '한쿠거', '한궁어'], rule: 'Nối âm: patchim ㄱ nối thẳng sang nguyên âm 어 → [거].' },
+    { lesson: 1, group: 'Căng âm', word: '학생', ans: '학쌩', opts: ['학쌩', '학생', '항생', '하쌩'], rule: 'Căng âm hóa: sau patchim tắc ㄱ, phụ âm ㅅ bật căng thành ㅆ.' },
+    { lesson: 1, group: 'Căng âm', word: '대학교', ans: '대학꾜', opts: ['대학꾜', '대학교', '대하꾜', '대항교'], rule: 'Căng âm hóa: sau patchim ㄱ, phụ âm ㄱ bật căng thành ㄲ.' },
+    { lesson: 1, group: 'Nối âm', word: '베트남어', ans: '베트나머', opts: ['베트나머', '베트남어', '베트남머', '베트나어'], rule: 'Nối âm: patchim ㅁ nối sang nguyên âm 어 → [머].' },
+    { lesson: 2, group: 'Bật hơi', word: '백화점', ans: '배콰점', opts: ['배콰점', '백화점', '백꽈점', '뱅화점'], rule: 'Bật hơi hóa: patchim ㄱ gặp ㅎ nhập thành âm bật hơi ㅋ.' },
+    { lesson: 2, group: 'Căng âm', word: '약국', ans: '약꾹', opts: ['약꾹', '약국', '야꾹', '양국'], rule: 'Căng âm hóa: ㄱ + ㄱ → [ㄱㄲ].' },
+    { lesson: 2, group: 'Đặc biệt', word: '강의실', ans: '강이실', opts: ['강이실', '강으실', '강의실', '강니실'], rule: 'Nguyên âm 의 không ở âm tiết đầu thường đọc thành [이].' },
+    { lesson: 2, group: 'Đặc biệt', word: '시계', ans: '시게', opts: ['시게', '시계', '시걔', '시개'], rule: 'Trong giao tiếp chuẩn, 계 sau phụ âm đọc gọn thành [게].' },
+    { lesson: 3, group: 'Patchim kép & ㅎ', word: '읽어요', ans: '일거요', opts: ['일거요', '익어요', '이거요', '일꺼요'], rule: 'Patchim kép ㄺ trước nguyên âm: giữ ㄹ, nối ㄱ sang sau → [일거요].' },
+    { lesson: 3, group: 'Patchim kép & ㅎ', word: '좋아하다', ans: '조아하다', opts: ['조아하다', '졷아하다', '조하하다', '종아하다'], rule: 'Nhược âm ㅎ: patchim ㅎ đứng trước nguyên âm bị lược bỏ hoàn toàn.' },
+    { lesson: 3, group: 'Patchim kép & ㅎ', word: '싫어하다', ans: '시러하다', opts: ['시러하다', '실허하다', '시허하다', '실어하다'], rule: 'Patchim kép ㅀ trước nguyên âm: bỏ ㅎ, nối ㄹ sang 어 → [시러하다].' },
+    { lesson: 3, group: 'Nối âm', word: '음악', ans: '으막', opts: ['으막', '음악', '음막', '은막'], rule: 'Nối âm: patchim ㅁ nối sang nguyên âm 악 → [으막].' },
+    { lesson: 4, group: 'Nối âm', word: '월요일', ans: '워료일', opts: ['워료일', '월요일', '원요일', '워뇨일'], rule: 'Nối âm: patchim ㄹ nối sang 요 → [워료일].' },
+    { lesson: 4, group: 'Nối âm', word: '목요일', ans: '모교일', opts: ['모교일', '목요일', '몽요일', '모꾜일'], rule: 'Nối âm: patchim ㄱ nối sang 요 → [모교일].' },
+    { lesson: 4, group: 'Đặc biệt', word: '몇 월', ans: '며둴', opts: ['며둴', '며춸', '몃월', '면월'], rule: 'Patchim ㅊ biến về đại diện ㄷ trước 월 rồi nối âm → [며둴].' },
+    { lesson: 5, group: 'Mũi hóa / Lỏng hóa', word: '끝나다', ans: '끈나다', opts: ['끈나다', '끝나다', '끋나다', '끈따다'], rule: 'Mũi hóa: patchim ㅌ (đại diện ㄷ) gặp ㄴ biến thành ㄴ.' },
+    { lesson: 5, group: 'Bật hơi', word: '시작하다', ans: '시자카다', opts: ['시자카다', '시작하다', '시자하다', '시짝하다'], rule: 'Bật hơi hóa: patchim ㄱ gặp ㅎ nhập thành ㅋ.' },
+    { lesson: 5, group: 'Căng âm', word: '식사하다', ans: '식싸하다', opts: ['식싸하다', '식사하다', '싱사하다', '시싸하다'], rule: 'Căng âm hóa: sau patchim ㄱ, ㅅ bật căng thành ㅆ.' },
+    { lesson: 6, group: 'Bật hơi', word: '산책하다', ans: '산채카다', opts: ['산채카다', '산책하다', '산채하다', '산쨍하다'], rule: 'Bật hơi hóa: ㄱ + ㅎ → ㅋ.' },
+    { lesson: 6, group: 'Căng âm', word: '김밥', ans: '김빱', opts: ['김빱', '김밥', '깁밥', '김팝'], rule: 'Căng âm hóa trong từ ghép danh từ: [김빱].' },
+    { lesson: 6, group: 'Đặc biệt', word: '같이', ans: '가치', opts: ['가치', '가티', '갓이', '가지'], rule: 'Vòm hóa (구개음화): patchim ㅌ gặp 이 đọc thành [치].' },
+    { lesson: 7, group: 'Patchim kép & ㅎ', word: '넓다', ans: '널따', opts: ['널따', '넙따', '널다', '넓다'], rule: 'Patchim kép ㄼ trước phụ âm đọc âm đại diện ㄹ, kéo căng ㄷ → [널따].' },
+    { lesson: 8, group: 'Đặc biệt', word: '맛있어요', ans: '마시써요', opts: ['마시써요', '마디써요', '맛있어요', '마시서요'], rule: 'Từ đặc biệt: 맛있어요 đọc chuẩn phổ biến là [마시써요] (hoặc [마디써요]).' },
+    { lesson: 8, group: 'Đặc biệt', word: '맛없어요', ans: '마덥써요', opts: ['마덥써요', '마섭써요', '마덥서요', '맛업써요'], rule: 'Trước từ gốc có nghĩa 없다, ㅅ chuyển thành ㄷ rồi nối sang 어 → [마덥써요].' },
+    { lesson: 8, group: 'Patchim kép & ㅎ', word: '앉으세요', ans: '안즈세요', opts: ['안즈세요', '안으세요', '안쓰세요', '아즈세요'], rule: 'Patchim kép ㄵ trước nguyên âm: giữ ㄴ, nối ㅈ sang 으 → [안즈세요].' },
+    { lesson: 9, group: 'Mũi hóa / Lỏng hóa', word: '편리하다', ans: '펼리하다', opts: ['펼리하다', '편니하다', '편리하다', '펼리하다'], rule: 'Lỏng hóa (유음화): ㄴ gặp ㄹ biến thành ㄹ + ㄹ → [펼리하다].' },
+    { lesson: 9, group: 'Bật hơi', word: '깨끗하다', ans: '깨끄타다', opts: ['깨끄타다', '깨끗하다', '깨끄하다', '깨끈하다'], rule: 'Patchim ㅅ (đại diện ㄷ) gặp ㅎ nhập thành âm bật hơi ㅌ.' },
+    { lesson: 10, group: 'Nối âm', word: '할아버지', ans: '하라버지', opts: ['하라버지', '할아버지', '한아버지', '할라버지'], rule: 'Nối âm: patchim ㄹ nối sang 아 → [하라버지].' },
+    { lesson: 11, group: 'Patchim kép & ㅎ', word: '맑다', ans: '막따', opts: ['막따', '말따', '맑다', '망따'], rule: 'Patchim kép ㄺ trước phụ âm đọc ㄱ và căng âm ㄷ → [막따].' },
+    { lesson: 11, group: 'Bật hơi', word: '따뜻하다', ans: '따뜨타다', opts: ['따뜨타다', '따뜻하다', '따뜨하다', '따뜬하다'], rule: 'Patchim ㅅ (đại diện ㄷ) + ㅎ → bật hơi ㅌ.' },
+    { lesson: 12, group: 'Mũi hóa / Lỏng hóa', word: '연락처', ans: '열락처', opts: ['열락처', '연낙처', '연락처', '열낙처'], rule: 'Lỏng hóa: ㄴ gặp ㄹ thành ㄹ + ㄹ → [열락처].' },
+    { lesson: 12, group: 'Bật hơi', word: '끊다', ans: '끈타', opts: ['끈타', '끈다', '끌타', '끝다'], rule: 'Patchim kép ㄶ gặp ㄷ: giữ ㄴ, ㅎ nhập với ㄷ thành ㅌ → [끈타].' },
+    { lesson: 13, group: 'Bật hơi', word: '축하합니다', ans: '추카함니다', opts: ['추카함니다', '축하합니다', '추하함니다', '충카함니다'], rule: 'Bật hơi ㄱ+ㅎ→ㅋ và mũi hóa ㅂ+ㄴ→ㅁ → [추카함니다].' },
+    { lesson: 14, group: 'Căng âm', word: '독서', ans: '독써', opts: ['독써', '독서', '동서', '도써'], rule: 'Căng âm hóa: sau patchim ㄱ, ㅅ đọc căng thành ㅆ.' },
+    { lesson: 15, group: 'Mũi hóa / Lỏng hóa', word: '정류장', ans: '정뉴장', opts: ['정뉴장', '정류장', '절류장', '정유장'], rule: 'Mũi hóa: sau patchim ㅇ, ㄹ biến thành ㄴ → [정뉴장].' },
+    { lesson: 15, group: 'Đặc biệt', word: '지하철역', ans: '지하철력', opts: ['지하철력', '지하처력', '지하철역', '지하천역'], rule: 'Thêm âm ㄴ giữa từ ghép (철+역 → 철녁) rồi lỏng hóa ㄹ+ㄴ→ㄹ+ㄹ → [지하철력].' },
+    { lesson: 15, group: 'Bật hơi', word: '길이 막히다', ans: '기리 마키다', opts: ['기리 마키다', '길이 막히다', '기리 마기다', '기리 망히다'], rule: 'Nối âm 길이→[기리] và bật hơi hóa 막+히→[마키].' }
+  ];
+
+  // 4 Spelling Traps (Dạng 4)
+  const SPELLING_TRAPS = {
+    'Patchim kép': ['읽다', '싫어하다', '재미없다', '값', '넓다', '앉다', '닭고기', '맑다', '전화를 끊다'],
+    'Patchim đồng âm': ['옷', '몇 월', '꽃', '늦게', '밑', '부엌', '밖', '앞', '옆'],
+    'Nguyên âm ㅐ/ㅔ': ['베트남', '대학생', '계절', '시계', '휴게실', '가게', '세미나실', '배드민턴', '테니스', '메시지', '메뉴', '뷔페', '스파게티'],
+    'Căng & Bật hơi': ['씨', '싸다', '비싸다', '김치찌개', '빵', '오른쪽', '왼쪽', '기쁘다', '사진을 찍다', '따뜻하다', '쌀쌀하다', '깨끗하다', '시끄럽다', '빨래하다']
+  };
+
+  // 12 Minimal Pairs (Dạng 6)
+  const MINIMAL_PAIRS = [
+    { id: 1, pair: '에 vs 에서 (B3)', q: '도서관( ___ ) 책이 있어요. 도서관( ___ ) 책을 읽어요.', opts: ['에 / 에서', '에서 / 에', '에 / 에', '에서 / 에서'], ans: 0, diff: '에 dùng với trạng thái tồn tại (있다/없다) hoặc đích đến; 에서 chỉ địa điểm xảy ra hành động.' },
+    { id: 2, pair: '은/는 vs 이/가 (B1–B2)', q: '저는 학생( ___ ) 아닙니다.', opts: ['은', '이', '는', '을'], ans: 1, diff: 'Trước 아니다, 있다/없다 bắt buộc dùng tiểu từ chủ ngữ 이/가 (không dùng 은/는 khi phủ định trực tiếp danh từ).' },
+    { id: 3, pair: '안 vs 못 (B5 vs B13)', q: '시간이 없어서 숙제를 ( ___ ) 했어요.', opts: ['안', '못', '지 않', '없'], ans: 1, diff: '안 là chủ ý không làm; 못 là muốn làm nhưng bất khả kháng (bận, không có thời gian) hoặc không đủ năng lực.' },
+    { id: 4, pair: '안 vs -지 않다 (B5 vs B8)', q: 'Câu nào chia ĐÚNG phủ định của động từ "공부하다"?', opts: ['안 공부해요', '공부 안 해요 / 공부하지 않아요', '공부하다 안 해요', '공부지 않아요'], ans: 1, diff: 'Động từ dạng N+하다 khi dùng 안 phải tách vào giữa (N + 안 + 하다); còn -지 않다 gắn trực tiếp sau gốc 하-.' },
+    { id: 5, pair: '무슨 / 어떤 / 어느 (B6)', q: '( ___ ) 나라 사람이에요?', opts: ['무슨', '어떤', '어느', '누구'], ans: 2, diff: '무슨 hỏi "cái gì" chung chung; 어떤 hỏi tính chất "như thế nào"; 어느 hỏi lựa chọn trong một tập hợp (quốc gia, mùa, trường).' },
+    { id: 6, pair: '-고 싶다 vs -(으)려고 하다 (B7 vs B12)', q: 'Bạn đã mua vé và lên kế hoạch rõ ràng sang Hàn năm sau. Nên dùng:', opts: ['한국에 가고 싶어요', '한국에 가려고 해요', '한국에 갔어요', '한국에 가세요'], ans: 1, diff: '-고 싶다 chỉ mong muốn chung chung; -(으)려고 하다 diễn tả dự định đã có kế hoạch cụ thể.' },
+    { id: 7, pair: '-(으)ㅂ시다 vs -(으)ㄹ래요? vs -(으)ㄹ까요? (B6, B9, B13)', q: '점심에 무엇을 ( ___ )?', opts: ['먹읍시다', '먹을까요', '먹어요', '먹습니다'], ans: 1, diff: '-(으)ㅂ시다 là rủ rê khẳng định (không đi với từ để hỏi); -(으)ㄹ까요? dùng hỏi ý kiến lịch sự và đi được với từ để hỏi (무엇을, 몇 시에).' },
+    { id: 8, pair: '-겠- vs -(으)ㄹ 거예요 (B8 vs B11)', q: '(Tại nhà hàng, vừa xem xong thực đơn) 저는 불고기를 ( ___ ).', opts: ['먹겠습니다', '먹을 거예요', '먹었어요', '먹으세요'], ans: 0, diff: '-겠- diễn tả quyết định tức thì ngay lúc nói (gọi món, lời hứa); -(으)ㄹ 거예요 là kế hoạch đã dự tính từ trước.' },
+    { id: 9, pair: '부터~까지 vs 에서~까지 (B11 vs B15)', q: '9시( ___ ) 6시까지 일해요. / 집( ___ ) 회사까지 20분 걸려요.', opts: ['부터 / 에서', '에서 / 부터', '부터 / 부터', '에서 / 에서'], ans: 0, diff: 'Khoảng thời gian dùng 부터~까지; khoảng cách địa điểm dùng 에서~까지.' },
+    { id: 10, pair: '에게/한테 vs 께 (B12)', q: '선생님( ___ ) 전화를 드렸어요.', opts: ['한테', '에게', '께', '로'], ans: 2, diff: '에게 (văn viết), 한테 (văn nói thân mật); còn 께 bắt buộc dùng cho đối tượng kính ngữ (선생님, 부모님, 할머니).' },
+    { id: 11, pair: '-고 vs -아/어서 (B11 vs B13)', q: '감기에 ( ___ ) 병원에 갔어요.', opts: ['걸리고', '걸려서', '걸리지만', '걸리려고'], ans: 1, diff: '-아/어서 nối nguyên nhân – kết quả chặt chẽ; -고 chỉ liệt kê hoặc nối hai hành động độc lập theo trình tự.' },
+    { id: 12, pair: '-(으)로 (hướng) vs -(으)로 (phương tiện) (B9 vs B15)', q: '오른쪽( ___ ) 가세요. / 지하철( ___ ) 출근해요.', opts: ['으로 / 로', '로 / 으로', '으로 / 으로', '로 / 로'], ans: 0, diff: 'Cả hai dùng chung quy tắc chia: có patchim +으로 (오른쪽으로), không patchim hoặc patchim ㄹ thì chỉ +로 (지하철로).' }
+  ];
+
+  const MODULES = [
+    { id: 'm1', short: '1. Gốc Hán-Hàn', icon: '🧩' },
+    { id: 'm2', short: '2. Biến âm', icon: '🔊' },
+    { id: 'm3', short: '3. Shadowing', icon: '🎙️' },
+    { id: 'm4', short: '4. Gõ mù 2-Beolsik', icon: '⌨️' },
+    { id: 'm5', short: '5. Câu tủ', icon: '📌' },
+    { id: 'm6', short: '6. Cặp dễ nhầm', icon: '⚔️' },
+    { id: 'm7', short: '7. Thay lõi 2 chiều', icon: '🔄' }
+  ];
+
+  /* ==========================================================================
+     2. SAFE STATE & DUAL PERSISTENCE (localStorage + IndexedDB FALLBACK)
+     ========================================================================== */
+  const STORAGE_KEY = 'kr_sc1_autosave_v6';
+  const IDB_NAME = 'kr_sc1_autosave_db_v6';
+  const IDB_STORE = 'progress';
+
+  function createDefaultState() {
+    return {
+      lessonId: 1,
+      dayIdx: 0,
+      module: 'm1',
+      speed: 0.85,
+      autoKoreanIME: true,
+      masteredWords: {},
+      masteredPronunciations: {},
+      errorNotebook: [],
+      customAnchors: {},
+      lockedGrammars: {},
+      pairNotes: {},
+      pairScores: {},
+      streak: 1,
+      lastVisit: new Date().toDateString(),
+      updatedAt: 0
+    };
+  }
+
+  let state = createDefaultState();
+
+  function isPlainObject(v) {
+    return v !== null && typeof v === 'object' && !Array.isArray(v);
+  }
+
+  function sanitizeState(raw) {
+    const base = createDefaultState();
+    if (!isPlainObject(raw)) return base;
+
+    const lessonId = Number(raw.lessonId);
+    base.lessonId = (Number.isInteger(lessonId) && lessonId >= 1 && lessonId <= 15) ? lessonId : 1;
+
+    const dayIdx = Number(raw.dayIdx);
+    base.dayIdx = (Number.isInteger(dayIdx) && dayIdx >= -1 && dayIdx <= 10) ? dayIdx : 0;
+
+    const validMods = MODULES.map(m => m.id);
+    base.module = validMods.includes(raw.module) ? raw.module : 'm1';
+
+    const sp = Number(raw.speed);
+    base.speed = (sp === 0.7 || sp === 0.85 || sp === 1) ? sp : 0.85;
+
+    base.autoKoreanIME = typeof raw.autoKoreanIME === 'boolean' ? raw.autoKoreanIME : true;
+
+    if (isPlainObject(raw.masteredWords)) {
+      Object.keys(raw.masteredWords).forEach(k => {
+        if (raw.masteredWords[k] === true) base.masteredWords[k] = true;
+      });
+    }
+    if (isPlainObject(raw.masteredPronunciations)) {
+      Object.keys(raw.masteredPronunciations).forEach(k => {
+        if (raw.masteredPronunciations[k] === true) base.masteredPronunciations[k] = true;
+      });
+    }
+    if (Array.isArray(raw.errorNotebook)) {
+      base.errorNotebook = raw.errorNotebook
+        .filter(item => isPlainObject(item) && typeof item.kr === 'string' && item.kr.trim())
+        .map(item => ({
+          kr: item.kr.trim(),
+          vi: typeof item.vi === 'string' ? item.vi : '',
+          addedAt: Number(item.addedAt) || Date.now()
+        }));
+    }
+    if (isPlainObject(raw.customAnchors)) {
+      Object.keys(raw.customAnchors).forEach(k => {
+        if (typeof raw.customAnchors[k] === 'string') base.customAnchors[k] = raw.customAnchors[k];
+      });
+    }
+    if (isPlainObject(raw.lockedGrammars)) {
+      Object.keys(raw.lockedGrammars).forEach(k => {
+        if (raw.lockedGrammars[k] === true) base.lockedGrammars[k] = true;
+      });
+    }
+    if (isPlainObject(raw.pairNotes)) {
+      Object.keys(raw.pairNotes).forEach(k => {
+        if (typeof raw.pairNotes[k] === 'string') base.pairNotes[k] = raw.pairNotes[k];
+      });
+    }
+    if (isPlainObject(raw.pairScores)) {
+      Object.keys(raw.pairScores).forEach(k => {
+        if (typeof raw.pairScores[k] === 'boolean') base.pairScores[k] = raw.pairScores[k];
+      });
+    }
+
+    const st = Number(raw.streak);
+    base.streak = (Number.isInteger(st) && st >= 1) ? st : 1;
+    base.lastVisit = typeof raw.lastVisit === 'string' ? raw.lastVisit : new Date().toDateString();
+    base.updatedAt = Number(raw.updatedAt) || 0;
+
+    // Update streak if returning on a new day
+    const today = new Date().toDateString();
+    if (base.lastVisit !== today) {
+      base.streak += 1;
+      base.lastVisit = today;
+    }
+
+    return base;
+  }
+
+  function loadFromLocalStorage() {
+    try {
+      if (!window.localStorage) return null;
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return sanitizeState(parsed);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function saveToLocalStorage(payload) {
+    try {
+      if (!window.localStorage) return false;
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function openIDB(callback) {
+    try {
+      if (!window.indexedDB) { callback(null); return; }
+      const req = window.indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = function (ev) {
+        try {
+          const db = ev.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        } catch (e) {}
+      };
+      req.onsuccess = function (ev) { callback(ev.target.result); };
+      req.onerror = function () { callback(null); };
+    } catch (err) {
+      callback(null);
+    }
+  }
+
+  function saveToIDB(payload) {
+    openIDB(function (db) {
+      if (!db) return;
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(payload, 'main');
+      } catch (err) {}
+    });
+  }
+
+  function loadFromIDB(callback) {
+    openIDB(function (db) {
+      if (!db) { callback(null); return; }
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get('main');
+        req.onsuccess = function () {
+          callback(req.result ? sanitizeState(req.result) : null);
+        };
+        req.onerror = function () { callback(null); };
+      } catch (err) {
+        callback(null);
+      }
+    });
+  }
+
+  let saveVisualTimer = null;
+  function setSaveBadge(saving) {
+    const pill = document.getElementById('save-status-pill');
+    const txt = document.getElementById('save-status-text');
+    if (!pill || !txt) return;
+    if (saving) {
+      pill.classList.add('saving');
+      txt.textContent = 'Đang lưu...';
+    } else {
+      pill.classList.remove('saving');
+      txt.textContent = 'Đã tự động lưu';
+    }
+  }
+
+  function persistState() {
+    state.updatedAt = Date.now();
+    setSaveBadge(true);
+    saveToLocalStorage(state);
+    saveToIDB(state);
+    updateSidebarStats();
+    clearTimeout(saveVisualTimer);
+    saveVisualTimer = setTimeout(function () {
+      setSaveBadge(false);
+    }, 320);
+  }
+
+  /* ==========================================================================
+     3. UTILITIES: ESCAPING, TOAST, SPEECH SYNTHESIS (ko-KR)
+     ========================================================================== */
+  function escHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function showToast(msg, type) {
+    const box = document.getElementById('toast-container');
+    if (!box) return;
+    const el = document.createElement('div');
+    el.className = 'toast' + (type ? ' ' + type : '');
+    el.textContent = msg;
+    box.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('show'); });
+    setTimeout(function () {
+      el.classList.remove('show');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 280);
+    }, 2200);
+  }
+
+  function speakKR(text, onEnd) {
+    const clean = String(text || '').trim();
+    if (!clean || !window.speechSynthesis) {
+      if (typeof onEnd === 'function') onEnd();
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = 'ko-KR';
+      utter.rate = state.speed || 0.85;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const koVoice = voices.find(v => v.lang && v.lang.toLowerCase().indexOf('ko') === 0);
+      if (koVoice) utter.voice = koVoice;
+      utter.onend = function () { if (typeof onEnd === 'function') onEnd(); };
+      utter.onerror = function () { if (typeof onEnd === 'function') onEnd(); };
+      window.speechSynthesis.speak(utter);
+    } catch (err) {
+      if (typeof onEnd === 'function') onEnd();
+    }
+  }
+
+  /* ==========================================================================
+     4. HANGUL 2-BEOLSIK AUTOMATON, JAMO DIFF & VISUAL KEYBOARD
+     ========================================================================== */
+  const CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  const JUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+  const JONG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+  const COMPOUND_VOWELS = {
+    'ㅗㅏ': 'ㅘ', 'ㅗㅐ': 'ㅙ', 'ㅗㅣ': 'ㅚ',
+    'ㅜㅓ': 'ㅝ', 'ㅜㅔ': 'ㅞ', 'ㅜㅣ': 'ㅟ',
+    'ㅡㅣ': 'ㅢ'
+  };
+  const SPLIT_VOWEL = {
+    'ㅘ': 'ㅗ', 'ㅙ': 'ㅗ', 'ㅚ': 'ㅗ',
+    'ㅝ': 'ㅜ', 'ㅞ': 'ㅜ', 'ㅟ': 'ㅜ',
+    'ㅢ': 'ㅡ'
+  };
+  const COMPOUND_JONG = {
+    'ㄱㅅ': 'ㄳ', 'ㄴㅈ': 'ㄵ', 'ㄴㅎ': 'ㄶ',
+    'ㄹㄱ': 'ㄺ', 'ㄹㅁ': 'ㄻ', 'ㄹㅂ': 'ㄼ', 'ㄹㅅ': 'ㄽ', 'ㄹㅌ': 'ㄾ', 'ㄹㅍ': 'ㄿ', 'ㄹㅎ': 'ㅀ',
+    'ㅂㅅ': 'ㅄ'
+  };
+  const SPLIT_JONG = {
+    'ㄳ': ['ㄱ','ㅅ'], 'ㄵ': ['ㄴ','ㅈ'], 'ㄶ': ['ㄴ','ㅎ'],
+    'ㄺ': ['ㄹ','ㄱ'], 'ㄻ': ['ㄹ','ㅁ'], 'ㄼ': ['ㄹ','ㅂ'], 'ㄽ': ['ㄹ','ㅅ'], 'ㄾ': ['ㄹ','ㅌ'], 'ㄿ': ['ㄹ','ㅍ'], 'ㅀ': ['ㄹ','ㅎ'],
+    'ㅄ': ['ㅂ','ㅅ']
+  };
+
+  function composeSyllable(cho, jung, jong) {
+    const ci = CHO.indexOf(cho);
+    const ji = JUNG.indexOf(jung);
+    const ti = JONG.indexOf(jong || '');
+    if (ci < 0 || ji < 0 || ti < 0) return cho + jung + (jong || '');
+    return String.fromCharCode(0xAC00 + ci * 588 + ji * 28 + ti);
+  }
+
+  function decomposeSyllable(ch) {
+    if (!ch) return null;
+    const code = ch.charCodeAt(0);
+    if (code < 0xAC00 || code > 0xD7A3) return null;
+    const diff = code - 0xAC00;
+    return {
+      cho: CHO[Math.floor(diff / 588)],
+      jung: JUNG[Math.floor((diff % 588) / 28)],
+      jong: JONG[diff % 28]
+    };
+  }
+
+  function compareHangulDetailed(userStr, targetStr) {
+    const u = String(userStr || '').trim().replace(/\s+/g, ' ');
+    const t = String(targetStr || '').trim().replace(/\s+/g, ' ');
+    const isExact = u === t;
+    const diffs = [];
+    const maxLen = Math.max(u.length, t.length);
+    let html = '';
+
+    for (let i = 0; i < maxLen; i++) {
+      const uc = u[i] || '';
+      const tc = t[i] || '';
+      if (uc === tc) {
+        html += '<span class="diff-ok">' + escHtml(tc) + '</span>';
+      } else {
+        html += '<span class="diff-wrong">' + escHtml(uc || '␣') + '</span>';
+        const ud = decomposeSyllable(uc);
+        const td = decomposeSyllable(tc);
+        if (ud && td) {
+          const parts = [];
+          if (ud.cho !== td.cho) parts.push('Phụ âm đầu (' + ud.cho + ' → ' + td.cho + ')');
+          if (ud.jung !== td.jung) parts.push('Nguyên âm (' + ud.jung + ' → ' + td.jung + ')');
+          if (ud.jong !== td.jong) parts.push('Patchim (' + (ud.jong || 'không') + ' → ' + (td.jong || 'không') + ')');
+          diffs.push('Ô "' + uc + '" (đúng: "' + tc + '"): sai ' + parts.join(', '));
+        } else {
+          diffs.push('Vị trí ' + (i + 1) + ': bạn gõ "' + (uc || 'thiếu') + '" (đúng: "' + (tc || 'dư') + '")');
+        }
+      }
+    }
+    return { isExact, html, diffs };
+  }
+
+  const QWERTY_ROWS = [
+    {
+      left: [
+        { code: 'KeyQ', en: 'Q', base: 'ㅂ', shift: 'ㅃ' },
+        { code: 'KeyW', en: 'W', base: 'ㅈ', shift: 'ㅉ' },
+        { code: 'KeyE', en: 'E', base: 'ㄷ', shift: 'ㄸ' },
+        { code: 'KeyR', en: 'R', base: 'ㄱ', shift: 'ㄲ' },
+        { code: 'KeyT', en: 'T', base: 'ㅅ', shift: 'ㅆ' }
+      ],
+      right: [
+        { code: 'KeyY', en: 'Y', base: 'ㅛ' },
+        { code: 'KeyU', en: 'U', base: 'ㅕ' },
+        { code: 'KeyI', en: 'I', base: 'ㅑ' },
+        { code: 'KeyO', en: 'O', base: 'ㅐ', shift: 'ㅒ' },
+        { code: 'KeyP', en: 'P', base: 'ㅔ', shift: 'ㅖ' }
+      ]
+    },
+    {
+      left: [
+        { code: 'KeyA', en: 'A', base: 'ㅁ' },
+        { code: 'KeyS', en: 'S', base: 'ㄴ' },
+        { code: 'KeyD', en: 'D', base: 'ㅇ' },
+        { code: 'KeyF', en: 'F', base: 'ㄹ' },
+        { code: 'KeyG', en: 'G', base: 'ㅎ' }
+      ],
+      right: [
+        { code: 'KeyH', en: 'H', base: 'ㅗ' },
+        { code: 'KeyJ', en: 'J', base: 'ㅓ' },
+        { code: 'KeyK', en: 'K', base: 'ㅏ' },
+        { code: 'KeyL', en: 'L', base: 'ㅣ' }
+      ]
+    },
+    {
+      left: [
+        { code: 'KeyZ', en: 'Z', base: 'ㅋ' },
+        { code: 'KeyX', en: 'X', base: 'ㅌ' },
+        { code: 'KeyC', en: 'C', base: 'ㅊ' },
+        { code: 'KeyV', en: 'V', base: 'ㅍ' }
+      ],
+      right: [
+        { code: 'KeyB', en: 'B', base: 'ㅠ' },
+        { code: 'KeyN', en: 'N', base: 'ㅜ' },
+        { code: 'KeyM', en: 'M', base: 'ㅡ' },
+        { code: 'Comma', en: ',', base: ',' },
+        { code: 'Period', en: '.', base: '.' }
+      ]
+    }
+  ];
+
+  const CODE_TO_KEY = {};
+  QWERTY_ROWS.forEach(r => {
+    r.left.concat(r.right).forEach(k => { CODE_TO_KEY[k.code] = k; });
+  });
+
+  let kbPhysicalShift = false;
+  let kbShiftLocked = false;
+  let activeIMEInputId = 'm4-input';
+  const kbVisibility = { m2: false, m4: true, m5: false, m7: false };
+
+  function isShiftActive() { return kbPhysicalShift || kbShiftLocked; }
+
+  function syncShiftVisuals() {
+    const on = isShiftActive();
+    document.querySelectorAll('.kb-wrap').forEach(el => {
+      el.classList.toggle('kb-shift-on', on);
+    });
+    document.querySelectorAll('.kb-shift-btn').forEach(btn => {
+      btn.classList.toggle('shift-active', on);
+    });
+  }
+
+  function flashKeycap(code) {
+    document.querySelectorAll('[data-key-code="' + code + '"]').forEach(el => {
+      el.classList.add('kb-pressed');
+      clearTimeout(el._t);
+      el._t = setTimeout(function () { el.classList.remove('kb-pressed'); }, 130);
+    });
+  }
+
+  function getTargetIMEInput(fallbackId) {
+    const active = document.activeElement;
+    if (active && active.classList && active.classList.contains('kr-ime-input')) return active;
+    if (activeIMEInputId) {
+      const el = document.getElementById(activeIMEInputId);
+      if (el) return el;
+    }
+    if (fallbackId) {
+      const fb = document.getElementById(fallbackId);
+      if (fb) return fb;
+    }
+    return document.querySelector('.kr-ime-input');
+  }
+
+  // Exact 2-Beolsik Hangul Composer & Jamo-by-Jamo Backspace
+  function processHangulKey(inputEl, jamo) {
+    if (!inputEl) return;
+    const start = typeof inputEl.selectionStart === 'number' ? inputEl.selectionStart : inputEl.value.length;
+    const end = typeof inputEl.selectionEnd === 'number' ? inputEl.selectionEnd : inputEl.value.length;
+    const before = inputEl.value.slice(0, start);
+    const after = inputEl.value.slice(end);
+
+    if (jamo === 'BACKSPACE') {
+      if (start !== end) {
+        inputEl.value = before + after;
+        inputEl.setSelectionRange(before.length, before.length);
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+        return;
+      }
+      if (!before) return;
+      const last = before.slice(-1);
+      const rest = before.slice(0, -1);
+      const dec = decomposeSyllable(last);
+      let newBefore = rest;
+
+      if (dec) {
+        if (dec.jong) {
+          if (SPLIT_JONG[dec.jong]) {
+            newBefore = rest + composeSyllable(dec.cho, dec.jung, SPLIT_JONG[dec.jong][0]);
+          } else {
+            newBefore = rest + composeSyllable(dec.cho, dec.jung, '');
+          }
+        } else if (SPLIT_VOWEL[dec.jung]) {
+          newBefore = rest + composeSyllable(dec.cho, SPLIT_VOWEL[dec.jung], '');
+        } else {
+          newBefore = rest + dec.cho;
+        }
+      } else if (SPLIT_VOWEL[last]) {
+        newBefore = rest + SPLIT_VOWEL[last];
+      }
+
+      inputEl.value = newBefore + after;
+      inputEl.setSelectionRange(newBefore.length, newBefore.length);
+      inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+      return;
+    }
+
+    if (jamo === 'SPACE') jamo = ' ';
+
+    const isV = JUNG.indexOf(jamo) >= 0;
+    const isC = CHO.indexOf(jamo) >= 0;
+
+    if (!isV && !isC) {
+      const nb = before + jamo;
+      inputEl.value = nb + after;
+      inputEl.setSelectionRange(nb.length, nb.length);
+      inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+      return;
+    }
+
+    if (!before) {
+      inputEl.value = jamo + after;
+      inputEl.setSelectionRange(1, 1);
+      inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+      return;
+    }
+
+    const last = before.slice(-1);
+    const rest = before.slice(0, -1);
+    let newBefore = before + jamo;
+
+    if (CHO.indexOf(last) >= 0 && isV) {
+      newBefore = rest + composeSyllable(last, jamo, '');
+    } else if (JUNG.indexOf(last) >= 0 && isV && COMPOUND_VOWELS[last + jamo]) {
+      newBefore = rest + COMPOUND_VOWELS[last + jamo];
+    } else {
+      const dec = decomposeSyllable(last);
+      if (dec) {
+        if (isV) {
+          if (!dec.jong) {
+            if (COMPOUND_VOWELS[dec.jung + jamo]) {
+              newBefore = rest + composeSyllable(dec.cho, COMPOUND_VOWELS[dec.jung + jamo], '');
+            }
+          } else {
+            if (SPLIT_JONG[dec.jong]) {
+              const pair = SPLIT_JONG[dec.jong];
+              newBefore = rest + composeSyllable(dec.cho, dec.jung, pair[0]) + composeSyllable(pair[1], jamo, '');
+            } else if (CHO.indexOf(dec.jong) >= 0) {
+              newBefore = rest + composeSyllable(dec.cho, dec.jung, '') + composeSyllable(dec.jong, jamo, '');
+            }
+          }
+        } else if (isC) {
+          if (!dec.jong) {
+            if (JONG.indexOf(jamo) >= 0) {
+              newBefore = rest + composeSyllable(dec.cho, dec.jung, jamo);
+            }
+          } else if (COMPOUND_JONG[dec.jong + jamo]) {
+            newBefore = rest + composeSyllable(dec.cho, dec.jung, COMPOUND_JONG[dec.jong + jamo]);
+          }
+        }
+      }
+    }
+
+    inputEl.value = newBefore + after;
+    inputEl.setSelectionRange(newBefore.length, newBefore.length);
+    inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function renderIMEToolbar(modKey, prominent) {
+    const on = state.autoKoreanIME;
+    const shown = !!kbVisibility[modKey];
+    return `
+      <div class="ime-bar ${prominent ? '' : 'compact'}">
+        <button type="button" class="ime-toggle ${on ? 'on' : ''}" data-action="toggle-ime">
+          <span class="ime-dot"></span>
+          <span>⌨️ Gõ tiếng Hàn 2-Beolsik (Bàn phím thật): ${on ? 'BẬT' : 'TẮT'}</span>
+        </button>
+        <button type="button" class="btn btn-sm ${shown ? 'btn-blue' : 'btn-white'}" data-action="toggle-kb" data-mod="${modKey}">
+          🗺️ ${shown ? 'Thu gọn sơ đồ phím' : 'Mở sơ đồ phím 2-Beolsik'}
+        </button>
+      </div>
+    `;
+  }
+
+  function renderVisualKeyboard(fallbackInputId, enterAction) {
+    function keyHtml(k) {
+      const hasShift = !!k.shift;
+      return `
+        <button type="button" class="keycap" data-vkey="${k.code}" data-key-code="${k.code}" data-fallback="${fallbackInputId}" title="Phím ${k.en}: ${k.base}${hasShift ? ' (Shift: ' + k.shift + ')' : ''}">
+          <div class="keycap-top">
+            <span class="key-en">${k.en}</span>
+            ${hasShift ? '<span class="key-shift kr">' + k.shift + '</span>' : '<span></span>'}
+          </div>
+          <div class="key-base kr ${hasShift ? 'has-shift' : ''}">${k.base}</div>
+        </button>
+      `;
+    }
+
+    const enterBtn = enterAction
+      ? `<button type="button" class="kb-func-btn enter-btn" data-key-code="Enter" data-action="${enterAction}">↵ Kiểm tra</button>`
+      : `<button type="button" class="kb-func-btn" data-key-code="Enter" data-vkey="Enter" data-fallback="${fallbackInputId}">↵ Xuống dòng</button>`;
+
+    return `
+      <div class="kb-wrap ${isShiftActive() ? 'kb-shift-on' : ''}">
+        <div class="kb-zone-labels">
+          <span style="color:#B45309;">🟧 Tay trái: Phụ âm (Consonants)</span>
+          <span style="color:#0369A1;">🟦 Tay phải: Nguyên âm (Vowels)</span>
+        </div>
+        <div class="kb-board">
+          ${QWERTY_ROWS.map((row, idx) => `
+            <div class="kb-row kb-row-${idx}">
+              <div class="kb-zone-left">${row.left.map(keyHtml).join('')}</div>
+              <div class="kb-zone-right">${row.right.map(keyHtml).join('')}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="kb-func-row">
+          <button type="button" class="kb-func-btn kb-shift-btn ${isShiftActive() ? 'shift-active' : ''}" data-key-code="ShiftLeft" data-action="toggle-shift">⇧ Shift (Chữ đôi)</button>
+          <button type="button" class="kb-func-btn space-btn" data-key-code="Space" data-vkey="Space" data-fallback="${fallbackInputId}">Space</button>
+          <button type="button" class="kb-func-btn bksp-btn" data-key-code="Backspace" data-vkey="Backspace" data-fallback="${fallbackInputId}">⌫ Xóa (1 nét)</button>
+          ${enterBtn}
+        </div>
+        <div class="kb-legend">
+          <div class="kb-leg-box kb-leg-left">
+            <div class="kb-leg-title" style="color:#9A3412;">Phụ âm đôi (Shift + Tay trái)</div>
+            <div class="kb-leg-items kr">
+              <span><b style="color:#2563EB;">ㅃ</b> ← Shift + ㅂ</span>
+              <span><b style="color:#2563EB;">ㅉ</b> ← Shift + ㅈ</span>
+              <span><b style="color:#2563EB;">ㄸ</b> ← Shift + ㄷ</span>
+              <span><b style="color:#2563EB;">ㄲ</b> ← Shift + ㄱ</span>
+              <span><b style="color:#2563EB;">ㅆ</b> ← Shift + ㅅ</span>
+            </div>
+          </div>
+          <div class="kb-leg-box kb-leg-right">
+            <div class="kb-leg-title" style="color:#075985;">Nguyên âm đôi (Shift + Tay phải)</div>
+            <div class="kb-leg-items kr">
+              <span><b style="color:#2563EB;">ㅒ</b> ← Shift + ㅐ</span>
+              <span><b style="color:#2563EB;">ㅖ</b> ← Shift + ㅔ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ==========================================================================
+     5. PROGRESS CALCULATION, SIDEBAR & HEADER RENDERING
+     ========================================================================== */
+  function getCurrentLesson() {
+    return LESSONS.find(l => l.id === state.lessonId) || LESSONS[0];
+  }
+
+  function getCurrentDayWords() {
+    return getCurrentLesson().words;
+  }
+
+  function getLessonProgress(lesson) {
+    const doneVocab = lesson.words.filter(w => state.masteredWords[w.id] === true).length;
+    const doneGrammar = lesson.grammars.filter(g => state.lockedGrammars[g.id] === true).length;
+    const doneItems = doneVocab + doneGrammar;
+    const totalItems = lesson.words.length + lesson.grammars.length;
+    const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+    return { doneVocab, totalVocab: lesson.words.length, doneGrammar, totalGrammar: lesson.grammars.length, doneItems, totalItems, pct };
+  }
+
+  function renderProgressRingSVG(pct) {
+    const r = 11.5;
+    const c = 2 * Math.PI * r;
+    if (pct >= 100) {
+      return `
+        <svg class="progress-ring-svg" viewBox="0 0 28 28" aria-label="Hoàn thành 100%">
+          <circle cx="14" cy="14" r="13" fill="#10B981"></circle>
+          <path d="M9.2 14.3L12.5 17.6L19 10.6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      `;
+    }
+    const offset = c * (1 - pct / 100);
+    return `
+      <svg class="progress-ring-svg" viewBox="0 0 28 28" aria-label="Tiến độ ${pct}%">
+        <circle cx="14" cy="14" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="2.6"></circle>
+        ${pct > 0 ? `<circle class="progress-ring-arc" cx="14" cy="14" r="${r}" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" transform="rotate(-90 14 14)"></circle>` : ''}
+        <text x="14" y="14.5" text-anchor="middle" dominant-baseline="central" font-size="7.5" font-weight="800" fill="${pct > 0 ? '#059669' : '#94A3B8'}">${pct}%</text>
+      </svg>
+    `;
+  }
+
+  function updateSidebarStats() {
+    const vocabCount = Object.keys(state.masteredWords).filter(k => state.masteredWords[k] === true).length;
+    const gramCount = Object.keys(state.lockedGrammars).filter(k => state.lockedGrammars[k] === true).length;
+    const elV = document.getElementById('stat-vocab');
+    const elG = document.getElementById('stat-grammar');
+    const elS = document.getElementById('stat-streak');
+    const elE = document.getElementById('stat-errors');
+    if (elV) elV.textContent = String(vocabCount);
+    if (elG) elG.textContent = String(gramCount);
+    if (elS) elS.textContent = String(state.streak);
+    if (elE) elE.textContent = String(state.errorNotebook.length);
+  }
+
+  function renderChrome() {
+    const curLesson = getCurrentLesson();
+
+    // 1. Sidebar 15-Lesson Menu
+    const menuEl = document.getElementById('lesson-menu');
+    if (menuEl) {
+      menuEl.innerHTML = LESSONS.map(l => {
+        const prog = getLessonProgress(l);
+        const active = l.id === state.lessonId;
+        return `
+          <button type="button" class="lesson-item ${active ? 'active' : ''}" data-action="select-lesson" data-lesson="${l.id}" title="Đã thuộc ${prog.doneVocab}/${prog.totalVocab} từ · Chốt ${prog.doneGrammar}/${prog.totalGrammar} ngữ pháp (${prog.pct}%)">
+            <span class="lesson-name">Bài ${l.id}: ${escHtml(l.title)}</span>
+            ${renderProgressRingSVG(prog.pct)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 2. Workspace Header Progress
+    const curProg = getLessonProgress(curLesson);
+    const hTitle = document.getElementById('header-title');
+    const hPct = document.getElementById('header-pct-badge');
+    const hItems = document.getElementById('header-items-badge');
+    const hBar = document.getElementById('header-progress-bar');
+
+    if (hTitle) hTitle.textContent = `Bài ${curLesson.id}: ${curLesson.title}`;
+    if (hPct) {
+      hPct.textContent = curProg.pct === 100 ? '✓ 100% Hoàn thành' : curProg.pct + '%';
+      hPct.className = curProg.pct === 100 ? 'badge badge-green-solid' : 'badge badge-green';
+    }
+    if (hItems) hItems.textContent = `${curProg.doneItems}/${curProg.totalItems} mục (${curProg.doneVocab} từ · ${curProg.doneGrammar} ngữ pháp)`;
+    if (hBar) hBar.style.width = curProg.pct + '%';
+
+    // 3. 7 Module Horizontal Tabs
+    const tabEl = document.getElementById('module-tabs');
+    if (tabEl) {
+      tabEl.innerHTML = MODULES.map(m => `
+        <button type="button" class="mod-tab ${state.module === m.id ? 'active' : ''}" data-action="select-module" data-mod="${m.id}">
+          <span>${m.icon}</span>
+          <span>${m.short}</span>
+        </button>
+      `).join('');
+    }
+
+    // 4. Speed Controls & Mobile Subtitle
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.speed) === state.speed);
+    });
+    const mobSpeed = document.getElementById('mobile-speed');
+    if (mobSpeed) mobSpeed.value = String(state.speed);
+    const mobSub = document.getElementById('mobile-subtitle');
+    if (mobSub) {
+      mobSub.textContent = `Bài ${curLesson.id} (${curProg.pct}%) · ${curLesson.title}`;
+    }
+
+    updateSidebarStats();
+  }
+
+  /* ==========================================================================
+     6. MODULE-LOCAL RUNTIME STATES & RENDERERS (7 MODULES)
+     ========================================================================== */
+  // Module 1 State
+  let m1SubTab = 'cards';
+  let m1Idx = 0;
+  let m1Flipped = false;
+  let m1Match = null;
+
+  function buildMatchGame(words) {
+    const pool = words.length > 6
+      ? words.slice().sort(() => Math.random() - 0.5).slice(0, 6)
+      : words.slice();
+    const left = pool.map(w => ({ id: w.id, text: w.kr, matched: false }));
+    const right = pool.slice().sort(() => Math.random() - 0.5).map(w => ({ id: w.id, text: w.vi, matched: false }));
+    m1Match = { sig: String(state.lessonId), left, right, selL: null, selR: null, done: 0 };
+  }
+
+  function renderModule1(container) {
+    const words = getCurrentDayWords();
+    if (m1Idx >= words.length) m1Idx = 0;
+    const cur = words[m1Idx];
+    const sig = String(state.lessonId);
+    if (!m1Match || m1Match.sig !== sig) buildMatchGame(words);
+
+    const isMastered = state.masteredWords[cur.id] === true;
+
+    let bodyHtml = '';
+    if (m1SubTab === 'cards') {
+      bodyHtml = `
+        <div class="grid-m1">
+          <!-- Flashcard -->
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div class="between mb-3">
+              <span style="font-size:12px;font-weight:700;color:var(--muted);">Thẻ ${m1Idx + 1} / ${words.length} · Bấm thẻ để lật</span>
+              <span class="badge ${isMastered ? 'badge-green' : 'badge-gray'}">${isMastered ? '✓ Đã thuộc' : 'Chưa thuộc'}</span>
+            </div>
+
+            <div class="perspective" data-action="flip-card">
+              <div id="fc-inner" class="flip-inner ${m1Flipped ? 'flipped' : ''}">
+                <div class="flip-face flip-front">
+                  <div class="fc-word kr">${escHtml(cur.kr)}</div>
+                  <button type="button" class="btn btn-blue btn-sm" data-speak="${escHtml(cur.kr)}">🔊 Nghe phát âm</button>
+                </div>
+                <div class="flip-face flip-back">
+                  <div class="fc-meaning">${escHtml(cur.vi)}</div>
+                  ${cur.note ? '<div class="fc-note kr">💡 ' + escHtml(cur.note) + '</div>' : '<div style="font-size:12px;color:var(--muted);">Đọc thẳng theo mặt chữ</div>'}
+                  <button type="button" class="btn btn-white btn-sm mt-3" data-speak="${escHtml(cur.kr)}">🔊 Nghe lại</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="between mt-4" style="padding-top:12px;border-top:1px solid #F1F5F9;">
+              <div class="row">
+                <button type="button" class="btn btn-gray btn-sm" data-action="m1-prev">← Trước</button>
+                <button type="button" class="btn btn-gray btn-sm" data-action="m1-next">Sau →</button>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-amber btn-sm" data-action="m1-mark" data-wid="${cur.id}" data-val="0">Chưa thuộc</button>
+                <button type="button" class="btn btn-green btn-sm" data-action="m1-mark" data-wid="${cur.id}" data-val="1">✓ Đã thuộc</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Word List -->
+          <div class="card">
+            <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#94A3B8;margin-bottom:10px;">
+              Danh sách từ vựng Bài ${state.lessonId} (${words.length} từ)
+            </div>
+            <div class="word-list-scroll">
+              ${words.map((w, i) => `
+                <div class="word-row ${i === m1Idx ? 'active' : ''}" data-action="m1-pick" data-idx="${i}">
+                  <div style="min-width:0;">
+                    <div class="kr" style="font-size:14px;font-weight:700;color:var(--text);">${escHtml(w.kr)}</div>
+                    <div style="font-size:12px;color:var(--muted);">${escHtml(w.vi)}</div>
+                  </div>
+                  <div class="row" style="flex-shrink:0;">
+                    <button type="button" class="btn btn-white btn-sm" data-speak="${escHtml(w.kr)}" title="Nghe">🔊</button>
+                    <span style="font-size:13px;">${state.masteredWords[w.id] ? '✅' : '⚪'}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Matching Mini-game -->
+        <div class="card">
+          <div class="between mb-3">
+            <div>
+              <h3 style="font-size:14.5px;font-weight:800;">🎮 Mini-game: Ghép cặp nhanh (Hàn – Việt)</h3>
+              <p style="font-size:12px;color:var(--muted);">Chọn 1 từ tiếng Hàn bên trái và nghĩa tiếng Việt tương ứng bên phải.</p>
+            </div>
+            <button type="button" class="btn btn-gray btn-sm" data-action="m1-reset-match">Chơi lại / Đổi từ</button>
+          </div>
+          <div class="grid-2">
+            <div class="stack" style="gap:8px;">
+              ${m1Match.left.map((it, idx) => `
+                <button type="button" class="match-btn kr ${it.matched ? 'matched' : (m1Match.selL === idx ? 'selected' : '')}" ${it.matched ? 'disabled' : ''} data-action="m1-match" data-side="L" data-idx="${idx}">
+                  ${it.matched ? '✓ ' : ''}${escHtml(it.text)}
+                </button>
+              `).join('')}
+            </div>
+            <div class="stack" style="gap:8px;">
+              ${m1Match.right.map((it, idx) => `
+                <button type="button" class="match-btn ${it.matched ? 'matched' : (m1Match.selR === idx ? 'selected' : '')}" ${it.matched ? 'disabled' : ''} data-action="m1-match" data-side="R" data-idx="${idx}">
+                  ${it.matched ? '✓ ' : ''}${escHtml(it.text)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="card">
+          <h3 style="font-size:15.5px;font-weight:800;margin-bottom:4px;">🌳 Tra cứu 14 Gốc Hán-Hàn cốt lõi</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Bấm vào từng từ để nghe phát âm bản xứ và nhớ theo cụm cố định.</p>
+          <div class="grid-2">
+            ${HANJA_ROOTS.map(r => `
+              <div style="padding:14px;border-radius:13px;background:#F8FAFC;border:1px solid var(--border);">
+                <div style="font-size:14px;font-weight:800;color:var(--blue-dark);margin-bottom:8px;">${escHtml(r.root)}</div>
+                <div class="row-wrap mb-2">
+                  ${r.words.map(w => `<button type="button" class="btn btn-white btn-sm kr" data-speak="${escHtml(w)}">🔊 ${escHtml(w)}</button>`).join('')}
+                </div>
+                <div style="font-size:12px;color:#065F46;background:var(--green-soft);border:1px solid var(--green-border);padding:6px 10px;border-radius:9px;">
+                  <b>Cụm nhớ nhanh:</b> ${escHtml(r.chunks.join(' · '))}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:15.5px;font-weight:800;margin-bottom:12px;">🌿 4 Hệ thống Thuần Hàn & Kính ngữ</h3>
+          <div class="grid-2">
+            ${NATIVE_SYSTEMS.map(sys => `
+              <div style="padding:14px;border-radius:13px;background:var(--green-soft);border:1px solid var(--green-border);">
+                <div style="font-size:13.5px;font-weight:800;color:var(--green-dark);margin-bottom:8px;">${escHtml(sys.title)}</div>
+                <div class="row-wrap">
+                  ${sys.items.map(it => `<button type="button" class="btn btn-white btn-sm kr" data-speak="${escHtml(it.replace(/[↔→]/g, ', '))}">${escHtml(it)}</button>`).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    container.innerHTML = `
+      <div class="pill-switch">
+        <button type="button" class="btn btn-sm ${m1SubTab === 'cards' ? 'btn-blue' : ''}" data-action="m1-subtab" data-tab="cards">1A. Flashcard & Ghép cặp</button>
+        <button type="button" class="btn btn-sm ${m1SubTab === 'hanja' ? 'btn-green' : ''}" data-action="m1-subtab" data-tab="hanja">1B. 14 Gốc Hán-Hàn & Thuần Hàn</button>
+      </div>
+      ${bodyHtml}
+    `;
+  }
+
+  // Module 2 State (Giải mã Biến âm)
+  let m2Filter = 'lesson';
+  let m2Idx = 0;
+  let m2InputVal = '';
+  let m2Feedback = null;
+
+  function getM2List() {
+    if (m2Filter === 'lesson') {
+      const sub = PRONUNCIATION_BANK.filter(x => x.lesson === state.lessonId);
+      return sub.length ? sub : PRONUNCIATION_BANK;
+    }
+    if (m2Filter === 'all') return PRONUNCIATION_BANK;
+    return PRONUNCIATION_BANK.filter(x => x.group === m2Filter);
+  }
+
+  function renderModule2(container) {
+    const items = getM2List();
+    if (m2Idx >= items.length) m2Idx = 0;
+    const item = items[m2Idx];
+    activeIMEInputId = 'm2-input';
+    const filters = [
+      { id: 'lesson', label: 'Bài ' + state.lessonId },
+      { id: 'all', label: 'Toàn khóa (' + PRONUNCIATION_BANK.length + ')' },
+      { id: 'Nối âm', label: 'Nối âm' },
+      { id: 'Căng âm', label: 'Căng âm' },
+      { id: 'Bật hơi', label: 'Bật hơi' },
+      { id: 'Mũi hóa / Lỏng hóa', label: 'Mũi/Lỏng hóa' },
+      { id: 'Patchim kép & ㅎ', label: 'Patchim kép & ㅎ' },
+      { id: 'Đặc biệt', label: 'Đặc biệt' }
+    ];
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="row-wrap mb-3">
+          ${filters.map(f => `<button type="button" class="filter-chip ${m2Filter === f.id ? 'active' : ''}" data-action="m2-filter" data-filter="${escHtml(f.id)}">${escHtml(f.label)}</button>`).join('')}
+        </div>
+
+        <div style="max-width:640px;margin:0 auto;text-align:center;">
+          <div style="font-size:12px;font-weight:700;color:var(--muted);">Câu ${m2Idx + 1} / ${items.length} · Bài ${item.lesson} · Nhóm: ${escHtml(item.group)}</div>
+          <div style="font-size:13px;font-weight:700;color:var(--blue-dark);margin:6px 0 12px;">Mặt chữ viết dưới đây được đọc thực tế [...] như thế nào?</div>
+
+          <div class="kr" style="font-size:38px;font-weight:800;background:var(--blue-soft);border:1.5px solid var(--blue-border);border-radius:16px;padding:24px 16px;margin-bottom:14px;">
+            ${escHtml(item.word)}
+          </div>
+
+          <div style="text-align:left;">${renderIMEToolbar('m2', false)}</div>
+          <div class="row mb-3">
+            <input id="m2-input" type="text" autocomplete="off" class="text-input kr kr-ime-input" value="${escHtml(m2InputVal)}" placeholder="Gõ cách đọc [...] (VD: qozhkwja → 배콰점)..." />
+            <button type="button" class="btn btn-blue" style="flex-shrink:0;" data-action="m2-check-input">Kiểm tra</button>
+            <button type="button" class="btn btn-white" style="flex-shrink:0;" data-action="m2-reveal">Lật đáp án</button>
+          </div>
+
+          ${kbVisibility.m2 ? '<div style="text-align:left;margin-bottom:14px;">' + renderVisualKeyboard('m2-input', 'm2-check-input') + '</div>' : ''}
+
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#94A3B8;margin-bottom:8px;">Hoặc chọn nhanh 1 trong 4 cách đọc</div>
+          <div class="grid-2 mb-3">
+            ${item.opts.map(opt => `
+              <button type="button" class="btn btn-gray kr" style="padding:12px;font-size:15.5px;" data-action="m2-pick-opt" data-opt="${escHtml(opt)}">[${escHtml(opt)}]</button>
+            `).join('')}
+          </div>
+
+          ${m2Feedback ? `
+            <div class="${m2Feedback.ok ? 'feedback-ok' : 'feedback-err'}" style="text-align:left;margin-bottom:14px;">
+              <div class="between">
+                <div>
+                  <b>${m2Feedback.revealed ? '👁️ Đáp án chuẩn:' : (m2Feedback.ok ? '✅ Chính xác!' : '❌ Chưa đúng!')}</b>
+                  Cách đọc thực tế: <span class="kr" style="font-size:16px;font-weight:800;">[${escHtml(item.ans)}]</span>
+                </div>
+                <button type="button" class="btn btn-white btn-sm" data-speak="${escHtml(item.word)}">🔊 Nghe & đọc to 3 lần</button>
+              </div>
+              <div style="margin-top:6px;font-size:12.5px;">💡 <b>Quy tắc:</b> ${escHtml(item.rule)}</div>
+            </div>
+          ` : ''}
+
+          <div class="between" style="padding-top:12px;border-top:1px solid #F1F5F9;">
+            <button type="button" class="btn btn-gray btn-sm" data-action="m2-prev">← Câu trước</button>
+            <button type="button" class="btn btn-blue btn-sm" data-action="m2-next">Câu tiếp →</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 3 State (Shadowing 2 lớp)
+  let m3Blind = false;
+  let m3ShowVi = true;
+  let m3Looping = false;
+  let m3LoopTimer = null;
+  let m3ActiveLine = -1;
+
+  function stopShadowing() {
+    m3Looping = false;
+    m3ActiveLine = -1;
+    if (m3LoopTimer) clearTimeout(m3LoopTimer);
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+
+  function runShadowingStep(lines, idx) {
+    if (!m3Looping || idx >= lines.length) {
+      stopShadowing();
+      if (state.module === 'm3') renderCurrentModule();
+      return;
+    }
+    m3ActiveLine = idx;
+    document.querySelectorAll('.sh-line').forEach(el => el.classList.remove('speaking'));
+    const curEl = document.getElementById('sh-line-' + idx);
+    if (curEl) curEl.classList.add('speaking');
+
+    speakKR(lines[idx], function () {
+      if (!m3Looping) return;
+      m3LoopTimer = setTimeout(function () {
+        runShadowingStep(lines, idx + 1);
+      }, 1500);
+    });
+  }
+
+  function renderModule3(container) {
+    const l = getCurrentLesson();
+    container.innerHTML = `
+      <div class="card between">
+        <div class="row-wrap">
+          <button type="button" class="btn btn-sm ${!m3Blind ? 'btn-blue' : 'btn-gray'}" data-action="m3-blind" data-val="0">👁️ Lớp 1: Mở chữ</button>
+          <button type="button" class="btn btn-sm ${m3Blind ? 'btn-green' : 'btn-gray'}" data-action="m3-blind" data-val="1">🙈 Lớp 2: Che chữ (Blind Shadowing)</button>
+          <button type="button" class="btn btn-sm btn-white" data-action="m3-toggle-vi">${m3ShowVi ? 'Ẩn dịch Việt' : 'Hiện dịch Việt'}</button>
+        </div>
+        <button type="button" class="btn btn-sm ${m3Looping ? 'btn-rose' : 'btn-blue'}" data-action="m3-loop">
+          ${m3Looping ? '⏹ Dừng Auto-Shadowing' : '▶ Auto-Shadowing (nghỉ 1.5s)'}
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="between mb-3">
+          <h3 style="font-size:14.5px;font-weight:800;color:var(--blue-dark);">💬 Hội thoại Bài ${l.id}: ${escHtml(l.title)}</h3>
+          <button type="button" class="btn btn-white btn-sm" data-action="m3-play-part" data-part="dialogue">🔊 Nghe cả hội thoại</button>
+        </div>
+        <div class="stack" style="gap:9px;">
+          ${l.dialogue.map((d, i) => `
+            <div id="sh-line-${i}" class="sh-line ${m3ActiveLine === i ? 'speaking' : ''}">
+              <div style="flex:1;min-width:0;">
+                <span class="badge badge-blue" style="margin-bottom:5px;">${escHtml(d.sp)}</span>
+                <div class="kr ${m3Blind ? 'blind-blur' : ''}" data-action="peek-blur" style="font-size:16px;font-weight:700;color:var(--text);">${escHtml(d.kr)}</div>
+                ${m3ShowVi ? '<div style="font-size:12.5px;color:var(--muted);margin-top:4px;">' + escHtml(d.vi) + '</div>' : ''}
+              </div>
+              <button type="button" class="btn btn-white btn-sm" data-speak="${escHtml(d.kr)}" title="Nghe câu này">🔊</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="between mb-3">
+          <h3 style="font-size:14.5px;font-weight:800;color:var(--green-dark);">📖 Bài đọc hiểu Bài ${l.id}</h3>
+          <button type="button" class="btn btn-white btn-sm" data-action="m3-play-part" data-part="reading">🔊 Nghe cả bài đọc</button>
+        </div>
+        <div class="stack" style="gap:9px;">
+          ${l.reading.map((r, i) => {
+            const lineIdx = l.dialogue.length + i;
+            return `
+              <div id="sh-line-${lineIdx}" class="sh-line ${m3ActiveLine === lineIdx ? 'speaking' : ''}">
+                <div style="flex:1;min-width:0;">
+                  <div class="kr ${m3Blind ? 'blind-blur' : ''}" data-action="peek-blur" style="font-size:16px;font-weight:700;color:var(--text);">${escHtml(r.kr)}</div>
+                  ${m3ShowVi ? '<div style="font-size:12.5px;color:var(--muted);margin-top:4px;">' + escHtml(r.vi) + '</div>' : ''}
+                </div>
+                <button type="button" class="btn btn-white btn-sm" data-speak="${escHtml(r.kr)}" title="Nghe câu này">🔊</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        ${m3Blind ? '<p style="font-size:12px;color:var(--muted);margin-top:10px;">💡 Mẹo: Khi đang bật Che chữ, bấm trực tiếp vào dòng chữ bị làm mờ để hé xem nhanh.</p>' : ''}
+      </div>
+    `;
+  }
+
+  // Module 4 State (Nghe & Gõ mù 2-Beolsik)
+  let m4Mode = 'lesson';
+  let m4Idx = 0;
+  let m4InputVal = '';
+  let m4Feedback = null;
+
+  function getM4Words() {
+    if (m4Mode === 'lesson') return getCurrentLesson().words;
+    if (m4Mode === 'errors') {
+      return state.errorNotebook.map(e => {
+        const found = ALL_WORDS.find(w => w.kr === e.kr);
+        return found || { id: 'err_' + e.kr, lessonId: state.lessonId, kr: e.kr, vi: e.vi || 'Từ trong Sổ lỗi 24h', note: '' };
+      });
+    }
+    const trapList = SPELLING_TRAPS[m4Mode];
+    if (trapList) {
+      return trapList.map(kr => {
+        const found = ALL_WORDS.find(w => w.kr === kr);
+        return found || { id: 'trap_' + kr, lessonId: state.lessonId, kr: kr, vi: 'Bẫy chính tả (' + m4Mode + ')', note: '' };
+      });
+    }
+    return getCurrentLesson().words;
+  }
+
+  function addToErrorNotebook(word) {
+    if (!word || !word.kr) return;
+    const exists = state.errorNotebook.some(e => e.kr === word.kr);
+    if (!exists) {
+      state.errorNotebook.unshift({ kr: word.kr, vi: word.vi || '', addedAt: Date.now() });
+    }
+  }
+
+  function removeFromErrorNotebook(kr) {
+    state.errorNotebook = state.errorNotebook.filter(e => e.kr !== kr);
+  }
+
+  function checkM4Input() {
+    const words = getM4Words();
+    if (!words.length) return;
+    const word = words[m4Idx];
+    const inp = document.getElementById('m4-input');
+    const val = (inp ? inp.value : m4InputVal).trim();
+    m4InputVal = val;
+
+    if (!val) {
+      showToast('Hãy gõ từ tiếng Hàn trước khi kiểm tra!', 'warn');
+      if (inp) inp.focus();
+      return;
+    }
+
+    const res = compareHangulDetailed(val, word.kr);
+    m4Feedback = { ok: res.isExact, html: res.html, diffs: res.diffs, target: word.kr, note: word.note };
+
+    if (res.isExact) {
+      if (word.id && ALL_WORDS.some(w => w.id === word.id)) {
+        state.masteredWords[word.id] = true;
+      }
+      removeFromErrorNotebook(word.kr);
+      persistState();
+      renderChrome();
+      showToast('Chính xác! Đã tự động cập nhật tiến độ ✓', 'success');
+    } else {
+      addToErrorNotebook(word);
+      persistState();
+      renderChrome();
+      showToast('Đã lưu vào Sổ lỗi 24h để ôn lại 🎯', 'warn');
+    }
+    renderCurrentModule();
+    const newInp = document.getElementById('m4-input');
+    if (newInp) newInp.focus();
+  }
+
+  function renderModule4(container) {
+    const words = getM4Words();
+    if (m4Idx >= words.length) m4Idx = 0;
+    activeIMEInputId = 'm4-input';
+
+    const modes = [
+      { id: 'lesson', label: 'Toàn Bài ' + state.lessonId + ' (' + getCurrentLesson().words.length + ' từ)' },
+      { id: 'errors', label: '🎯 Sổ lỗi 24h (' + state.errorNotebook.length + ')' },
+      { id: 'Patchim kép', label: '⚠️ Patchim kép' },
+      { id: 'Patchim đồng âm', label: '⚠️ Patchim đồng âm' },
+      { id: 'Nguyên âm ㅐ/ㅔ', label: '⚠️ Nguyên âm ㅐ/ㅔ' },
+      { id: 'Căng & Bật hơi', label: '⚠️ Căng & Bật hơi' }
+    ];
+
+    if (!words.length) {
+      container.innerHTML = `
+        <div class="card">
+          <div class="row-wrap mb-3">
+            ${modes.map(m => `<button type="button" class="filter-chip ${m4Mode === m.id ? 'active' : ''}" data-action="m4-mode" data-mode="${escHtml(m.id)}">${escHtml(m.label)}</button>`).join('')}
+          </div>
+          <div style="text-align:center;padding:36px 16px;">
+            <div style="font-size:36px;margin-bottom:8px;">🎉</div>
+            <h3 style="font-size:16px;font-weight:800;color:var(--green-dark);">Sổ lỗi 24h đang trống!</h3>
+            <p style="font-size:13px;color:var(--muted);margin-top:4px;">Bạn chưa có từ gõ sai nào. Hãy luyện từ vựng của bài hoặc thử thách với 4 nhóm bẫy chính tả.</p>
+            <button type="button" class="btn btn-blue mt-3" data-action="m4-mode" data-mode="lesson">Quay về luyện Bài ${state.lessonId}</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const cur = words[m4Idx];
+    const isMastered = cur.id && state.masteredWords[cur.id] === true;
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="row-wrap mb-3">
+          ${modes.map(m => `<button type="button" class="filter-chip ${m4Mode === m.id ? 'active' : ''}" data-action="m4-mode" data-mode="${escHtml(m.id)}">${escHtml(m.label)}</button>`).join('')}
+        </div>
+
+        <div style="max-width:740px;margin:0 auto;">
+          <div style="text-align:center;margin-bottom:14px;">
+            <div class="row-wrap" style="justify-content:center;margin-bottom:6px;">
+              <span style="font-size:12px;font-weight:700;color:var(--muted);">Câu ${m4Idx + 1} / ${words.length}</span>
+              ${isMastered ? '<span class="badge badge-green">✓ Đã thuộc</span>' : ''}
+            </div>
+            <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px;">
+              Nghĩa gợi ý: <span style="color:var(--blue-dark);">${escHtml(cur.vi)}</span>
+            </div>
+            <button type="button" class="btn btn-blue btn-lg" data-speak="${escHtml(cur.kr)}">
+              🔊 Nghe phát âm để gõ mù
+            </button>
+          </div>
+
+          ${renderIMEToolbar('m4', true)}
+
+          <div class="row mb-2">
+            <input id="m4-input" type="text" autocomplete="off" class="text-input kr kr-ime-input" style="font-size:18px;padding:12px 14px;" value="${escHtml(m4InputVal)}" placeholder="Gõ trực tiếp bàn phím thật (VD: dks + sud → 안녕) hoặc bấm phím bên dưới..." />
+            <button type="button" class="btn btn-green btn-lg" style="flex-shrink:0;" data-action="m4-check">Kiểm tra</button>
+          </div>
+
+          ${m4Feedback ? `
+            <div class="${m4Feedback.ok ? 'feedback-ok' : 'feedback-err'} mt-3">
+              ${m4Feedback.ok ? `
+                <div class="between">
+                  <div>
+                    <b>✅ Chính xác 100%!</b>
+                    Đáp án: <span class="kr" style="font-size:18px;font-weight:800;">${escHtml(m4Feedback.target)}</span>
+                  </div>
+                  <button type="button" class="btn btn-white btn-sm" data-speak="${escHtml(m4Feedback.target)}">🔊 Nghe lại</button>
+                </div>
+                ${m4Feedback.note ? '<div style="margin-top:6px;font-size:12.5px;">💡 ' + escHtml(m4Feedback.note) + '</div>' : ''}
+              ` : `
+                <div class="between mb-2">
+                  <div>
+                    <b>❌ Chưa khớp chính tả!</b>
+                    Bạn gõ: <span class="kr" style="font-size:17px;">${m4Feedback.html}</span> ·
+                    Đúng: <span class="kr" style="font-size:18px;font-weight:800;color:#059669;">${escHtml(m4Feedback.target)}</span>
+                  </div>
+                  <button type="button" class="btn btn-white btn-sm" data-speak="${escHtml(m4Feedback.target)}">🔊 Nghe lại</button>
+                </div>
+                ${m4Feedback.diffs.length ? `
+                  <div style="background:rgba(255,255,255,0.8);border-radius:9px;padding:8px 10px;font-size:12px;">
+                    <b>🔍 Phân tích lỗi Jamo / Patchim:</b>
+                    <ul style="margin:4px 0 0 18px;">
+                      ${m4Feedback.diffs.map(d => '<li class="kr">' + escHtml(d) + '</li>').join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+              `}
+            </div>
+          ` : ''}
+
+          ${kbVisibility.m4 ? renderVisualKeyboard('m4-input', 'm4-check') : ''}
+
+          <div class="between mt-4" style="padding-top:12px;border-top:1px solid #F1F5F9;">
+            <button type="button" class="btn btn-gray btn-sm" data-action="m4-prev">← Từ trước</button>
+            <button type="button" class="btn btn-white btn-sm" data-action="m4-show-ans">👁️ Hé xem đáp án</button>
+            <button type="button" class="btn btn-blue btn-sm" data-action="m4-next">Từ tiếp →</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 5 State (45 Câu tủ cá nhân)
+  let m5Scope = 'lesson';
+
+  function renderModule5(container) {
+    const l = getCurrentLesson();
+    const list = m5Scope === 'lesson' ? l.grammars : ALL_GRAMMARS;
+    const firstId = list.length ? 'm5-anchor-' + list[0].id : '';
+    if (!activeIMEInputId || !activeIMEInputId.startsWith('m5-anchor-')) {
+      activeIMEInputId = firstId;
+    }
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="between mb-3">
+          <div class="pill-switch">
+            <button type="button" class="btn btn-sm ${m5Scope === 'lesson' ? 'btn-blue' : ''}" data-action="m5-scope" data-scope="lesson">Ngữ pháp Bài ${l.id} (${l.grammars.length})</button>
+            <button type="button" class="btn btn-sm ${m5Scope === 'all' ? 'btn-green' : ''}" data-action="m5-scope" data-scope="all">Toàn bộ 45 Câu tủ</button>
+          </div>
+          <span style="font-size:12px;color:var(--muted);font-weight:600;">1 ngữ pháp = 1 câu tủ cá nhân gắn với đời sống của bạn</span>
+        </div>
+
+        ${renderIMEToolbar('m5', false)}
+        ${kbVisibility.m5 ? '<div class="mb-3">' + renderVisualKeyboard(firstId, null) + '</div>' : ''}
+
+        <div class="stack" style="gap:12px;">
+          ${list.map(g => {
+            const locked = state.lockedGrammars[g.id] === true;
+            const anchorVal = typeof state.customAnchors[g.id] === 'string' ? state.customAnchors[g.id] : g.anchor;
+            return `
+              <div style="padding:14px;border-radius:14px;border:1.5px solid ${locked ? 'var(--green-border)' : 'var(--border)'};background:${locked ? 'rgba(236,253,245,0.45)' : '#F8FAFC'};">
+                <div class="between mb-2">
+                  <div class="row-wrap">
+                    <span class="badge badge-blue">Bài ${g.lessonId} · #${g.id}</span>
+                    <span class="kr" style="font-size:15px;font-weight:800;color:var(--text);">${escHtml(g.formula)}</span>
+                  </div>
+                  <button type="button" class="btn btn-sm ${locked ? 'btn-green' : 'btn-white'}" data-action="m5-lock" data-gid="${g.id}">
+                    ${locked ? '✓ Đã chốt câu tủ' : '📌 Chốt câu tủ'}
+                  </button>
+                </div>
+                <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">${escHtml(g.desc)}</p>
+
+                <div class="row mb-2">
+                  <input id="m5-anchor-${g.id}" type="text" autocomplete="off" class="text-input kr kr-ime-input" data-anchor-gid="${g.id}" value="${escHtml(anchorVal)}" placeholder="Tự viết câu tủ cá nhân của bạn..." />
+                  <button type="button" class="btn btn-blue btn-sm" style="flex-shrink:0;" data-action="m5-speak" data-gid="${g.id}" title="Nghe câu tủ">🔊</button>
+                  <button type="button" class="btn btn-gray btn-sm" style="flex-shrink:0;" data-action="m5-reset" data-gid="${g.id}" title="Khôi phục câu mẫu">↺</button>
+                </div>
+                <div style="font-size:12px;color:#475569;">🇻🇳 Gợi ý mẫu: <i>${escHtml(g.meaning)}</i></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 6 State (Đấu trường 12 Cặp dễ nhầm)
+  const m6Chosen = {};
+
+  function renderModule6(container) {
+    const correctCount = MINIMAL_PAIRS.filter(p => state.pairScores[p.id] === true).length;
+
+    container.innerHTML = `
+      <div class="card between">
+        <div>
+          <h3 style="font-size:15.5px;font-weight:800;">⚔️ Đấu trường 12 Cặp ngữ pháp dễ nhầm nhất Sơ cấp 1</h3>
+          <p style="font-size:12.5px;color:var(--muted);">Chọn đáp án đúng rồi đọc to <b>1 dòng lý do khác biệt duy nhất</b> để không bao giờ nhầm.</p>
+        </div>
+        <div class="row">
+          <span class="badge badge-green">Đúng ${correctCount}/${MINIMAL_PAIRS.length} cặp</span>
+          <button type="button" class="btn btn-gray btn-sm" data-action="m6-reset">Làm lại</button>
+        </div>
+      </div>
+
+      <div class="stack" style="gap:12px;">
+        ${MINIMAL_PAIRS.map(p => {
+          const picked = typeof m6Chosen[p.id] === 'number' ? m6Chosen[p.id] : null;
+          const answered = picked !== null;
+          const isOk = picked === p.ans;
+          const noteVal = state.pairNotes[p.id] || '';
+          return `
+            <div class="card">
+              <div class="between mb-2">
+                <span class="badge badge-blue">#${p.id} · ${escHtml(p.pair)}</span>
+                ${state.pairScores[p.id] === true ? '<span class="badge badge-green">✓ Đã chinh phục</span>' : ''}
+              </div>
+              <div class="kr" style="font-size:15.5px;font-weight:700;color:var(--text);margin-bottom:12px;">${escHtml(p.q)}</div>
+              <div class="grid-2">
+                ${p.opts.map((opt, oi) => {
+                  let cls = 'btn-gray';
+                  if (answered) {
+                    if (oi === p.ans) cls = 'btn-green';
+                    else if (oi === picked) cls = 'btn-rose';
+                  }
+                  return `
+                    <button type="button" class="btn ${cls} kr" style="justify-content:flex-start;padding:10px 12px;font-size:13.5px;" data-action="m6-pick" data-pid="${p.id}" data-oi="${oi}">
+                      <b>${String.fromCharCode(65 + oi)}.</b> ${escHtml(opt)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${answered ? `
+                <div class="${isOk ? 'feedback-ok' : 'feedback-err'} mt-3">
+                  <b>${isOk ? '✅ Chính xác!' : '❌ Chưa đúng! Đáp án là ' + String.fromCharCode(65 + p.ans) + '.'}</b>
+                  <div style="margin-top:4px;">💡 <b>Điểm khác biệt duy nhất:</b> ${escHtml(p.diff)}</div>
+                  <div class="mt-2">
+                    <input type="text" class="text-input" style="font-size:12.5px;padding:7px 10px;" data-pair-note="${p.id}" value="${escHtml(noteVal)}" placeholder="Ghi nhanh 1 dòng mẹo nhớ của riêng bạn (tự động lưu)..." />
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  // Module 7 State (Thay lõi từ vựng 2 chiều)
+  const m7InputsA = {};
+  const m7StatusA = {};
+  let m7InputB = '';
+
+  function renderModule7(container) {
+    const l = getCurrentLesson();
+    const dayWords = getCurrentDayWords();
+    const defaultId = 'm7-a-0';
+    if (!activeIMEInputId || (!activeIMEInputId.startsWith('m7-a-') && activeIMEInputId !== 'm7-b-input')) {
+      activeIMEInputId = defaultId;
+    }
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="mb-2">
+          <h3 style="font-size:15.5px;font-weight:800;">🔄 Dạng 7: Thay lõi từ vựng 2 chiều (Bài ${l.id}: ${escHtml(l.title)})</h3>
+          <p style="font-size:12.5px;color:var(--muted);">Tách tải nhận thức: Chiều A luyện ngữ pháp mới bằng từ quen; Chiều B nạp từ mới vào cấu trúc đã thuộc lòng.</p>
+        </div>
+        ${renderIMEToolbar('m7', false)}
+        ${kbVisibility.m7 ? renderVisualKeyboard(defaultId, null) : ''}
+      </div>
+
+      <!-- Chiều A -->
+      <div class="card">
+        <div class="between mb-2">
+          <h4 style="font-size:14.5px;font-weight:800;color:var(--blue-dark);">Chiều A: Ngữ pháp mới + Thay nhanh 3 từ quen</h4>
+          <span class="badge badge-blue kr">Khung: ${escHtml(l.drillA.template)}</span>
+        </div>
+        <div class="stack" style="gap:10px;margin-top:10px;">
+          ${l.drillA.prompts.map((pr, idx) => {
+            const key = l.id + '_' + idx;
+            const val = m7InputsA[key] || '';
+            const st = m7StatusA[key] || null;
+            return `
+              <div style="padding:12px;border-radius:12px;background:#F8FAFC;border:1px solid var(--border);">
+                <div class="between mb-2">
+                  <span style="font-size:13px;font-weight:700;">Lõi thay thế #${idx + 1}: <span class="kr" style="color:var(--blue-dark);font-size:15px;">${escHtml(pr.word)}</span></span>
+                  <div class="row">
+                    <button type="button" class="btn btn-white btn-sm" data-action="m7-show-a" data-idx="${idx}">👁️ Xem mẫu</button>
+                    <button type="button" class="btn btn-white btn-sm" data-speak="${escHtml(pr.ans)}">🔊</button>
+                  </div>
+                </div>
+                <div class="row">
+                  <input id="m7-a-${idx}" type="text" autocomplete="off" class="text-input kr kr-ime-input" data-m7a-idx="${idx}" value="${escHtml(val)}" placeholder="Gõ câu hoàn chỉnh theo khung mẫu..." />
+                  <button type="button" class="btn btn-green btn-sm" style="flex-shrink:0;" data-action="m7-check-a" data-idx="${idx}">Kiểm tra</button>
+                </div>
+                ${st ? `
+                  <div class="${st.ok ? 'feedback-ok' : 'feedback-warn'} mt-2" style="padding:8px 11px;font-size:12.5px;">
+                    ${st.ok ? '✅ Chính xác! Câu tự nhiên lắm!' : '💡 Gợi ý chuẩn: <b class="kr">' + escHtml(pr.ans) + '</b>'}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <!-- Chiều B -->
+      <div class="card">
+        <h4 style="font-size:14.5px;font-weight:800;color:var(--green-dark);margin-bottom:4px;">Chiều B: Ngữ pháp cơ bản đã thuộc + Từ vựng mới của Bài ${l.id}</h4>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Chọn 1 khung câu quen thuộc bên dưới và bấm chèn các từ mới để tự đặt nhanh 2–3 câu nói thành tiếng.</p>
+
+        <div class="row-wrap mb-3">
+          <span class="badge badge-green kr">저는 [Từ mới]을/를 좋아해요.</span>
+          <span class="badge badge-green kr">오늘 [Từ mới]에 가요 / 해요.</span>
+          <span class="badge badge-green kr">주말에 [Từ mới]을/를 할 거예요.</span>
+        </div>
+
+        <div style="font-size:11.5px;font-weight:700;color:#64748B;margin-bottom:6px;">Bấm để chèn nhanh từ mới vào ô viết:</div>
+        <div class="row-wrap mb-3">
+          ${dayWords.map(w => `
+            <button type="button" class="btn btn-white btn-sm kr" data-action="m7-insert" data-word="${escHtml(w.kr)}" title="${escHtml(w.vi)}">+ ${escHtml(w.kr)}</button>
+          `).join('')}
+        </div>
+
+        <textarea id="m7-b-input" rows="3" class="text-area kr kr-ime-input" placeholder="Tự đặt nhanh 2–3 câu tiếng Hàn chứa từ mới ở trên (hỗ trợ gõ 2-Beolsik)...">${escHtml(m7InputB)}</textarea>
+        <div class="between mt-2">
+          <button type="button" class="btn btn-gray btn-sm" data-action="m7-clear-b">Xóa ô viết</button>
+          <button type="button" class="btn btn-blue btn-sm" data-action="m7-speak-b">🔊 Đọc to câu bạn vừa đặt</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCurrentModule() {
+    const container = document.getElementById('app-content');
+    if (!container) return;
+    if (state.module !== 'm3') stopShadowing();
+
+    switch (state.module) {
+      case 'm1': renderModule1(container); break;
+      case 'm2': renderModule2(container); break;
+      case 'm3': renderModule3(container); break;
+      case 'm4': renderModule4(container); break;
+      case 'm5': renderModule5(container); break;
+      case 'm6': renderModule6(container); break;
+      case 'm7': renderModule7(container); break;
+      default: renderModule1(container); break;
+    }
+  }
+
+  /* ==========================================================================
+     7. GLOBAL EVENT HANDLERS & PHYSICAL 2-BEOLSIK KEYBOARD INTERCEPTION
+     ========================================================================== */
+  function openSidebar() {
+    const sb = document.getElementById('sidebar');
+    const bd = document.getElementById('sidebar-backdrop');
+    if (sb) sb.classList.add('open');
+    if (bd) bd.classList.add('open');
+  }
+
+  function closeSidebar() {
+    const sb = document.getElementById('sidebar');
+    const bd = document.getElementById('sidebar-backdrop');
+    if (sb) sb.classList.remove('open');
+    if (bd) bd.classList.remove('open');
+  }
+
+  function checkM2Input() {
+    const items = getM2List();
+    if (!items.length) return;
+    const item = items[m2Idx];
+    const inp = document.getElementById('m2-input');
+    const raw = (inp ? inp.value : m2InputVal).replace(/[\[\]]/g, '').trim();
+    m2InputVal = raw;
+    if (!raw) {
+      showToast('Hãy gõ phiên âm cách đọc hoặc chọn 1 đáp án bên dưới!', 'warn');
+      return;
+    }
+    const ok = raw === item.ans;
+    m2Feedback = { ok, revealed: false };
+    if (ok) {
+      state.masteredPronunciations[item.word] = true;
+      persistState();
+      showToast('Giải mã biến âm chuẩn xác! ✓', 'success');
+    }
+    renderCurrentModule();
+  }
+
+  // Keep input focus when clicking virtual keyboard keys
+  document.addEventListener('mousedown', function (e) {
+    if (e.target.closest('[data-vkey]') || e.target.closest('[data-action="toggle-shift"]')) {
+      e.preventDefault();
+    }
+  });
+
+  // Track last focused Korean IME input
+  document.addEventListener('focusin', function (e) {
+    if (e.target && e.target.classList && e.target.classList.contains('kr-ime-input') && e.target.id) {
+      activeIMEInputId = e.target.id;
+    }
+  });
+
+  // Sync input values & auto-save custom anchors / notes
+  let noteSaveTimer = null;
+  document.addEventListener('input', function (e) {
+    const t = e.target;
+    if (!t) return;
+    if (t.id === 'm2-input') {
+      m2InputVal = t.value;
+    } else if (t.id === 'm4-input') {
+      m4InputVal = t.value;
+    } else if (t.id === 'm7-b-input') {
+      m7InputB = t.value;
+    } else if (t.dataset && t.dataset.m7aIdx !== undefined) {
+      m7InputsA[state.lessonId + '_' + t.dataset.m7aIdx] = t.value;
+    } else if (t.dataset && t.dataset.anchorGid) {
+      const gid = t.dataset.anchorGid;
+      state.customAnchors[gid] = t.value;
+      clearTimeout(noteSaveTimer);
+      noteSaveTimer = setTimeout(function () { persistState(); }, 400);
+    } else if (t.dataset && t.dataset.pairNote) {
+      state.pairNotes[t.dataset.pairNote] = t.value;
+      clearTimeout(noteSaveTimer);
+      noteSaveTimer = setTimeout(function () { persistState(); }, 400);
+    }
+  });
+
+  // Physical Keyboard -> Real-time 2-Beolsik Hangul IME + Keycap Highlight
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Shift') {
+      kbPhysicalShift = true;
+      syncShiftVisuals();
+      return;
+    }
+
+    const active = document.activeElement;
+    if (!active || !active.classList || !active.classList.contains('kr-ime-input')) return;
+
+    if (e.key === 'Enter' && active.tagName !== 'TEXTAREA') {
+      if (active.id === 'm4-input') {
+        e.preventDefault();
+        flashKeycap('Enter');
+        checkM4Input();
+        return;
+      }
+      if (active.id === 'm2-input') {
+        e.preventDefault();
+        flashKeycap('Enter');
+        checkM2Input();
+        return;
+      }
+    }
+
+    if (!state.autoKoreanIME || e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if (e.code === 'Backspace') {
+      e.preventDefault();
+      flashKeycap('Backspace');
+      processHangulKey(active, 'BACKSPACE');
+      return;
+    }
+
+    if (e.code === 'Space') {
+      flashKeycap('Space');
+      return;
+    }
+
+    const k = CODE_TO_KEY[e.code];
+    if (k && e.code.indexOf('Key') === 0) {
+      e.preventDefault();
+      const jamo = (isShiftActive() && k.shift) ? k.shift : k.base;
+      flashKeycap(e.code);
+      processHangulKey(active, jamo);
+      if (kbShiftLocked && !kbPhysicalShift) {
+        kbShiftLocked = false;
+        syncShiftVisuals();
+      }
+    } else if (k && (e.code === 'Comma' || e.code === 'Period')) {
+      flashKeycap(e.code);
+    }
+  });
+
+  document.addEventListener('keyup', function (e) {
+    if (e.key === 'Shift') {
+      kbPhysicalShift = false;
+      syncShiftVisuals();
+    }
+  });
+
+  window.addEventListener('blur', function () {
+    kbPhysicalShift = false;
+    syncShiftVisuals();
+  });
+
+  // Unified Click Delegation
+  document.addEventListener('click', function (e) {
+    // 1. Direct TTS button takes priority over parent click (e.g., inside Flashcard)
+    const speakBtn = e.target.closest('[data-speak]');
+    if (speakBtn) {
+      e.stopPropagation();
+      speakKR(speakBtn.dataset.speak);
+      return;
+    }
+
+    // 2. Virtual Keyboard Keycap click
+    const vkeyBtn = e.target.closest('[data-vkey]');
+    if (vkeyBtn) {
+      const code = vkeyBtn.dataset.vkey;
+      const inputEl = getTargetIMEInput(vkeyBtn.dataset.fallback);
+      if (!inputEl) return;
+      inputEl.focus();
+      flashKeycap(code);
+
+      if (code === 'Backspace') {
+        processHangulKey(inputEl, 'BACKSPACE');
+      } else if (code === 'Space') {
+        processHangulKey(inputEl, 'SPACE');
+      } else if (code === 'Enter') {
+        if (inputEl.tagName === 'TEXTAREA') processHangulKey(inputEl, '\n');
+      } else {
+        const k = CODE_TO_KEY[code];
+        if (k) {
+          const jamo = (isShiftActive() && k.shift) ? k.shift : k.base;
+          processHangulKey(inputEl, jamo);
+          if (kbShiftLocked) {
+            kbShiftLocked = false;
+            syncShiftVisuals();
+          }
+        }
+      }
+      return;
+    }
+
+    // 3. Speed buttons
+    const speedBtn = e.target.closest('.speed-btn[data-speed]');
+    if (speedBtn) {
+      state.speed = Number(speedBtn.dataset.speed) || 0.85;
+      persistState();
+      renderChrome();
+      showToast('Đã chỉnh tốc độ giọng Hàn: ' + state.speed + 'x');
+      return;
+    }
+
+    // 4. Named Actions
+    const actEl = e.target.closest('[data-action]');
+    if (!actEl) return;
+    const action = actEl.dataset.action;
+
+    switch (action) {
+      case 'select-lesson': {
+        const lid = Number(actEl.dataset.lesson);
+        if (lid >= 1 && lid <= 15) {
+          state.lessonId = lid;
+          state.dayIdx = 0;
+          m1Idx = 0; m1Flipped = false; m1Match = null;
+          m2Idx = 0; m2InputVal = ''; m2Feedback = null;
+          m4Idx = 0; m4InputVal = ''; m4Feedback = null;
+          persistState();
+          renderChrome();
+          renderCurrentModule();
+          closeSidebar();
+        }
+        break;
+      }
+      case 'select-module': {
+        state.module = actEl.dataset.mod;
+        persistState();
+        renderChrome();
+        renderCurrentModule();
+        break;
+      }
+      case 'toggle-ime': {
+        state.autoKoreanIME = !state.autoKoreanIME;
+        persistState();
+        renderCurrentModule();
+        showToast(state.autoKoreanIME ? 'Đã BẬT bộ gõ tiếng Hàn 2-Beolsik' : 'Đã TẮT bộ gõ tích hợp (dùng bộ gõ máy)', 'success');
+        break;
+      }
+      case 'toggle-kb': {
+        const mk = actEl.dataset.mod;
+        kbVisibility[mk] = !kbVisibility[mk];
+        renderCurrentModule();
+        break;
+      }
+      case 'toggle-shift': {
+        kbShiftLocked = !kbShiftLocked;
+        syncShiftVisuals();
+        break;
+      }
+
+      /* Module 1 */
+      case 'm1-subtab': {
+        m1SubTab = actEl.dataset.tab;
+        renderCurrentModule();
+        break;
+      }
+      case 'flip-card': {
+        m1Flipped = !m1Flipped;
+        const fc = document.getElementById('fc-inner');
+        if (fc) fc.classList.toggle('flipped', m1Flipped);
+        break;
+      }
+      case 'm1-prev': {
+        const words = getCurrentDayWords();
+        m1Idx = (m1Idx - 1 + words.length) % words.length;
+        m1Flipped = false;
+        renderCurrentModule();
+        break;
+      }
+      case 'm1-next': {
+        const words = getCurrentDayWords();
+        m1Idx = (m1Idx + 1) % words.length;
+        m1Flipped = false;
+        renderCurrentModule();
+        break;
+      }
+      case 'm1-pick': {
+        m1Idx = Number(actEl.dataset.idx) || 0;
+        m1Flipped = false;
+        renderCurrentModule();
+        break;
+      }
+      case 'm1-mark': {
+        const wid = actEl.dataset.wid;
+        const val = actEl.dataset.val === '1';
+        if (val) {
+          state.masteredWords[wid] = true;
+          showToast('Đã đánh dấu thuộc từ · Tiến độ bài tự động tăng ✓', 'success');
+        } else {
+          delete state.masteredWords[wid];
+        }
+        const words = getCurrentDayWords();
+        if (val && m1Idx < words.length - 1) {
+          m1Idx += 1;
+          m1Flipped = false;
+        }
+        persistState();
+        renderChrome();
+        renderCurrentModule();
+        break;
+      }
+      case 'm1-reset-match': {
+        buildMatchGame(getCurrentDayWords());
+        renderCurrentModule();
+        break;
+      }
+      case 'm1-match': {
+        if (!m1Match) break;
+        const side = actEl.dataset.side;
+        const idx = Number(actEl.dataset.idx);
+        if (side === 'L') m1Match.selL = idx;
+        else m1Match.selR = idx;
+
+        if (m1Match.selL !== null && m1Match.selR !== null) {
+          const itemL = m1Match.left[m1Match.selL];
+          const itemR = m1Match.right[m1Match.selR];
+          if (itemL.id === itemR.id) {
+            itemL.matched = true;
+            itemR.matched = true;
+            m1Match.done += 1;
+            speakKR(itemL.text);
+            if (m1Match.done === m1Match.left.length) {
+              showToast('Tuyệt vời! Bạn đã ghép đúng toàn bộ cặp từ 🎉', 'success');
+            }
+          } else {
+            showToast('Chưa khớp cặp nghĩa, thử lại nhé!', 'warn');
+          }
+          m1Match.selL = null;
+          m1Match.selR = null;
+        }
+        renderCurrentModule();
+        break;
+      }
+
+      /* Module 2 */
+      case 'm2-filter': {
+        m2Filter = actEl.dataset.filter;
+        m2Idx = 0;
+        m2InputVal = '';
+        m2Feedback = null;
+        renderCurrentModule();
+        break;
+      }
+      case 'm2-check-input': {
+        checkM2Input();
+        break;
+      }
+      case 'm2-reveal': {
+        m2Feedback = { ok: true, revealed: true };
+        renderCurrentModule();
+        break;
+      }
+      case 'm2-pick-opt': {
+        const items = getM2List();
+        const item = items[m2Idx];
+        const ok = actEl.dataset.opt === item.ans;
+        m2Feedback = { ok, revealed: false };
+        if (ok) {
+          state.masteredPronunciations[item.word] = true;
+          persistState();
+          speakKR(item.word);
+        }
+        renderCurrentModule();
+        break;
+      }
+      case 'm2-prev': {
+        const items = getM2List();
+        m2Idx = (m2Idx - 1 + items.length) % items.length;
+        m2InputVal = '';
+        m2Feedback = null;
+        renderCurrentModule();
+        break;
+      }
+      case 'm2-next': {
+        const items = getM2List();
+        m2Idx = (m2Idx + 1) % items.length;
+        m2InputVal = '';
+        m2Feedback = null;
+        renderCurrentModule();
+        break;
+      }
+
+      /* Module 3 */
+      case 'm3-blind': {
+        m3Blind = actEl.dataset.val === '1';
+        renderCurrentModule();
+        break;
+      }
+      case 'm3-toggle-vi': {
+        m3ShowVi = !m3ShowVi;
+        renderCurrentModule();
+        break;
+      }
+      case 'm3-loop': {
+        if (m3Looping) {
+          stopShadowing();
+          renderCurrentModule();
+        } else {
+          const l = getCurrentLesson();
+          const lines = l.dialogue.map(d => d.kr).concat(l.reading.map(r => r.kr));
+          m3Looping = true;
+          renderCurrentModule();
+          runShadowingStep(lines, 0);
+        }
+        break;
+      }
+      case 'm3-play-part': {
+        stopShadowing();
+        const l = getCurrentLesson();
+        const text = actEl.dataset.part === 'dialogue'
+          ? l.dialogue.map(d => d.kr).join(' ')
+          : l.reading.map(r => r.kr).join(' ');
+        speakKR(text);
+        break;
+      }
+      case 'peek-blur': {
+        if (m3Blind) actEl.classList.toggle('revealed');
+        break;
+      }
+
+      /* Module 4 */
+      case 'm4-mode': {
+        m4Mode = actEl.dataset.mode;
+        m4Idx = 0;
+        m4InputVal = '';
+        m4Feedback = null;
+        renderCurrentModule();
+        break;
+      }
+      case 'm4-check': {
+        checkM4Input();
+        break;
+      }
+      case 'm4-show-ans': {
+        const words = getM4Words();
+        if (!words.length) break;
+        const w = words[m4Idx];
+        m4Feedback = { ok: true, target: w.kr, note: w.note, html: '', diffs: [] };
+        speakKR(w.kr);
+        renderCurrentModule();
+        break;
+      }
+      case 'm4-prev': {
+        const words = getM4Words();
+        if (!words.length) break;
+        m4Idx = (m4Idx - 1 + words.length) % words.length;
+        m4InputVal = '';
+        m4Feedback = null;
+        renderCurrentModule();
+        break;
+      }
+      case 'm4-next': {
+        const words = getM4Words();
+        if (!words.length) break;
+        m4Idx = (m4Idx + 1) % words.length;
+        m4InputVal = '';
+        m4Feedback = null;
+        renderCurrentModule();
+        break;
+      }
+
+      /* Module 5 */
+      case 'm5-scope': {
+        m5Scope = actEl.dataset.scope;
+        renderCurrentModule();
+        break;
+      }
+      case 'm5-lock': {
+        const gid = actEl.dataset.gid;
+        if (state.lockedGrammars[gid]) {
+          delete state.lockedGrammars[gid];
+        } else {
+          state.lockedGrammars[gid] = true;
+          showToast('Đã chốt câu tủ · Tiến độ bài tự động tăng ✓', 'success');
+        }
+        persistState();
+        renderChrome();
+        renderCurrentModule();
+        break;
+      }
+      case 'm5-speak': {
+        const inp = document.getElementById('m5-anchor-' + actEl.dataset.gid);
+        if (inp) speakKR(inp.value);
+        break;
+      }
+      case 'm5-reset': {
+        const gid = Number(actEl.dataset.gid);
+        const g = ALL_GRAMMARS.find(x => x.id === gid);
+        if (g) {
+          delete state.customAnchors[gid];
+          persistState();
+          renderCurrentModule();
+          showToast('Đã khôi phục câu tủ mặc định');
+        }
+        break;
+      }
+
+      /* Module 6 */
+      case 'm6-pick': {
+        const pid = Number(actEl.dataset.pid);
+        const oi = Number(actEl.dataset.oi);
+        const pair = MINIMAL_PAIRS.find(x => x.id === pid);
+        if (!pair) break;
+        m6Chosen[pid] = oi;
+        const ok = oi === pair.ans;
+        state.pairScores[pid] = ok;
+        persistState();
+        renderCurrentModule();
+        break;
+      }
+      case 'm6-reset': {
+        Object.keys(m6Chosen).forEach(k => delete m6Chosen[k]);
+        state.pairScores = {};
+        persistState();
+        renderCurrentModule();
+        showToast('Đã đặt lại Đấu trường 12 cặp');
+        break;
+      }
+
+      /* Module 7 */
+      case 'm7-check-a': {
+        const idx = Number(actEl.dataset.idx);
+        const l = getCurrentLesson();
+        const pr = l.drillA.prompts[idx];
+        const inp = document.getElementById('m7-a-' + idx);
+        const val = (inp ? inp.value : '').trim().replace(/\s+/g, ' ');
+        const key = l.id + '_' + idx;
+        m7InputsA[key] = val;
+        const ok = val.replace(/[.!?]/g, '') === pr.ans.replace(/[.!?]/g, '');
+        m7StatusA[key] = { ok };
+        if (ok) {
+          speakKR(pr.ans);
+          showToast('Thay lõi chuẩn xác! ✓', 'success');
+        }
+        renderCurrentModule();
+        break;
+      }
+      case 'm7-show-a': {
+        const idx = Number(actEl.dataset.idx);
+        const l = getCurrentLesson();
+        const pr = l.drillA.prompts[idx];
+        const key = l.id + '_' + idx;
+        m7InputsA[key] = pr.ans;
+        m7StatusA[key] = { ok: true };
+        speakKR(pr.ans);
+        renderCurrentModule();
+        break;
+      }
+      case 'm7-insert': {
+        const word = actEl.dataset.word || '';
+        const area = document.getElementById('m7-b-input');
+        if (area) {
+          const sep = area.value && !area.value.endsWith(' ') && !area.value.endsWith('\n') ? ' ' : '';
+          area.value = area.value + sep + word;
+          m7InputB = area.value;
+          area.focus();
+        }
+        break;
+      }
+      case 'm7-clear-b': {
+        m7InputB = '';
+        const area = document.getElementById('m7-b-input');
+        if (area) area.value = '';
+        break;
+      }
+      case 'm7-speak-b': {
+        const area = document.getElementById('m7-b-input');
+        const txt = (area ? area.value : m7InputB).trim();
+        if (!txt) {
+          showToast('Hãy gõ câu tiếng Hàn trước khi nghe!', 'warn');
+        } else {
+          speakKR(txt);
+        }
+        break;
+      }
+    }
+  });
+
+  /* ==========================================================================
+     8. INITIALIZATION (DOMContentLoaded)
+     ========================================================================== */
+  document.addEventListener('DOMContentLoaded', function () {
+    // 1. Load saved progress from localStorage immediately
+    const savedLS = loadFromLocalStorage();
+    if (savedLS) state = savedLS;
+
+    // 2. Wire static controls
+    const mobMenuBtn = document.getElementById('mobile-menu-btn');
+    const closeSbBtn = document.getElementById('close-sidebar-btn');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    if (mobMenuBtn) mobMenuBtn.addEventListener('click', openSidebar);
+    if (closeSbBtn) closeSbBtn.addEventListener('click', closeSidebar);
+    if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+    const mobSpeed = document.getElementById('mobile-speed');
+    if (mobSpeed) {
+      mobSpeed.addEventListener('change', function () {
+        state.speed = Number(mobSpeed.value) || 0.85;
+        persistState();
+        renderChrome();
+      });
+    }
+
+    const errCard = document.getElementById('stat-errors-card');
+    if (errCard) {
+      errCard.addEventListener('click', function () {
+        state.module = 'm4';
+        m4Mode = 'errors';
+        m4Idx = 0;
+        m4InputVal = '';
+        m4Feedback = null;
+        persistState();
+        renderChrome();
+        renderCurrentModule();
+        closeSidebar();
+      });
+    }
+
+    // Preload voices for SpeechSynthesis
+    try {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = function () {
+          window.speechSynthesis.getVoices();
+        };
+      }
+    } catch (e) {}
+
+    // 3. Render UI immediately
+    renderChrome();
+    renderCurrentModule();
+
+    // 4. Async check IndexedDB backup (restores automatically if newer or localStorage was cleared)
+    loadFromIDB(function (savedIDB) {
+      if (savedIDB && savedIDB.updatedAt > state.updatedAt) {
+        state = savedIDB;
+        saveToLocalStorage(state);
+        renderChrome();
+        renderCurrentModule();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
