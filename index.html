@@ -555,6 +555,116 @@
     .word-row.active { background: var(--blue-soft); border-color: #93C5FD; }
     .word-list-scroll { max-height: 315px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
 
+    /* Section 1B: Hanja Roots & Native Systems (Large & Legible) */
+    .hanja-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .hanja-card {
+      padding: 18px;
+      border-radius: 15px;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hanja-root-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hanja-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hanja-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .hanja-chip:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      transform: translateY(-1px);
+    }
+    .hanja-chip-kr {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .hanja-chip-vi {
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.25;
+    }
+    .hanja-chip-hv {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+    .hanja-chunk-box {
+      font-size: 13.5px;
+      color: #065F46;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      padding: 10px 12px;
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hanja-chunk-item {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      line-height: 1.4;
+    }
+    .hanja-chunk-btn {
+      font-size: 15px;
+      font-weight: 800;
+      color: #047857;
+      padding: 2px 6px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--green-border);
+      transition: background 0.15s;
+    }
+    .hanja-chunk-btn:hover { background: #FFFFFF; }
+    .native-card {
+      padding: 18px;
+      border-radius: 15px;
+      background: var(--green-soft);
+      border: 1.5px solid var(--green-border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .native-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
     /* Matching Game */
     .match-btn {
       width: 100%;
@@ -903,7 +1013,7 @@
       .grid-m1 { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .hanja-grid { grid-template-columns: 1fr; }
       .kb-legend { grid-template-columns: 1fr; }
       .kb-wrap { padding: 10px 8px; }
       .kb-zone-left, .kb-zone-right { gap: 3px; padding: 5px 4px; }
@@ -971,11 +1081,11 @@
         </div>
       </div>
 
-      <!-- Block 3: Korean Voice Speed -->
+      <!-- Block 3: Speed Controls -->
       <div class="sb-speed-wrap">
         <div class="speed-box">
           <span class="speed-label">🔊 Giọng Hàn (ko-KR)</span>
-          <div class="speed-btns" id="speed-btns">
+          <div class="speed-btns">
             <button type="button" class="speed-btn" data-speed="0.7">0.7x</button>
             <button type="button" class="speed-btn active" data-speed="0.85">0.85x</button>
             <button type="button" class="speed-btn" data-speed="1">1.0x</button>
@@ -983,14 +1093,14 @@
         </div>
       </div>
 
-      <!-- Block 4: 15 Lessons Vertical Menu with Auto SVG Progress Ring -->
+      <!-- Block 4: 15 Lessons Menu with Auto SVG Progress Ring -->
       <div class="sb-lessons">
-        <div class="sb-section-label">Danh sách 15 bài học</div>
-        <nav id="lesson-menu" class="lesson-list"></nav>
+        <div class="sb-section-label">Danh sách bài học (1 → 15)</div>
+        <div id="lesson-menu" class="lesson-list"></div>
       </div>
     </aside>
 
-    <!-- RIGHT MAIN WORKSPACE -->
+    <!-- MAIN WORKSPACE -->
     <main class="main-area">
       <section class="card workspace-header">
         <div class="wh-top">
@@ -998,10 +1108,10 @@
             <div class="wh-title-line">
               <h2 id="header-title" class="wh-title">Bài 1: Giới thiệu</h2>
               <span id="header-pct-badge" class="badge badge-green">0%</span>
-              <span id="header-items-badge" class="badge badge-blue">0/33 mục</span>
+              <span id="header-items-badge" class="badge badge-gray">0/33 mục</span>
             </div>
             <div class="bar-track">
-              <div id="header-progress-bar" class="bar-fill" style="width: 0%;"></div>
+              <div id="header-progress-bar" class="bar-fill" style="width:0%;"></div>
             </div>
           </div>
         </div>
@@ -1020,225 +1130,1755 @@
   'use strict';
 
   /* ==========================================================================
-     1. COMPACT CURRICULUM DATA (15 LESSONS · 433 WORDS · 45 GRAMMARS)
+     1. CURRICULUM DATA (15 BÀI · 433 TỪ · 45 NGỮ PHÁP · 15 HỘI THOẠI · 15 ĐỌC)
      ========================================================================== */
-  const RAW_LESSONS = [
-    {
-      id: 1, title: 'Giới thiệu',
-      words: '안녕하세요^Xin chào (lịch sự)^|안녕하십니까^Xin chào (trang trọng)^[안녕하심니까] (ㅂ+ㄴ→ㅁ)|이름^Tên^Nối âm: 이름이 [이르미]|저^Tôi (khiêm nhường)^|나^Tôi, mình (thân mật)^|제^Của tôi (저+의)^|씨^Anh/chị/bạn (gọi tên)^Âm căng ㅆ|사람^Người^Nối âm: 사람이 [사라미]|한국^Hàn Quốc^Gốc 국 (Quốc)|베트남^Việt Nam^Nguyên âm ㅔ|중국^Trung Quốc^Gốc 국 (Quốc)|일본^Nhật Bản^|미국^Mỹ^Gốc 국 (Quốc)|말레이시아^Malaysia^|호주^Úc^|학생^Học sinh^[학쌩] (Căng âm)|대학생^Sinh viên đại học^[대학쌩] (Căng âm)|대학교^Trường đại học^[대학꾜] (Căng âm)|회사원^Nhân viên công ty^Gốc 원 (Viên)|은행원^Nhân viên ngân hàng^Gốc 원 (Viên)|의사^Bác sĩ^|선생님^Giáo viên^Gốc 생 (Sinh)|한국어^Tiếng Hàn^[한구거] (Nối âm)|베트남어^Tiếng Việt^[베트나머] (Nối âm)|한국어과^Khoa tiếng Hàn^[한구거과]|만나다^Gặp gỡ^|반갑다^Vui mừng (khi gặp)^[반갑따] (Căng âm)|만나서 반갑습니다^Rất vui được gặp bạn^[반갑씀니다]|네^Vâng, dạ^Nguyên âm ㅔ|아니요^Không^',
-      grammars: 'N + 입니다 / 입니까?^Đuôi câu trần thuật / nghi vấn trang trọng ("Là...")^저는 회사원입니다.^Tôi là nhân viên công ty.|Quốc gia + 사람^Nói quốc tịch ("Người nước...")^저는 베트남 사람입니다.^Tôi là người Việt Nam.|N + 은 / 는^Tiểu từ chủ đề (có patchim +은, không patchim +는)^제 이름은 민수입니다.^Tên của tôi là Minsu.',
-      dialogue: '박준영^안녕하세요? 저는 박준영입니다.^Xin chào? Tôi là Park Jun-young.|흐엉^안녕하세요? 제 이름은 흐엉입니다.^Xin chào? Tên tôi là Hương.|박준영^흐엉 씨는 베트남 사람입니까?^Chị Hương là người Việt Nam phải không?|흐엉^네, 베트남 사람입니다. 만나서 반갑습니다.^Vâng, tôi là người Việt Nam. Rất vui được gặp anh.',
-      reading: '안녕하십니까? 저는 베트남 사람입니다.^Xin chào? Tôi là người Việt Nam.|제 이름은 란입니다.^Tên tôi là Lan.|저는 대학교 한국어과 학생입니다.^Tôi là sinh viên khoa tiếng Hàn của trường đại học.|만나서 반갑습니다.^Rất vui được gặp mọi người.',
-      drillA: { tpl: '저는 [ ___ ]입니다.', items: '회사원^저는 회사원입니다.|한국 사람^저는 한국 사람입니다.|대학생^저는 대학생입니다.' }
-    },
-    {
-      id: 2, title: 'Trường học',
-      words: '학교^Trường học^[학꾜] (Căng âm)|도서관^Thư viện^|학생식당^Nhà ăn sinh viên^[학쌩식땅]|식당^Nhà ăn, nhà hàng^[식땅] (Căng âm)|교실^Phòng học^Gốc 실 (Thất)|강의실^Giảng đường^[강이실]|휴게실^Phòng nghỉ^Nguyên âm ㅔ|랩실^Phòng lab^|어학실^Phòng ngoại ngữ^Gốc 학 (Học)|동아리방^Phòng câu lạc bộ^Gốc 방 (Phòng)|사무실^Văn phòng^Gốc 실 (Thất)|화장실^Nhà vệ sinh^Gốc 실 (Thất)|세미나실^Phòng hội thảo^Nguyên âm ㅔ|병원^Bệnh viện^Gốc 원 (Viện)|은행^Ngân hàng^|백화점^Trung tâm thương mại^[배콰점] (Bật hơi)|약국^Hiệu thuốc^[약꾹] (Căng âm)|가게^Cửa hàng^Nguyên âm ㅔ|여기^Ở đây^|거기^Ở đó^|저기^Ở kia^|책상^Bàn học^[책쌍] (Căng âm)|의자^Ghế^|칠판^Bảng đen^|문^Cửa^|창문^Cửa sổ^|시계^Đồng hồ^[시게]|가방^Cặp sách, túi^|컴퓨터^Máy tính^|책^Sách^|공책^Vở ghi chép^Gốc 공',
-      grammars: '여기/거기/저기 & 이것/그것/저것^Chỉ vị trí (đây/đó/kia) và đồ vật (cái này/đó/kia)^여기는 사무실입니다. 이것은 노트북입니다.^Đây là văn phòng. Cái này là laptop.|N(địa điểm) + 에 있습니다/없습니다^Diễn tả sự tồn tại ("Có / Không có ở...")^사무실에 커피가 있습니다.^Ở văn phòng có cà phê.|N + 이/가 아닙니다^Phủ định danh từ ("Không phải là...")^저는 한국 사람이 아닙니다.^Tôi không phải là người Hàn Quốc.',
-      dialogue: '유나^여기가 어디입니까?^Đây là đâu vậy ạ?|남^여기는 도서관입니다.^Đây là thư viện.|유나^도서관에 컴퓨터가 있습니까?^Ở thư viện có máy tính không?|남^네, 컴퓨터가 있습니다. 그런데 시계는 없습니다.^Vâng, có máy tính. Nhưng đồng hồ thì không có.',
-      reading: '여기는 우리 학교입니다.^Đây là trường học của chúng tôi.|학교에 도서관과 학생식당이 있습니다.^Ở trường có thư viện và nhà ăn sinh viên.|강의실에 책상과 의자가 있습니다.^Trong giảng đường có bàn học và ghế.|칠판도 있습니다.^Cũng có cả bảng đen nữa.',
-      drillA: { tpl: '교실에 [ ___ ] 있습니다.', items: '책상^교실에 책상이 있습니다.|의자^교실에 의자가 있습니다.|컴퓨터^교실에 컴퓨터가 있습니다.' }
-    },
-    {
-      id: 3, title: 'Sinh hoạt hàng ngày',
-      words: '가다^Đi^|오다^Đến^|자다^Ngủ^|먹다^Ăn^[먹따]|마시다^Uống^|이야기하다^Nói chuyện^|읽다^Đọc^[익따 / 일거요] (Patchim kép ㄺ)|듣다^Nghe^[듣따 / 들어요] (BQT ㄷ)|보다^Xem, nhìn^|일하다^Làm việc^[이라다] (Nhược âm ㅎ)|공부하다^Học bài^|운동하다^Tập thể dục^|쉬다^Nghỉ ngơi^|만나다^Gặp gỡ (sinh hoạt)^|사다^Mua^|좋아하다^Thích^[조아하다] (Nhược âm ㅎ)|싫어하다^Ghét^[시러하다] (Nhược âm ㅎ)|재미있다^Thú vị, hay^[재미읻따 / 재미이써요]|재미없다^Chán, không thú vị^[재미업따 / 재미업써요]|공원^Công viên^Gốc 원|커피숍^Quán cà phê^|서점^Hiệu sách^|극장^Rạp chiếu phim^[극짱] (Căng âm)|영화^Phim ảnh^Gốc 화|음악^Âm nhạc^[으막] (Nối âm)|신문^Báo chí^|친구^Bạn bè^|차^Trà^|축구하다^Đá bóng^[축꾸하다] (Căng âm)',
-      grammars: 'V/A + -ㅂ니다 / -습니다^Đuôi câu trang trọng cho động/tính từ^저는 매일 한국어를 공부합니다.^Mỗi ngày tôi đều học tiếng Hàn.|N + 을 / 를^Tiểu từ tân ngữ trực tiếp (có patchim +을, không +를)^저녁에 책을 읽습니다.^Buổi tối tôi đọc sách.|에 vs 에서^에 chỉ đích đến/tồn tại; 에서 chỉ nơi diễn ra hành động^집에 있습니다. 집에서 공부합니다.^Tôi ở nhà. Tôi học ở nhà.',
-      dialogue: '민준^오늘 무엇을 합니까?^Hôm nay bạn làm gì?|하^도서관에서 한국어를 공부합니다.^Tôi học tiếng Hàn ở thư viện.|민준^저녁에는 무엇을 합니까?^Còn buổi tối bạn làm gì?|하^극장에서 친구와 영화를 봅니다.^Tôi xem phim với bạn ở rạp chiếu phim.',
-      reading: '저는 오늘 공원에 갑니다.^Hôm nay tôi đi công viên.|공원에서 운동합니다.^Tôi tập thể dục ở công viên.|그리고 커피숍에서 차를 마십니다.^Sau đó tôi uống trà ở quán cà phê.|한국 음악을 좋아합니다.^Tôi thích âm nhạc Hàn Quốc.',
-      drillA: { tpl: '도서관에서 [ ___ ] 읽습니다.', items: '책^도서관에서 책을 읽습니다.|신문^도서관에서 신문을 읽습니다.|한국어 책^도서관에서 한국어 책을 읽습니다.' }
-    },
-    {
-      id: 4, title: 'Ngày và thứ',
-      words: '일^Số 1 (Hán Hàn)^|이^Số 2 (Hán Hàn)^|삼^Số 3 (Hán Hàn)^|사^Số 4 (Hán Hàn)^|오^Số 5 (Hán Hàn)^|육^Số 6 (Hán Hàn)^|칠^Số 7 (Hán Hàn)^|팔^Số 8 (Hán Hàn)^|구^Số 9 (Hán Hàn)^|십^Số 10 (Hán Hàn)^|월요일^Thứ Hai^[워료일] (Nối âm)|화요일^Thứ Ba^Nguyên âm đôi ㅘ|수요일^Thứ Tư^|목요일^Thứ Năm^[모교일] (Nối âm)|금요일^Thứ Sáu^[그묘일] (Nối âm)|토요일^Thứ Bảy^|일요일^Chủ Nhật^[이료일] (Nối âm)|어제^Hôm qua^|오늘^Hôm nay^|내일^Ngày mai^|모레^Ngày kia^|주말^Cuối tuần^Gốc 주|평일^Ngày thường^Gốc 일|지난주^Tuần trước^Gốc 주|이번 주^Tuần này^Gốc 주|다음 주^Tuần sau^Gốc 주|매일^Mỗi ngày^Gốc 일|생일^Sinh nhật^Gốc 생/일|시험^Kỳ thi^|시험공부하다^Ôn thi^|공항^Sân bay^Gốc 공|몇 월^Tháng mấy^[며둴] (Đặc biệt)',
-      grammars: '년 → 월 → 일^Cách nói ngày tháng năm bằng số Hán Hàn^제 생일은 3월 20일입니다.^Sinh nhật tôi là ngày 20 tháng 3.|N1 + 와 / 과 + N2^Liên từ nối danh từ ("Và / Cùng với")^가방에 공책과 책이 있습니다.^Trong cặp có vở và sách.|Thời gian + 에^Chỉ mốc thời gian diễn ra hành động (trừ 어제/오늘/내일)^토요일에 학교에 갑니다.^Thứ Bảy tôi đi đến trường.',
-      dialogue: '지원^오늘이 몇 월 며칠입니까?^Hôm nay là ngày mấy tháng mấy?|투이^5월 15일입니다.^Là ngày 15 tháng 5.|지원^무슨 요일입니까?^Là thứ mấy vậy?|투이^금요일입니다. 내일 토요일에 공항에 갑니다.^Là thứ Sáu. Ngày mai thứ Bảy tôi đi sân bay.',
-      reading: '다음 주 월요일에 한국어 시험이 있습니다.^Thứ Hai tuần sau có kỳ thi tiếng Hàn.|그래서 주말에 도서관에서 시험공부합니다.^Vì vậy cuối tuần tôi ôn thi ở thư viện.|평일에는 학교에 갑니다.^Ngày thường tôi đi học.|일요일에는 집에서 쉽니다.^Chủ Nhật tôi nghỉ ngơi ở nhà.',
-      drillA: { tpl: '[ ___ ]에 친구를 만납니다.', items: '토요일^토요일에 친구를 만납니다.|주말^주말에 친구를 만납니다.|일요일^일요일에 친구를 만납니다.' }
-    },
-    {
-      id: 5, title: 'Công việc trong ngày',
-      words: '일어나다^Thức dậy^[이러나다] (Nối âm)|세수하다^Rửa mặt^|이를 닦다^Đánh răng^[딱따]|식사하다^Dùng bữa^[식싸하다] (Căng âm)|출근하다^Đi làm^Đối lập 퇴근하다|퇴근하다^Tan làm^Đối lập 출근하다|시작하다^Bắt đầu^[시자카다] (Bật hơi)|끝나다^Kết thúc^[끈나다] (Mũi hóa)|숙제하다^Làm bài tập^[숙쩨하다] (Căng âm)|요리하다^Nấu ăn^|청소하다^Dọn dẹp^|빨래하다^Giặt giũ^Âm căng ㅃ|아침^Buổi sáng / Bữa sáng^|점심^Buổi trưa / Bữa trưa^|저녁^Buổi tối / Bữa tối^|밤^Ban đêm^|오전^Buổi sáng (AM)^|오후^Buổi chiều (PM)^|지금^Bây giờ^|시^Giờ (đi với số Thuần Hàn)^|분^Phút (đi với số Hán Hàn)^|반^Rưỡi (30 phút)^|방학^Kỳ nghỉ (học sinh)^Gốc 학|컴퓨터실^Phòng máy tính^Gốc 실|지각하다^Đi muộn^[지가카다] (Bật hơi)|일과^Công việc hằng ngày^Gốc 일',
-      grammars: 'Giờ (Thuần) 시 + Phút (Hán) 분^Cách nói giờ và phút trong tiếng Hàn^아침 일곱 시 삼십 분에 일어나요.^Tôi dậy lúc 7 giờ 30 sáng.|V/A + -아요 / -어요 / -해요^Đuôi câu lịch sự thân mật (thông dụng nhất trong giao tiếp)^아침에 회사에 가요.^Buổi sáng tôi đi đến công ty.|안 + V/A (N + 안 + 하다)^Phủ định mang tính chủ ý ("Không...")^일요일에는 출근 안 해요.^Chủ Nhật tôi không đi làm.',
-      dialogue: '수진^아침 몇 시에 일어나요?^Buổi sáng bạn dậy lúc mấy giờ?|화^일곱 시 반에 일어나요.^Tôi dậy lúc 7 giờ rưỡi.|수진^회사는 몇 시에 끝나요?^Công ty mấy giờ tan làm?|화^오후 여섯 시에 퇴근해요. 저녁에는 요리해요.^Tôi tan làm lúc 6 giờ chiều. Buổi tối tôi nấu ăn.',
-      reading: '저는 오전 아홉 시에 출근해요.^Tôi đi làm lúc 9 giờ sáng.|열두 시에 동료와 식사해요.^12 giờ tôi dùng bữa với đồng nghiệp.|오후 여섯 시에 일이 끝나요.^6 giờ chiều công việc kết thúc.|밤에는 숙제하고 열한 시에 자요.^Buổi tối tôi làm bài tập và ngủ lúc 11 giờ.',
-      drillA: { tpl: '일요일에는 [ ___ ] 안 해요.', items: '출근^일요일에는 출근 안 해요.|공부^일요일에는 공부 안 해요.|요리^일요일에는 요리 안 해요.' }
-    },
-    {
-      id: 6, title: 'Cuối tuần',
-      words: '영화관^Rạp chiếu phim^Gốc 화/관|시장^Chợ^Gốc 장|산^Núi^|바다^Biển^|수영장^Bể bơi^Gốc 장|등산하다^Leo núi^|산책하다^Đi dạo^[산채카다] (Bật hơi)|여행하다^Đi du lịch^|구경하다^Tham quan, ngắm^|쇼핑하다^Đi mua sắm^|수영하다^Bơi lội^|농구^Bóng rổ^Gốc 구|야구^Bóng chày^Gốc 구|배구^Bóng chuyền^Gốc 구|배드민턴^Cầu lông^Nguyên âm ㅐ|테니스^Quần vợt^Nguyên âm ㅔ|김밥^Cơm cuộn^[김빱] (Căng âm)|불고기^Thịt bò nướng^|일찍^Sớm^Đối lập 늦게|늦게^Muộn^[늗께] (Căng âm)|보통^Thông thường^|자주^Thường xuyên^|가끔^Thỉnh thoảng^|아주^Rất^|너무^Quá, rất^|같이^Cùng nhau^[가치] (Vòm hóa)|혼자^Một mình^|보내다^Trải qua / Gửi^|값^Giá cả^[갑] (Patchim kép ㅄ)|무슨^Gì, nào^',
-      grammars: '무슨 / 어떤 / 어느 + N^Từ để hỏi trước danh từ (Gì / Như thế nào / Nào trong nhóm)^무슨 음식을 좋아해요?^Bạn thích món ăn gì?|V/A + -았/었/했어요^Thì quá khứ ("Đã...")^어제 친구를 만났어요.^Hôm qua tôi đã gặp bạn.|V + -(으)ㅂ시다^Câu rủ rê, đề nghị ("Hãy cùng nhau...")^주말에 같이 영화 봅시다.^Cuối tuần chúng ta cùng xem phim nhé.',
-      dialogue: '현우^주말을 잘 보냈어요?^Cuối tuần bạn đã trải qua vui vẻ chứ?|린^네, 토요일에 친구와 산에 갔어요.^Vâng, thứ Bảy tôi đã đi leo núi với bạn.|현우^재미있었어요?^Có thú vị không?|린^네, 아주 좋았어요. 다음 주말에 같이 등산합시다.^Vâng, rất tuyệt. Cuối tuần sau chúng ta cùng đi leo núi nhé.',
-      reading: '저는 보통 주말에 공원에서 산책해요.^Cuối tuần tôi thường đi dạo ở công viên.|어제는 시장에서 김밥을 샀어요.^Hôm qua tôi đã mua cơm cuộn ở chợ.|오후에는 영화관에서 한국 영화를 봤어요.^Buổi chiều tôi đã xem phim Hàn ở rạp.|주말이 너무 재미있었어요.^Cuối tuần đã rất thú vị.',
-      drillA: { tpl: '어제 친구와 [ ___ ].', items: '만나다^어제 친구와 만났어요.|영화 보다^어제 친구와 영화 봤어요.|산책하다^어제 친구와 산책했어요.' }
-    },
-    {
-      id: 7, title: 'Mua sắm',
-      words: '하나^1 (Thuần Hàn → 한)^|둘^2 (Thuần Hàn → 두)^|셋^3 (Thuần Hàn → 세)^|넷^4 (Thuần Hàn → 네)^|다섯^5 (Thuần Hàn)^|여섯^6 (Thuần Hàn)^|일곱^7 (Thuần Hàn)^|여덟^8 (Thuần Hàn)^[여덜]|아홉^9 (Thuần Hàn)^|열^10 (Thuần Hàn)^|개^Cái, quả (đơn vị)^|명^Người (đơn vị)^|분^Vị (đơn vị kính ngữ)^|마리^Con (động vật)^|병^Chai, lọ^|잔^Ly, tách^|권^Quyển (sách)^|대^Chiếc (máy móc, xe)^|벌^Bộ (quần áo)^|켤레^Đôi (giày, tất)^|장^Tờ, tấm (giấy, ảnh)^|송이^Bông, chùm (hoa, nho)^|사과^Quả táo^|오렌지^Quả cam^|포도^Quả nho^|수박^Dưa hấu^|딸기^Dâu tây^|빵^Bánh mì^Âm căng ㅃ|옷^Quần áo^Patchim ㅅ|바지^Quần^|치마^Váy^|운동화^Giày thể thao^|싸다^Rẻ^Âm căng ㅆ|비싸다^Đắt^Âm căng ㅆ|가볍다^Nhẹ^BQT ㅂ (가벼워요)|무겁다^Nặng^BQT ㅂ (무거워요)|좁다^Chật, hẹp^Đối lập 넓다|넓다^Rộng^[널따 / 널버요] (Patchim kép ㄼ)',
-      grammars: 'Số thuần Hàn + Đơn vị đếm^Đếm đồ vật/người (한, 두, 세, 네 rút gọn trước đơn vị)^커피 한 잔하고 빵 두 개를 샀어요.^Tôi đã mua 1 ly cà phê và 2 cái bánh mì.|V + -고 싶다^Diễn tả mong muốn của bản thân ("Muốn làm...")^저는 한국에 여행 가고 싶어요.^Tôi muốn đi du lịch Hàn Quốc.|얼마예요? / N에 + giá + 원^Hỏi và báo giá sản phẩm^사과 세 개에 오천 원이에요.^Ba quả táo giá 5.000 won.',
-      dialogue: '손님^사과가 얼마예요?^Táo bao nhiêu tiền ạ?|점원^한 개에 천 원이에요.^Một quả 1.000 won ạ.|손님^그럼 사과 다섯 개하고 우유 두 병 주세요.^Vậy cho tôi 5 quả táo và 2 chai sữa.|점원^모두 칠천 원이에요.^Tổng cộng là 7.000 won ạ.',
-      reading: '오늘 백화점에 옷을 사러 갔어요.^Hôm nay tôi đi trung tâm thương mại mua quần áo.|하얀 치마가 예쁘지만 조금 비쌌어요.^Chiếc váy trắng đẹp nhưng hơi đắt.|그래서 가벼운 운동화 한 켤레를 샀어요.^Vì vậy tôi đã mua một đôi giày thể thao nhẹ.|다음에는 가방도 사고 싶어요.^Lần sau tôi cũng muốn mua túi xách nữa.',
-      drillA: { tpl: '저는 [ ___ ]고 싶어요.', items: '가다^저는 가고 싶어요.|사다^저는 사고 싶어요.|먹다^저는 먹고 싶어요.' }
-    },
-    {
-      id: 8, title: 'Thức ăn',
-      words: '음식^Thức ăn, món ăn^Gốc 식|한식^Món ăn Hàn Quốc^|밥^Cơm^|국^Canh^|반찬^Món ăn kèm^|김치^Kim chi^|김치찌개^Canh kim chi^Âm căng ㅉ|된장찌개^Canh tương đậu^Âm căng ㅉ|비빔밥^Cơm trộn^[비빔빱] (Căng âm)|삼계탕^Gà hầm sâm^|갈비^Sườn nướng^|냉면^Mì lạnh^|국수^Mì nước^[국쑤] (Căng âm)|라면^Mì gói^|고기^Thịt^|소고기^Thịt bò^|돼지고기^Thịt lợn^|닭고기^Thịt gà^[닥꼬기] (Patchim kép ㄺ)|생선^Cá^Gốc 생|물^Nước^|주스^Nước ép^|우유^Sữa^|맥주^Bia^|맛있다^Ngon^[마딛따 / 마시써요]|맛없다^Không ngon^[마덥따 / 마덥써요]|맵다^Cay^BQT ㅂ (매워요)|달다^Ngọt^|짜다^Mặn^Âm căng ㅉ|시다^Chua^|싱겁다^Nhạt^BQT ㅂ (싱거워요)|앉다^Ngồi^[안따 / 안즈세요] (Patchim kép ㄵ)|메뉴^Thực đơn^Nguyên âm ㅔ',
-      grammars: 'V + -겠-^Ý chí tức thì tại thời điểm nói (gọi món, lời hứa)^저는 비빔밥을 먹겠습니다.^Tôi sẽ ăn cơm trộn.|V/A + -지 않다^Phủ định dài ("Không...")^저는 밤에 커피를 마시지 않아요.^Buổi tối tôi không uống cà phê.|V + -(으)세요^Đề nghị / Mệnh lệnh lịch sự ("Hãy / Vui lòng...")^물 한 잔 주세요.^Vui lòng cho tôi một ly nước ạ.',
-      dialogue: '직원^어서 오세요. 이쪽에 앉으세요.^Xin chào quý khách. Mời ngồi bên này ạ.|민^여기 메뉴 좀 주세요. 불고기하고 비빔밥을 먹겠습니다.^Cho tôi xem thực đơn. Tôi sẽ gọi thịt bò nướng và cơm trộn.|직원^김치찌개는 안 드세요?^Quý khách không dùng canh kim chi ạ?|민^네, 매운 음식을 잘 먹지 않아요.^Vâng, tôi không ăn được đồ cay.',
-      reading: '저는 한국 음식을 아주 좋아해요.^Tôi rất thích món ăn Hàn Quốc.|특히 불고기하고 삼계탕이 맛있어요.^Đặc biệt thịt bò nướng và gà hầm sâm rất ngon.|김치찌개는 조금 맵지만 맛있어요.^Canh kim chi hơi cay nhưng ngon.|오늘 저녁에는 친구와 갈비를 먹을 거예요.^Tối nay tôi sẽ ăn sườn nướng cùng bạn.',
-      drillA: { tpl: '저는 [ ___ ]을/를 먹겠습니다.', items: '비빔밥^저는 비빔밥을 먹겠습니다.|국수^저는 국수를 먹겠습니다.|불고기^저는 불고기를 먹겠습니다.' }
-    },
-    {
-      id: 9, title: 'Nhà cửa',
-      words: '집^Nhà^|방^Phòng^Gốc 방|거실^Phòng khách^Gốc 실|부엌^Nhà bếp^Patchim ㅋ|베란다^Ban công^|기숙사^Ký túc xá^[기숙싸] (Căng âm)|하숙집^Nhà trọ (bao ăn)^[하숙찝] (Căng âm)|아파트^Chung cư^|침대^Giường^|소파^Ghế sofa^|텔레비전^Tivi^|냉장고^Tủ lạnh^|에어컨^Điều hòa^|위^Bên trên^Đối lập 아래/밑|아래^Bên dưới^Đối lập 위|밑^Phía dưới^Patchim ㅌ|앞^Phía trước^Patchim ㅍ|뒤^Phía sau^Đối lập 앞|안^Bên trong^Đối lập 밖|밖^Bên ngoài^Patchim ㄲ|옆^Bên cạnh^Patchim ㅍ|사이^Ở giữa^|오른쪽^Bên phải^Âm căng ㅉ|왼쪽^Bên trái^Âm căng ㅉ|가깝다^Gần^BQT ㅂ (가까워요)|멀다^Xa^Đối lập 가깝다|깨끗하다^Sạch sẽ^[깨끄타다] (Bật hơi)|더럽다^Bẩn^BQT ㅂ (더러워요)|조용하다^Yên tĩnh^Đối lập 시끄럽다|시끄럽다^Ồn ào^BQT ㅂ (시끄러워요)|편리하다^Tiện lợi^[펼리하다] (Lỏng hóa)|불편하다^Bất tiện^Đối lập 편리하다',
-      grammars: 'N(hướng) + (으)로 가다/오다^Chỉ phương hướng di chuyển (patchim +으로, không/ㄹ +로)^오른쪽으로 가세요.^Hãy đi về phía bên phải.|V + -(으)ㄹ래요?^Hỏi ý thích / rủ rê thân mật ("Cậu muốn ... không?")^퇴근하고 같이 저녁 먹을래요?^Tan làm xong đi ăn tối cùng nhau không?|N + 도^Tiểu từ bổ sung ("Cũng...")^저는 커피도 좋아하고 차도 좋아해요.^Tôi thích cà phê và cũng thích trà.',
-      dialogue: '지민^기숙사 방이 어때요?^Phòng ký túc xá của bạn thế nào?|안^조금 좁지만 아주 깨끗하고 조용해요.^Hơi nhỏ nhưng rất sạch sẽ và yên tĩnh.|지민^학교에서 가까워요?^Có gần trường không?|안^네, 아주 편리해요. 오늘 우리 방에 놀러 올래요?^Có, rất tiện lợi. Hôm nay bạn có muốn qua phòng tôi chơi không?',
-      reading: '우리 집은 학교 옆에 있어요.^Nhà tôi ở ngay cạnh trường học.|집 앞에 공원이 있고 뒤에는 시장이 있어요.^Trước nhà có công viên và phía sau có chợ.|거실에 소파하고 텔레비전이 있어요.^Trong phòng khách có ghế sofa và tivi.|내 방에는 책상 옆에 침대가 있어요.^Trong phòng tôi, cạnh bàn học có chiếc giường.',
-      drillA: { tpl: '[ ___ ](으)로 가세요.', items: '오른쪽^오른쪽으로 가세요.|왼쪽^왼쪽으로 가세요.|앞^앞으로 가세요.' }
-    },
-    {
-      id: 10, title: 'Gia đình',
-      words: '가족^Gia đình^Gốc 족|가족사진^Ảnh gia đình^[가족싸진] (Căng âm)|대가족^Đại gia đình^Gốc 족|핵가족^Gia đình hạt nhân^[핵까족] (Căng âm)|할아버지^Ông nội/ngoại^[하라버지] (Nối âm)|할머니^Bà nội/ngoại^|부모님^Bố mẹ^|아버지^Bố^|어머니^Mẹ^|큰아버지^Bác trai^[크나버지] (Nối âm)|오빠^Anh trai (nữ gọi)^Âm căng ㅃ|형^Anh trai (nam gọi)^|언니^Chị gái (nữ gọi)^|누나^Chị gái (nam gọi)^|동생^Em^|남동생^Em trai^Gốc 생|여동생^Em gái^Gốc 생|남편^Chồng^|아내^Vợ^|아들^Con trai^|딸^Con gái^Âm căng ㄸ|외아들^Con trai một^Nguyên âm đôi ㅚ|살다^Sống^BQT ㄹ (사세요)|결혼하다^Kết hôn^|결혼식^Lễ cưới^Gốc 식|성함^Quý danh (kính ngữ 이름)^|연세^Tuổi tác (kính ngữ 나이)^|계시다^Có/Ở (kính ngữ 있다)^|드시다^Ăn/Uống (kính ngữ 먹다)^|주무시다^Ngủ (kính ngữ 자다)^|말씀하시다^Nói (kính ngữ 말하다)^|돌아가시다^Qua đời^[도라가시다] (Nối âm)|스물^20 (Thuần Hàn → 스무)^|서른^30 (Thuần Hàn)^|일흔^70 (Thuần Hàn)^',
-      grammars: 'N + 께서 / 께서는^Tiểu từ chủ ngữ kính ngữ (thay cho 이/가, 은/는)^부모님께서는 건강하십니다.^Bố mẹ tôi đều khỏe mạnh.|V/A + -(으)시-^Đuôi kính ngữ tôn trọng chủ thể hành động^할머니께서는 일찍 주무십니다.^Bà tôi đi ngủ sớm.|Tuổi kính ngữ & Giản lược ㄹ^연세가 어떻게 되세요? và lược ㄹ trước ㄴ/ㅂ/ㅅ (살다→사세요)^할아버지께서는 일흔 살이십니다.^Ông tôi 70 tuổi ạ.',
-      dialogue: '태현^가족이 모두 몇 명이에요?^Gia đình bạn có tổng cộng mấy người?|마이^모두 네 명이에요. 부모님하고 남동생이 있어요.^Tổng cộng 4 người. Có bố mẹ và em trai.|태현^부모님께서는 어디에 사세요?^Bố mẹ bạn sống ở đâu ạ?|마이^하노이에 계세요. 두 분 다 건강하세요.^Bố mẹ sống ở Hà Nội. Cả hai đều khỏe mạnh ạ.',
-      reading: '이것은 우리 가족사진이에요.^Đây là bức ảnh gia đình của tôi.|아버지께서는 회사원이시고 어머니께서는 선생님이세요.^Bố tôi là nhân viên công ty còn mẹ tôi là giáo viên.|할아버지께서는 연세가 일흔 살이세요.^Ông nội tôi năm nay 70 tuổi.|주말에 가족이 모두 모여 식사해요.^Cuối tuần cả gia đình tụ họp ăn cơm cùng nhau.',
-      drillA: { tpl: '부모님께서는 [ ___ ](으)세요.', items: '건강하다^부모님께서는 건강하세요.|살다^부모님께서는 사세요.|일하다^부모님께서는 일하세요.' }
-    },
-    {
-      id: 11, title: 'Thời tiết',
-      words: '날씨^Thời tiết^Âm căng ㅆ|계절^Mùa^[계절 / 게절]|봄^Mùa xuân^|여름^Mùa hè^|가을^Mùa thu^|겨울^Mùa đông^|덥다^Nóng^BQT ㅂ (더워요)|춥다^Lạnh^BQT ㅂ (추워요)|따뜻하다^Ấm áp^[따뜨타다] (Bật hơi)|시원하다^Mát mẻ^|쌀쌀하다^Se lạnh^Âm căng ㅆ|맑다^Trong xanh^[막따 / 말가요] (Patchim kép ㄺ)|흐리다^Âm u, nhiều mây^|비가 오다^Trời mưa^|눈이 오다^Tuyết rơi^|바람이 불다^Gió thổi^|구름^Đám mây^|우산^Cái ô, dù^|스키장^Khu trượt tuyết^Gốc 장|스키를 타다^Trượt tuyết^|스케이트^Trượt băng^|눈사람^Người tuyết^|꽃^Hoa^Patchim ㅊ, âm căng ㄲ|단풍^Lá phong đỏ^|피다^Nở (hoa)^|그치다^Tạnh (mưa/tuyết)^|기온^Nhiệt độ^|도^Độ (°C)^|일기예보^Dự báo thời tiết^',
-      grammars: '-고 & 부터 ~ 까지^Nối hai vế đẳng lập/trình tự (-고) và mốc thời gian (Từ ~ Đến)^9시부터 6시까지 일하고 집에 가요.^Tôi làm từ 9h đến 6h rồi về nhà.|V + -(으)ㄹ 거예요^Thì tương lai diễn tả kế hoạch/dự đoán ("Sẽ...")^이번 주말에 집에서 쉴 거예요.^Cuối tuần này tôi sẽ nghỉ ngơi ở nhà.|Bất quy tắc ㅂ^Gốc tính từ kết thúc ㅂ + nguyên âm → ㅂ biến thành 우 (춥다→추워요)^오늘 날씨가 아주 추워요.^Thời tiết hôm nay rất lạnh.',
-      dialogue: '소라^하노이 날씨는 어때요?^Thời tiết Hà Nội thế nào?|남^가을에는 하늘이 맑고 아주 시원해요.^Mùa thu trời trong xanh và rất mát mẻ.|소라^내일도 맑을까요?^Ngày mai trời cũng nắng đẹp chứ?|남^일기예보에서 오후부터 비가 올 거예요. 우산을 준비하세요.^Dự báo thời tiết nói từ chiều sẽ mưa. Hãy chuẩn bị ô nhé.',
-      reading: '한국에는 봄, 여름, 가을, 겨울 사계절이 있어요.^Hàn Quốc có bốn mùa xuân, hạ, thu, đông.|봄에는 꽃이 피고 따뜻해요.^Mùa xuân hoa nở và ấm áp.|가을에는 단풍이 아주 예뻐요.^Mùa thu lá phong đỏ rất đẹp.|겨울에는 눈이 와서 스키장에 갈 거예요.^Mùa đông tuyết rơi nên tôi sẽ đi khu trượt tuyết.',
-      drillA: { tpl: '오늘 날씨가 아주 [ ___ ].', items: '춥다^오늘 날씨가 아주 추워요.|덥다^오늘 날씨가 아주 더워요.|맑다^오늘 날씨가 아주 맑아요.' }
-    },
-    {
-      id: 12, title: 'Điện thoại',
-      words: '전화^Điện thoại^Gốc 전/화|휴대전화^Điện thoại di động^|공중전화^Điện thoại công cộng^Gốc 공|국제전화^Điện thoại quốc tế^[국쩨전화] (Căng âm)|전화번호^Số điện thoại^|연락처^Thông tin liên lạc^[열락처] (Lỏng hóa)|전화를 걸다^Gọi điện thoại^|전화를 받다^Nghe điện thoại^|전화를 끊다^Cúp máy^[끈타] (Bật hơi)|통화하다^Nói chuyện điện thoại^|통화 중이다^Máy đang bận^|전화를 바꾸다^Chuyển máy^|잘못 걸었습니다^Gọi nhầm số rồi^[잘몯 거러씀니다]|문자^Tin nhắn^|메시지^Tin nhắn (message)^Nguyên âm ㅔ|보내다^Gửi tin nhắn^|남기다^Để lại (lời nhắn)^|여보세요^Alo^|잠깐만 기다리세요^Vui lòng chờ một lát^',
-      grammars: 'N(người) + 에게 / 한테 / 께^Chỉ đối tượng nhận hành động ("Cho / Tới ai", 께 là kính ngữ)^친구한테 문자를 보냈어요.^Tôi đã nhắn tin cho bạn.|V/A + -지만^Liên từ tương phản ("Nhưng...")^한국어는 어렵지만 재미있어요.^Tiếng Hàn khó nhưng thú vị.|V + -(으)려고 하다^Diễn tả ý định, kế hoạch rõ ràng ("Định làm...")^내년에 한국어를 잘하려고 해요.^Năm sau tôi định giỏi tiếng Hàn.',
-      dialogue: '준호^여보세요? 민지 씨 계세요?^Alo? Có bạn Minji ở đó không ạ?|엄마^잠깐만 기다리세요. 바꿔 드릴게요.^Chờ một lát nhé. Bác chuyển máy cho.|민지^여보세요? 준호 씨, 무슨 일이에요?^Alo? Junho à, có chuyện gì thế?|준호^내일 약속 시간을 바꾸려고 전화했어요.^Mình gọi vì định đổi giờ hẹn ngày mai.',
-      reading: '어제 친구한테 전화를 걸었어요.^Hôm qua tôi đã gọi điện cho bạn.|그런데 계속 통화 중이었어요.^Nhưng máy cứ báo bận mãi.|그래서 문자 메시지를 남겼어요.^Vì vậy tôi đã để lại tin nhắn.|조금 후에 친구가 다시 전화를 걸어 줬어요.^Một lúc sau bạn đã gọi lại cho tôi.',
-      drillA: { tpl: '주말에 친구를 [ ___ ](으)려고 해요.', items: '만나다^주말에 친구를 만나려고 해요.|전화하다^주말에 친구를 전화하려고 해요.|먹다^주말에 친구를 먹으려고 해요.' }
-    },
-    {
-      id: 13, title: 'Sinh nhật',
-      words: '생신^Sinh nhật (kính ngữ)^Gốc 생|파티^Bữa tiệc^|생일 파티^Tiệc sinh nhật^|초대하다^Mời^|축하하다^Chúc mừng^[추카하다] (Bật hơi)|선물^Quà tặng^|선물을 주다^Tặng quà^|선물을 받다^Nhận quà^|케이크^Bánh kem^|촛불^Nến sinh nhật^|카드^Thiệp^|장미꽃^Hoa hồng^Patchim ㅊ|화장품^Mỹ phẩm^|향수^Nước hoa^|목도리^Khăn quàng cổ^|모자^Mũ, nón^|이탈리아 식당^Nhà hàng Ý^Gốc 식|뷔페^Tiệc buffet^Nguyên âm ㅔ|스파게티^Mì Ý^Nguyên âm ㅔ|부르다^Hát / Gọi^BQT 르 (불러요)|기쁘다^Vui mừng^Âm căng ㅃ, BQT ㅡ|즐겁다^Vui vẻ^BQT ㅂ (즐거워요)|준비하다^Chuẩn bị^',
-      grammars: 'V/A + -아/어서^Nguyên nhân - kết quả ("Vì... nên...", không đi với mệnh lệnh/rủ rê)^비가 와서 집에 있었어요.^Vì trời mưa nên tôi đã ở nhà.|V + -(으)ㄹ까요?^Hỏi ý kiến / gợi ý lịch sự ("Chúng ta ... nhé?")^내일 몇 시에 만날까요?^Ngày mai mấy giờ chúng ta gặp nhau nhỉ?|못 + V^Phủ định bất khả kháng / không thể làm được^바빠서 운동을 못 했어요.^Vì bận nên tôi không thể tập thể dục.',
-      dialogue: '유진^이번 토요일이 제 생일이에요. 파티에 올 수 있어요?^Thứ Bảy này là sinh nhật mình. Cậu đến dự tiệc được không?|화^축하해요! 무엇을 준비할까요?^Chúc mừng nhé! Mình chuẩn bị gì nhỉ?|유진^아무것도 안 사 와도 돼요. 같이 케이크 먹어요.^Không cần mua gì đâu. Cùng ăn bánh kem nhé.|화^알았어요. 장미꽃하고 카드를 사 갈게요.^Biết rồi. Mình sẽ mua hoa hồng và thiệp mang tới.',
-      reading: '어제는 어머니 생신이었어요.^Hôm qua là sinh nhật mẹ tôi.|가족이 모두 이탈리아 식당에서 저녁을 먹었어요.^Cả nhà đã ăn tối ở nhà hàng Ý.|저는 어머니께 화장품과 꽃을 선물했어요.^Tôi đã tặng mẹ mỹ phẩm và hoa.|어머니께서 아주 기뻐하셔서 저도 즐거웠어요.^Mẹ rất vui nên tôi cũng cảm thấy hạnh phúc.',
-      drillA: { tpl: '바빠서 [ ___ ] 못 했어요.', items: '운동^바빠서 운동을 못 했어요.|숙제^바빠서 숙제를 못 했어요.|요리^바빠서 요리를 못 했어요.' }
-    },
-    {
-      id: 14, title: 'Sở thích',
-      words: '취미^Sở thích^|특기^Sở trường^[특끼] (Căng âm)|독서^Đọc sách^[독써] (Căng âm)|낚시^Câu cá^[낙씨] (Căng âm)|여행^Du lịch^|요리^Nấu ăn^|사진^Ảnh^|사진을 찍다^Chụp ảnh^[찍따] (Âm căng ㅉ)|그림을 그리다^Vẽ tranh^|피아노를 치다^Chơi đàn piano^|기타를 치다^Chơi đàn guitar^|노래하다^Hát^|노래방^Phòng karaoke^Gốc 방|춤을 추다^Nhảy múa^|텔레비전을 보다^Xem tivi^|게임을 하다^Chơi game^|인터넷을 하다^Lướt mạng^|한국 문화^Văn hóa Hàn Quốc^Gốc 화|모으다^Sưu tầm^BQT ㅡ (모아요)|배우다^Học (kỹ năng)^|가르치다^Dạy^',
-      grammars: 'V + -(으)ㄹ 수 있다 / 없다^Diễn tả năng lực hoặc khả năng ("Có thể / Không thể...")^저는 한국어를 조금 읽을 수 있어요.^Tôi có thể đọc tiếng Hàn một chút.|V + -기^Danh từ hóa động từ ("Việc làm...")^제 취미는 음악 듣기예요.^Sở thích của tôi là nghe nhạc.|V + -아/어 보다 & BQT ㄷ^Trải nghiệm/thử làm gì (듣다→들어 보세요, 걷다→걸어 보세요)^이 한국 노래를 들어 보세요.^Hãy thử nghe bài hát Hàn này xem.',
-      dialogue: '민수^취미가 뭐예요?^Sở thích của bạn là gì?|란^제 취미는 사진 찍기하고 여행이에요.^Sở thích của tôi là chụp ảnh và du lịch.|민수^한국 노래도 좋아해요?^Bạn cũng thích nhạc Hàn chứ?|란^네, 주말에 친구들과 노래방에 자주 가요. 이 노래를 들어 보세요.^Có, cuối tuần tôi hay đi karaoke với bạn. Hãy nghe thử bài này xem.',
-      reading: '저는 시간이 있을 때 독서를 해요.^Khi có thời gian tôi thường đọc sách.|요즘은 기타를 배우고 있어요.^Dạo này tôi đang học đàn guitar.|아직 잘 칠 수 없지만 연습이 재미있어요.^Chưa thể chơi giỏi nhưng luyện tập rất thú vị.|나중에 한국 노래를 치면서 부르고 싶어요.^Sau này tôi muốn vừa đánh đàn vừa hát nhạc Hàn.',
-      drillA: { tpl: '저는 [ ___ ](으)ㄹ 수 있어요.', items: '요리하다^저는 요리할 수 있어요.|수영하다^저는 수영할 수 있어요.|읽다^저는 읽을 수 있어요.' }
-    },
-    {
-      id: 15, title: 'Giao thông',
-      words: '교통^Giao thông^|버스^Xe buýt^|지하철^Tàu điện ngầm^|기차^Tàu hỏa^Gốc 차|택시^Taxi^|비행기^Máy bay^|배^Tàu thủy^|자전거^Xe đạp^Gốc 차|오토바이^Xe máy^|자동차^Ô tô^Gốc 차|버스 정류장^Trạm xe buýt^[정뉴장] (Mũi hóa)|지하철역^Ga tàu điện ngầm^[지하철력] (Thêm âm ㄴ)|기차역^Ga tàu hỏa^Gốc 역|타다^Lên xe, đi (phương tiện)^|내리다^Xuống xe^|갈아타다^Chuyển tuyến, đổi xe^[가라타다] (Nối âm)|걸어가다^Đi bộ đến^[거러가다] (Nối âm)|걸어오다^Đi bộ tới^[거러오다] (Nối âm)|걸리다^Mất (thời gian)^|도착하다^Đến nơi^[도차카다] (Bật hơi)|출발하다^Xuất phát^|길이 막히다^Tắc đường^[기리 마키다] (Bật hơi)|빠르다^Nhanh^BQT 르 (빨라요)|느리다^Chậm^|교통카드^Thẻ giao thông^|환승하다^Chuyển tuyến^',
-      grammars: 'N1에서 ~ N2까지^Khoảng cách địa điểm ("Từ nơi này đến nơi kia")^집에서 회사까지 20분 걸려요.^Từ nhà đến công ty mất 20 phút.|N(phương tiện) + (으)로^Chỉ phương tiện di chuyển ("Bằng xe...")^매일 오토바이로 출근해요.^Mỗi ngày tôi đi làm bằng xe máy.|V + -(으)러 가다/오다^Chỉ mục đích di chuyển ("Đi / Đến để làm...")^점심을 먹으러 식당에 가요.^Tôi đến nhà hàng để ăn trưa.',
-      dialogue: '지수^집에서 회사까지 어떻게 가요?^Từ nhà đến công ty bạn đi bằng gì?|하^보통 오토바이로 가요. 이십 분쯤 걸려요.^Tôi thường đi bằng xe máy. Mất khoảng 20 phút.|지수^출근 시간에 길이 많이 막히지 않아요?^Giờ đi làm đường không bị tắc nhiều sao?|하^조금 막혀요. 비가 올 때는 버스를 타고 갈아타요.^Hơi tắc ạ. Khi trời mưa tôi đi xe buýt rồi đổi tuyến.',
-      reading: '저는 주말에 친구를 만나러 시내에 가요.^Cuối tuần tôi vào nội thành để gặp bạn.|집 앞 버스 정류장에서 2호선 지하철역까지 버스로 가요.^Từ trạm xe buýt trước nhà tôi đi xe buýt tới ga tàu điện tuyến 2.|지하철은 길이 안 막혀서 아주 빨라요.^Tàu điện ngầm không bị tắc đường nên rất nhanh.|모두 삼십 분쯤 걸려요.^Tổng cộng mất khoảng 30 phút.',
-      drillA: { tpl: '저는 [ ___ ](으)로 출근해요.', items: '버스^저는 버스로 출근해요.|지하철^저는 지하철로 출근해요.|오토바이^저는 오토바이로 출근해요.' }
-    }
+  const LESSON_TITLES = [
+    '',
+    'Giới thiệu',
+    'Trường học',
+    'Sinh hoạt hàng ngày',
+    'Ngày và thứ',
+    'Công việc trong ngày',
+    'Cuối tuần',
+    'Mua sắm',
+    'Thức ăn',
+    'Nhà cửa',
+    'Gia đình',
+    'Thời tiết',
+    'Điện thoại',
+    'Sinh nhật',
+    'Sở thích',
+    'Giao thông'
   ];
 
-  // Parse compact data into structured LESSONS, ALL_WORDS (433), ALL_GRAMMARS (45)
-  const LESSONS = [];
-  const ALL_WORDS = [];
-  const ALL_GRAMMARS = [];
-  let gCounter = 1;
+  // Format: lessonId|hangul|vietnamese|pronunciationNote (433 words)
+  const RAW_VOCAB = `
+1|안녕하세요|Xin chào (lịch sự thân mật)|Âm ㅎ phát âm nhẹ, nối âm tự nhiên
+1|안녕하십니까|Xin chào (trang trọng)|Biến âm mũi: ㅂ trước ㄴ đọc thành ㅁ → [안녕하심니까]
+1|이름|Tên, họ tên|Nối âm ㅁ khi đi với tiểu từ (이름이 → [이르미])
+1|저|Tôi, em (khiêm xưng)|Dùng khi xưng hô nhún nhường, lịch sự
+1|나|Tôi, mình (thân mật)|Dùng trong giao tiếp thân mật, bạn bè
+1|제|Của tôi (khiêm tốn)|Rút gọn của 저의 (제 이름: tên của tôi)
+1|씨|Anh, chị, bạn|Gắn sau tên riêng để gọi lịch sự, âm căng ㅆ
+1|사람|Người|Nối âm khi đi kèm tiểu từ (사람이 → [사라미])
+1|한국|Hàn Quốc|Patchim ㄱ phát âm ngắt hơi
+1|베트남|Việt Nam|Từ phiên âm ngoại lai
+1|중국|Trung Quốc|Patchim ㄱ ngắt hơi
+1|일본|Nhật Bản|Patchim ㄹ uốn nhẹ đầu lưỡi
+1|미국|Mỹ, Hoa Kỳ|Patchim ㄱ ngắt hơi
+1|말레이시아|Malaysia|Từ mượn ngoại lai
+1|호주|Nước Úc (Australia)|Từ gốc Hán-Hàn
+1|학생|Học sinh, sinh viên|Căng âm sau ㄱ → [학쌩]
+1|대학생|Sinh viên đại học|Căng âm sau ㄱ → [대학쌩]
+1|대학교|Trường đại học|Căng âm: ㄱ + ㄱ → [대학꾜]
+1|회사원|Nhân viên công ty|Gốc 원 (Viên - nhân viên)
+1|은행원|Nhân viên ngân hàng|은행 (ngân hàng) + 원 (nhân viên)
+1|의사|Bác sĩ|Nguyên âm 의 ở đầu từ đọc [의]
+1|선생님|Thầy giáo, cô giáo|Gốc 생 (Sinh) + 님 (kính ngữ)
+1|한국어|Tiếng Hàn Quốc|Nối âm ㄱ sang 어 → [한구거]
+1|베트남어|Tiếng Việt Nam|Nối âm ㅁ sang 어 → [베트나머]
+1|한국어과|Khoa tiếng Hàn Quốc|Nối âm → [한구거과]
+1|만나다|Gặp gỡ|Động từ cơ bản
+1|반갑다|Vui mừng, hân hạnh|Căng âm sau ㅂ → [반갑따]
+1|만나서 반갑습니다|Rất vui được gặp bạn|Biến âm mũi ㅂ + ㄴ → [반갑씀니다]
+1|네|Vâng, dạ, đúng rồi|Trả lời đồng ý lịch sự
+1|아니요|Không, không phải|Trả lời phủ định lịch sự
+2|학교|Trường học|Căng âm: ㄱ + ㄱ → [학꾜]
+2|여기|Ở đây, chỗ này|Chỉ vị trí gần người nói
+2|저기|Ở kia, chỗ kia|Chỉ vị trí xa cả hai người
+2|거기|Ở đó, chỗ đó|Chỉ vị trí gần người nghe
+2|어디|Ở đâu, nơi nào|Từ để hỏi địa điểm
+2|교실|Phòng học, lớp học|Gốc 실 (Thất - phòng)
+2|강의실|Giảng đường|의 không ở đầu từ đọc [이] → [강이실]
+2|식당|Nhà ăn, quán ăn, nhà hàng|Căng âm: ㄱ + ㄷ → [식땅]
+2|학생식당|Nhà ăn học sinh / sinh viên|Căng âm liên tiếp → [학쌩식땅]
+2|도서관|Thư viện|Gốc 관 (Quán - tòa nhà)
+2|휴게실|Phòng nghỉ ngơi|Gốc 실 (Phòng), chú ý nguyên âm ㅔ
+2|동아리방|Phòng câu lạc bộ sinh viên|동아리 (CLB) + 방 (phòng)
+2|랩실 / 어학실|Phòng thí nghiệm / phòng lab|어학실 căng nhẹ → [어학씰]
+2|사무실|Văn phòng làm việc|Gốc 실 (Phòng)
+2|화장실|Nhà vệ sinh|Gốc 실 (Phòng)
+2|명동|Myeongdong (phố mua sắm ở Seoul)|Địa danh nổi tiếng tại Seoul
+2|은행|Ngân hàng|Âm ㅎ đọc nhẹ (nhược âm)
+2|백화점|Trung tâm thương mại / Bách hóa|Bật hơi: ㄱ + ㅎ → ㅋ [배콰점]
+2|병원|Bệnh viện|Gốc 원 (Viện)
+2|약국|Hiệu thuốc, nhà thuốc|Căng âm: ㄱ + ㄱ → [약꾹]
+2|가게|Cửa hàng, tiệm nhỏ|Chú ý nguyên âm ㅔ
+2|책상|Bàn học, bàn làm việc|Căng âm: ㄱ + ㅅ → [책쌍]
+2|의자|Cái ghế|Nguyên âm 의 ở đầu từ
+2|책|Quyển sách|Patchim ㄱ, nối âm khi đi với 을 ([채글])
+2|공책|Quyển vở ghi chép|공 (không/trống) + 책 (sách)
+2|사전|Từ điển|Danh từ cơ bản
+2|컴퓨터|Máy vi tính|Từ mượn, bật hơi ㅍ và ㅌ
+2|시계|Đồng hồ|Khẩu ngữ chuẩn đọc gọn → [시게]
+2|칠판|Bảng đen, bảng lớp học|Bật hơi mạnh âm ㅊ và ㅍ
+2|문|Cửa chính, cửa ra vào|Gốc 문 (Môn - cửa)
+2|창문|Cửa sổ|창 (cửa sổ) + 문 (cửa)
+3|오늘|Hôm nay|Không gắn tiểu từ thời gian 에
+3|시내|Khu nội thành, trung tâm phố|Chú ý nguyên âm ㅐ
+3|만나다|Gặp gỡ|Kết hợp với tiểu từ 을/를
+3|친구|Bạn bè|Bật hơi âm ㅊ
+3|집|Nhà, ngôi nhà|Nối âm khi gắn 에 ([지베])
+3|읽다|Đọc (sách)|Patchim kép ㄺ: [익따] / nối âm [일거요]
+3|책을 읽다|Đọc sách|Nối âm: [채글 익따]
+3|산책하다|Đi dạo|Bật hơi: ㄱ + ㅎ → ㅋ [산채카다]
+3|공원|Công viên|Gốc 원 (Viên - vườn)
+3|쇼핑하다|Mua sắm, shopping|Động từ dạng N+하다
+3|극장|Rạp hát, rạp chiếu phim|Căng âm: ㄱ + ㅈ → [극짱]
+3|영화|Phim ảnh, bộ phim|Gốc 화 (Họa - hình ảnh)
+3|영화를 보다|Xem phim|Cụm động từ cố định
+3|좋아하다|Thích, ưa thích|Nhược âm ㅎ bị lược bỏ → [조아하다]
+3|싫어하다|Ghét, không thích|Patchim kép ㅀ: bỏ ㅎ, nối ㄹ → [시러하다]
+3|아주|Rất, vô cùng|Phó từ chỉ mức độ
+3|정말|Thực sự, quả thật|Phó từ nhấn mạnh
+3|재미있다|Hay, thú vị|Đọc [재미읻따] / nối âm [재미이써요]
+3|재미없다|Chán, không hay|Patchim kép ㅄ: [재미업따] / [재미업써요]
+3|노래|Bài hát|Chú ý nguyên âm ㅐ
+3|음악|Âm nhạc|Nối âm ㅁ sang 아 → [으막]
+3|음악을 듣다|Nghe nhạc|Nối âm [으마글], 듣다 bất quy tắc ㄷ → [들어요]
+3|운동하다|Tập thể dục, vận động|Động từ dạng N+하다
+3|축구하다|Đá bóng, chơi bóng đá|Căng âm sau ㄱ → [축꾸하다]
+3|여행하다|Đi du lịch|Động từ dạng N+하다
+3|헬스클럽|Phòng tập thể hình (gym)|Từ mượn tiếng Anh
+3|빌딩|Tòa nhà, cao ốc|Từ mượn tiếng Anh
+3|마시다|Uống (nước, trà...)|Chia thân mật: 마셔요
+3|먹다|Ăn|Căng âm sau ㄱ → [먹따]
+4|월요일|Thứ Hai|Nối âm ㄹ liên tiếp → [워료일]
+4|화요일|Thứ Ba|Gốc 화 (Hỏa) + 요일
+4|수요일|Thứ Tư|Gốc 수 (Thủy) + 요일
+4|목요일|Thứ Năm|Nối âm ㄱ sang 요 → [모교일]
+4|금요일|Thứ Sáu|Nối âm ㅁ sang 요 → [그묘일]
+4|토요일|Thứ Bảy|Bật hơi mạnh âm ㅌ
+4|일요일|Chủ Nhật|Nối âm ㄹ sang 요 → [이료일]
+4|주말|Cuối tuần|Gốc 주 (Tuần) + 말 (cuối)
+4|평일|Ngày thường (thứ 2 đến thứ 6)|Gốc 평 (Bình) + 일 (Ngày)
+4|언제|Khi nào, bao giờ|Không đi kèm tiểu từ 에
+4|몇|Mấy, bao nhiêu|Patchim ㅊ đọc đại diện [ㄷ] → [멷]
+4|몇 월|Tháng mấy|Biến âm & nối âm đặc biệt → [며둴]
+4|며칠|Ngày mấy, ngày bao nhiêu|Luôn viết liền là 며칠 (không viết 몇 일)
+4|등산하다|Leo núi|등 (đăng) + 산 (sơn - núi)
+4|도착하다|Đến nơi, cập bến|Bật hơi: ㄱ + ㅎ → ㅋ [도차카다]
+4|공항|Sân bay, phi trường|Gốc 공 (Không) + 항 (Cảng)
+4|날마다|Mỗi ngày, hằng ngày|Từ thuần Hàn tương đương 매일
+4|매일|Mỗi ngày, ngày ngày|Gốc Hán-Hàn (Mỗi nhật)
+4|수업|Tiết học, buổi học|Nối âm khi có tiểu từ (수업이 → [수어비])
+4|아르바이트|Việc làm thêm (part-time)|Từ mượn, bật hơi ㅌ
+4|생일|Ngày sinh nhật|Gốc 생 (Sinh) + 일 (Nhật)
+4|파티|Bữa tiệc (party)|Bật hơi cả ㅍ và ㅌ
+4|가르치다|Dạy, giảng dạy|Bật hơi âm ㅊ
+4|배우다|Học tập|Chia thân mật: 배워요
+4|구경하다|Ngắm cảnh, tham quan|Động từ dạng N+하다
+4|시험|Kỳ thi, bài thi|Danh từ Hán-Hàn
+4|시험을 보다|Làm bài thi, dự thi|Nối âm: [시허믈 보다]
+4|시험공부하다|Ôn thi, học ôn|Cụm động từ N+하다
+4|수영하다|Bơi lội|Động từ N+하다
+4|지난주|Tuần trước|Gốc 주 (Chu - tuần)
+4|이번 주|Tuần này|Viết cách trước 주
+4|다음 주|Tuần sau|Viết cách trước 주
+5|하루|Một ngày|Từ thuần Hàn chỉ 1 ngày
+5|일과|Công việc thường nhật, sinh hoạt|Gốc 일 (Nhật) + 과 (Khóa)
+5|오전|Buổi sáng (AM, trước 12h trưa)|Hán-Hàn: Ngọ tiền
+5|오후|Buổi chiều (PM, sau 12h trưa)|Hán-Hàn: Ngọ hậu
+5|아침|Buổi sáng, bữa sáng|Bật hơi âm ㅊ
+5|점심|Buổi trưa, bữa trưa|Danh từ chỉ buổi/bữa trưa
+5|저녁|Buổi tối, bữa tối|Nối âm khi gắn 에 ([저녀게])
+5|밤|Đêm, ban đêm|Nối âm khi gắn 에 ([바메])
+5|새벽|Rạng sáng, sáng sớm tinh mơ|Chú ý nguyên âm ㅐ
+5|일어나다|Thức dậy|Nối âm ㄹ sang 어 → [이러나다]
+5|자다|Ngủ|Động từ cơ bản
+5|잠을 자다|Đi ngủ, ngủ|Nối âm: [자믈 자다]
+5|식사하다|Dùng bữa, ăn cơm|Căng âm: ㄱ + ㅅ → [식싸하다]
+5|밥을 먹다|Ăn cơm|Nối âm [바블], căng âm [먹따]
+5|숙제하다|Làm bài tập về nhà|Căng âm: ㄱ + ㅈ → [숙쩨하다]
+5|컴퓨터실|Phòng máy vi tính|컴퓨터 + 실 (phòng)
+5|인터넷을 하다|Lướt mạng internet|Nối âm ㅅ sang 을 → [인터네슬 하다]
+5|시작하다|Bắt đầu|Bật hơi: ㄱ + ㅎ → ㅋ [시자카다]
+5|끝나다|Kết thúc, chấm dứt|Biến âm mũi: ㅌ(ㄷ) + ㄴ → [끈나다]
+5|출근하다|Đi làm (đến nơi làm)|Đối lập với 퇴근하다
+5|퇴근하다|Tan ca, hết giờ làm|Đối lập với 출근하다
+5|운전하다|Lái xe|Động từ N+하다
+5|방학|Kỳ nghỉ hè/đông (học sinh)|Gốc 학 (Học)
+5|휴가|Kỳ nghỉ phép (đi làm)|Dành cho người đi làm
+5|고향|Quê hương, quê quán|Hán-Hàn: Cố hương
+5|보통|Thông thường, bình thường|Bật hơi ㅌ
+6|주말|Cuối tuần|Gốc 주 (Tuần)
+6|잘 보내다|Trải qua thời gian vui vẻ|Cụm chúc cuối tuần hay dùng
+6|운동|Thể dục, thể thao|Hán-Hàn: Vận động
+6|농구|Môn bóng rổ|Gốc 구 (Cầu - bóng)
+6|농구를 하다|Chơi bóng rổ|Cụm động từ thể thao
+6|야구|Môn bóng chày|Gốc 구 (Cầu - bóng)
+6|배구|Môn bóng chuyền|Gốc 구 (Cầu - bóng)
+6|테니스|Quần vợt (tennis)|Chú ý nguyên âm ㅔ
+6|배드민턴|Cầu lông (badminton)|Chú ý nguyên âm ㅐ
+6|영화관|Rạp chiếu phim|영화 (phim) + 관 (quán)
+6|김밥|Cơm cuộn rong biển|Căng âm từ ghép → [김빱]
+6|라면|Mì gói, mì tôm|Danh từ món ăn phổ biến
+6|일찍|Sớm|Căng âm ㅉ, đối lập 늦게
+6|늦게|Muộn, trễ|Căng âm: ㅈ(ㄷ) + ㄱ → [늗께]
+6|강아지|Cún con, chó con|Đơn vị đếm: 마리
+6|청소하다|Dọn dẹp, quét dọn|Bật hơi ㅊ
+6|빨래하다|Giặt giũ quần áo|Phụ âm căng ㅃ, nguyên âm ㅐ
+6|피곤하다|Mệt mỏi|Bật hơi ㅍ
+6|시장|Chợ|Gốc 장 (Trường - nơi họp chợ)
+6|치마|Chân váy, váy|Bật hơi ㅊ
+6|바지|Quần|Đơn vị đếm bộ đồ: 벌
+6|모자|Mũ, nón|Danh từ trang phục
+6|옷|Quần áo|Patchim ㅅ đọc đại diện [ㄷ] → [옫]
+6|값|Giá cả, giá tiền|Patchim kép ㅄ đọc [ㅂ] → [갑]
+6|가격|Mức giá, giá thành|Hán-Hàn: Giá cách
+6|싸다|Rẻ|Phụ âm căng ㅆ
+6|비싸다|Đắt đỏ|Phụ âm căng ㅆ
+6|가수|Ca sĩ|Hán-Hàn: Ca thủ
+6|노래하다|Ca hát|Động từ N+하다
+6|춤을 추다|Nhảy múa, khiêu vũ|Nối âm [추믈], bật hơi ㅊ
+7|쇼핑|Mua sắm (shopping)|Từ mượn tiếng Anh
+7|손님|Khách hàng, quý khách|Kính ngữ 님
+7|주인|Chủ cửa hàng, chủ nhà|Gốc 주 (Chủ)
+7|사다|Mua|Đối lập với 팔다
+7|팔다|Bán|Động từ bất quy tắc ㄹ
+7|개|Cái, quả, chiếc (đơn vị chung)|Đi với số Thuần Hàn (한 개, 두 개)
+7|명|Người (đơn vị đếm người thường)|Đi với số Thuần Hàn (한 명, 두 명)
+7|분|Vị (kính ngữ đếm người)|Kính ngữ của 명 (세 분)
+7|마리|Con (đơn vị đếm con vật)|Dùng cho động vật (한 마리)
+7|병|Chai, bình|Đơn vị đếm chai lọ (두 병)
+7|잔|Tách, chén, ly|Đơn vị đếm đồ uống (한 잔)
+7|권|Quyển, cuốn|Đơn vị đếm sách vở (한 권)
+7|대|Chiếc, cái|Đơn vị đếm máy móc, xe cộ (한 대)
+7|벌|Bộ (quần áo)|Đơn vị đếm bộ đồ (한 벌)
+7|켤레|Đôi (giày, dép, tất)|Bật hơi ㅋ, biến âm ㄹ-ㄹ
+7|장|Tờ, tấm, vé|Đơn vị đếm giấy, ảnh, vé (두 장)
+7|송이|Bông, cành, chùm|Đơn vị đếm hoa, chùm nho (한 송이)
+7|얼마|Bao nhiêu (tiền/lượng)|Dùng hỏi giá: 얼마예요?
+7|원|Đồng Won (tiền Hàn)|Đơn vị tiền tệ Hàn Quốc
+7|동|Đồng (tiền Việt Nam)|Đơn vị tiền tệ Việt Nam
+7|사과|Quả táo|Nguyên âm ghép ㅘ
+7|귤|Quả quýt|Patchim ㄹ
+7|소설책|Sách tiểu thuyết|소설 (tiểu thuyết) + 책 (sách)
+7|신발|Giày dép nói chung|Đơn vị đếm: 켤레
+7|구두|Giày da, giày tây|Đơn vị đếm: 켤레
+7|운동화|Giày thể thao|운동 (thể thao) + 화 (giày)
+7|냉장고|Tủ lạnh|Chú ý nguyên âm ㅐ
+7|텔레비전|Ti vi|Chú ý nguyên âm ㅔ
+7|노트북|Máy tính xách tay (laptop)|Bật hơi ㅌ
+7|카메라|Máy chụp ảnh|Bật hơi ㅋ, nguyên âm ㅔ
+7|디자인|Thiết kế, kiểu dáng|Từ mượn tiếng Anh
+7|색상 / 색깔|Màu sắc|색깔 căng âm sau ㄱ
+7|가볍다|Nhẹ (trọng lượng)|Căng âm [가볍따], BQT ㅂ → [가벼워요]
+7|무겁다|Nặng|Căng âm [무겁따], BQT ㅂ → [무거워요]
+7|좁다|Hẹp, chật chội|Căng âm [좁따], KHÔNG BQT ㅂ → [좁아요]
+7|넓다|Rộng rãi|Patchim kép ㄼ: [널따] / nối âm [널버요]
+7|크다|To, lớn|Bất quy tắc ㅡ → [커요]
+7|작다|Nhỏ, bé|Căng âm sau ㄱ → [작따]
+8|음식|Thức ăn, món ăn|Gốc 식 (Thực)
+8|식당|Nhà hàng, quán ăn|Căng âm sau ㄱ → [식땅]
+8|메뉴|Thực đơn (menu)|Chú ý nguyên âm ㅔ
+8|맛있다|Ngon, thơm ngon|Đọc chuẩn [마싣따] / nối âm [마시써요]
+8|맛없다|Dở, không ngon|Đọc chuẩn [마덥따] / nối âm [마덥써요]
+8|비빔밥|Cơm trộn Hàn Quốc|Căng âm từ ghép → [비빔빱]
+8|불고기|Thịt bò xào nướng Bulgogi|Món ăn truyền thống Hàn Quốc
+8|김치|Kim chi|Bật hơi âm ㅊ
+8|콜라|Nước ngọt Coca Cola|Bật hơi ㅋ, biến âm ㄹ-ㄹ
+8|물|Nước uống|Đơn vị đếm: 잔 / 병
+8|어서 오세요|Xin mời vào!|Câu chào khách quen thuộc ở quán
+8|앉으세요|Xin mời ngồi!|Patchim kép ㄵ nối ㅈ → [안즈세요]
+8|뭘 드시겠어요?|Quý khách muốn dùng món gì ạ?|뭘 rút gọn của 무엇을
+8|주세요|Làm ơn cho tôi...|Cấu trúc gọi món/đề nghị
+8|조금 / 좀|Một chút, một ít|좀 là dạng nói ngắn, làm mềm câu nhờ vả
+8|잠깐만 기다리세요|Xin vui lòng đợi một lát!|Phụ âm căng ㄲ
+8|밥|Cơm, bữa cơm|Nối âm khi gắn 을 ([바블])
+8|국|Canh|Canh loãng ăn kèm cơm
+8|찌개|Canh hầm đậm đà (jjigae)|Phụ âm căng ㅉ, nguyên âm ㅐ
+8|반찬|Món ăn kèm (panchan)|Bật hơi ㅊ
+8|생선|Con cá (để ăn)|Gốc 생 (Sinh - tươi)
+8|고기|Thịt|Danh từ chung chỉ thịt
+8|닭고기|Thịt gà|Patchim kép ㄺ đọc ㄱ và căng âm → [닥꼬기]
+8|소고기|Thịt bò|소 (bò) + 고기 (thịt)
+8|돼지고기|Thịt lợn, thịt heo|돼지 (lợn) + 고기 (thịt)
+8|빵|Bánh mì|Phụ âm căng ㅃ
+8|우유|Sữa tươi|Đơn vị đếm: 잔 / 병
+8|커피|Cà phê|Bật hơi cả ㅋ và ㅍ
+8|차|Nước trà|Bật hơi ㅊ
+8|사이다|Nước ngọt có ga (Sprite/7Up)|Đồ uống phổ biến ở Hàn
+8|포|Món phở (Việt Nam)|Bật hơi ㅍ
+8|국수|Mì, bún|Căng âm sau ㄱ → [국쑤]
+9|집|Nhà, ngôi nhà|Danh từ cơ bản
+9|기숙사|Ký túc xá|Căng âm sau ㄱ → [기숙싸]
+9|하숙집|Nhà trọ phục vụ bữa ăn|Căng âm sau ㄱ → [하숙찝]
+9|자취집|Nhà trọ tự túc nấu ăn|Căng âm → [자취찝]
+9|방|Căn phòng|Gốc 방 (Phòng)
+9|거실|Phòng khách|Gốc 실 (Phòng)
+9|부엌|Nhà bếp|Patchim ㅋ đọc [ㄱ] → [부억]; nối âm [부어케]
+9|화장실|Nhà vệ sinh|Gốc 실 (Phòng)
+9|창문|Cửa sổ|Gốc 문 (Cửa)
+9|문|Cửa chính|Gốc 문 (Cửa)
+9|위|Bên trên, phía trên|Nguyên âm ghép ㅟ
+9|아래|Bên dưới, phía dưới|Nguyên âm ㅐ
+9|밑|Dưới, đáy|Patchim ㅌ đọc [ㄷ] → [믿]; nối âm [미테]
+9|앞|Phía trước|Patchim ㅍ đọc [ㅂ] → [압]; nối âm [아페]
+9|뒤|Phía sau|Nguyên âm ghép ㅟ
+9|옆|Bên cạnh|Patchim ㅍ đọc [ㅂ] → [엽]; nối âm [여페]
+9|안|Bên trong|Nối âm khi gắn 에 ([아네])
+9|밖|Bên ngoài|Patchim ㄲ đọc [ㄱ] → [박]; nối âm [바께]
+9|사이|Ở giữa (khoảng cách giữa 2 vật)|N1하고 N2 사이에
+9|가운데 / 중간|Ở chính giữa, trung tâm|Chỉ điểm trung tâm
+9|오른쪽|Bên phải|Phụ âm căng ㅉ
+9|왼쪽|Bên trái|Nguyên âm ㅚ, phụ âm căng ㅉ
+9|건너편 / 맞은편|Phía đối diện|맞은편 nối âm → [마즌편]
+9|근처|Gần đây, khu vực lân cận|Bật hơi ㅊ
+9|가깝다|Gần|Căng âm [가깝따], BQT ㅂ → [가까워요]
+9|멀다|Xa|Bất quy tắc ㄹ
+9|깨끗하다|Sạch sẽ|Bật hơi: ㅅ(ㄷ) + ㅎ → ㅌ [깨끄타다]
+9|더럽다|Dơ, bẩn|Căng âm [더럽따], BQT ㅂ → [더러워요]
+9|조용하다|Yên tĩnh|Đối lập với 시끄럽다
+9|시끄럽다|Ồn ào|Căng âm [시끄럽따], BQT ㅂ → [시끄러워요]
+9|편리하다|Tiện lợi|Biến âm lỏng: ㄴ + ㄹ → ㄹ-ㄹ [펼리하다]
+9|불편하다|Bất tiện|Bật hơi ㅍ
+10|가족|Gia đình|Gốc 족 (Tộc)
+10|가족사진|Ảnh gia đình|Căng âm sau ㄱ → [가족싸진]
+10|할아버지|Ông nội / Ông ngoại|Nối âm ㄹ sang 아 → [하라버지]
+10|할머니|Bà nội / Bà ngoại|Danh từ kính trọng
+10|아버지 / 아빠|Bố, ba, cha|아빠 dùng thân mật
+10|어머니 / 엄마|Mẹ, má|엄마 dùng thân mật
+10|부모님|Bố mẹ, phụ huynh|Gắn kính ngữ 님
+10|형|Anh trai (em trai gọi)|Phân biệt với 오빠
+10|오빠|Anh trai (em gái gọi)|Phụ âm căng ㅃ
+10|누나|Chị gái (em trai gọi)|Phân biệt với 언니
+10|언니|Chị gái (em gái gọi)|Phân biệt với 누나
+10|남동생|Em trai|Gốc 생 (Sinh)
+10|여동생|Em gái|Gốc 생 (Sinh)
+10|외아들|Con trai một (độc nhất)|Nguyên âm ghép ㅚ
+10|외동딸|Con gái một (độc nhất)|Phụ âm căng ㄸ
+10|대가족|Đại gia đình (nhiều thế hệ)|대 (đại) + 가족 (gia đình)
+10|핵가족|Gia đình hạt nhân|Căng âm sau ㄱ → [핵까족]
+10|삼촌|Chú, bác, cậu (chưa kết hôn)|Bật hơi ㅊ
+10|큰아버지|Bác trai (anh của bố)|Nối âm ㄴ sang 아 → [크나버지]
+10|큰어머니|Bác gái (vợ bác trai)|Nối âm ㄴ sang 어 → [크너머니]
+10|고모|Cô (chị/em gái của bố)|Họ hàng bên nội
+10|고모부|Chú dượng (chồng của cô)|Họ hàng bên nội
+10|이모|Dì (chị/em gái của mẹ)|Họ hàng bên ngoại
+10|이모부|Chú dượng (chồng của dì)|Họ hàng bên ngoại
+10|친척|Họ hàng, bà con thân thuộc|Bật hơi ㅊ
+10|결혼식|Lễ kết hôn, đám cưới|Căng âm → [결혼씩]
+10|성함|Quý danh (kính ngữ của 이름)|Từ vựng kính ngữ đặc biệt
+10|연세|Tuổi tác (kính ngữ của 나이)|Từ vựng kính ngữ đặc biệt
+10|연세가 어떻게 되세요?|Bác/ông/bà năm nay bao nhiêu tuổi ạ?|Mẫu câu hỏi tuổi kính ngữ
+10|살 / 세|Tuổi|살 dùng số Thuần Hàn; 세 dùng số Hán-Hàn
+10|계시다|Ở, có mặt (kính ngữ của 있다)|Chia thân mật: 계세요
+10|잡수시다 / 드시다|Dùng bữa (kính ngữ của 먹다)|Chia thân mật: 드세요
+10|주무시다|Ngủ (kính ngữ của 자다)|Chia thân mật: 주무세요
+10|말씀하시다|Nói (kính ngữ của 말하다)|Căng âm ㅆ
+10|돌아가시다|Qua đời, mất (kính ngữ của 죽다)|Nối âm ㄹ sang 아 → [도라가시다]
+11|날씨|Thời tiết|Phụ âm căng ㅆ
+11|계절|Mùa (trong năm)|Chú ý nguyên âm ㅖ
+11|봄|Mùa xuân|Mùa đầu năm
+11|여름|Mùa hè|Bốn mùa: 봄, 여름, 가을, 겨울
+11|가을|Mùa thu|Có lá đỏ 단풍
+11|겨울|Mùa đông|Có tuyết 눈
+11|따뜻하다|Ấm áp|Bật hơi: ㅅ(ㄷ) + ㅎ → ㅌ [따뜨타다]
+11|덥다|Nóng bức|Căng âm [덥따], BQT ㅂ → [더워요]
+11|쌀쌀하다|Se se lạnh|Phụ âm căng ㅆ
+11|춥다|Lạnh giá|Căng âm [춥따], BQT ㅂ → [추워요]
+11|시원하다|Mát mẻ, sảng khoái|Nguyên âm ghép ㅝ
+11|맑다|Trong xanh, quang đãng|Patchim kép ㄺ: [막따] / nối âm [말가요]
+11|흐리다|Âm u, nhiều mây|Chia thân mật: 흐려요
+11|비|Mưa|Đi với 오다 / 내리다
+11|비가 오다 / 내리다|Trời mưa, mưa rơi|Cụm thời tiết cố định
+11|눈|Tuyết (hoặc con mắt)|Đi với 오다 / 내리다
+11|눈이 오다 / 내리다|Tuyết rơi|Nối âm ㄴ sang 이 → [누니 오다]
+11|바람|Gió|Nối âm khi gắn 이 ([바라미])
+11|바람이 불다|Gió thổi|불다 là động từ BQT ㄹ
+11|구름|Mây|Danh từ thời tiết
+11|안개|Sương mù|Chú ý nguyên âm ㅐ
+11|기온|Nhiệt độ không khí|Hán-Hàn: Khí ôn
+11|도|Độ (nhiệt độ)|Đi với số Hán-Hàn (영하 5도)
+11|영상|Độ dương (trên 0°C)|Đối lập với 영하
+11|영하|Độ âm (dưới 0°C)|Đối lập với 영상
+11|단풍|Lá đổi màu mùa thu|Bật hơi ㅍ
+11|스키장|Khu trượt tuyết|Gốc 장 (Trường - khu vực)
+11|바다|Biển|Địa điểm du lịch mùa hè
+11|호수|Hồ nước|Hán-Hàn: Hồ thủy
+12|전화|Điện thoại, cuộc gọi|Gốc 전 (Điện) + 화 (Thoại)
+12|휴대전화 / 휴대폰|Điện thoại di động|Từ dùng hằng ngày
+12|공중전화|Điện thoại công cộng|Gốc 공 (Công)
+12|국제전화|Điện thoại quốc tế|Căng âm sau ㄱ → [국쩨전화]
+12|전화번호|Số điện thoại|번호 (số hiệu)
+12|여보세요|A-lô! (khi nghe máy)|Luôn dùng khi mở đầu cuộc gọi
+12|전화를 걸다|Gọi điện thoại|걸다 bất quy tắc ㄹ
+12|전화를 받다|Nghe điện thoại, bắt máy|Căng âm sau ㄷ → [받따]
+12|전화를 끊다|Cúp máy, tắt điện thoại|Bật hơi: ㄶ + ㄷ → ㅌ [끈타]
+12|전화를 바꾸다|Chuyển máy điện thoại cho ai|Phụ âm căng ㄲ
+12|통화 중이다|Đang bận máy, máy bận|Cụm báo máy bận
+12|잘못 걸었습니다|Bạn đã gọi nhầm số rồi ạ|Nối âm & biến âm → [잘몯 거러씀니다]
+12|연락처|Thông tin liên lạc, số liên hệ|Biến âm lỏng: ㄴ + ㄹ → [열락처]
+12|메시지|Tin nhắn (message)|Chú ý nguyên âm ㅔ
+12|문자메시지|Tin nhắn văn bản (SMS)|Gốc 문 (Văn)
+12|문자를 보내다|Gửi tin nhắn|Chú ý nguyên âm ㅐ
+12|요금|Cước phí, giá cước|Hán-Hàn: Liệu kim
+12|이용하다|Sử dụng, dùng|Động từ N+하다
+12|바꿔 주다|Chuyển máy giúp|바꾸다 + 아/어 주다 → 바꿔 주다
+13|생일|Ngày sinh nhật|Gốc 생 (Sinh) + 일 (Nhật)
+13|생신|Sinh nhật (kính ngữ)|Dùng cho ông bà, cha mẹ, thầy cô
+13|첫 번째 생일 / 돌|Thôi nôi, sinh nhật tròn 1 tuổi|Truyền thống Hàn Quốc: 돌잔치
+13|환갑 / 회갑|Lễ mừng thọ 60 tuổi|Truyền thống mừng thọ
+13|칠순|Lễ mừng thọ 70 tuổi|Bật hơi ㅊ
+13|생일 파티|Bữa tiệc sinh nhật|Bật hơi ㅍ, ㅌ
+13|선물|Món quà, quà tặng|Danh từ hay đi với 주다 / 받다
+13|선물을 주다|Tặng quà|Cụm động từ cố định
+13|선물을 받다|Nhận quà|Căng âm sau ㄷ → [받따]
+13|생일 축하합니다|Chúc mừng sinh nhật!|Bật hơi ㄱ+ㅎ→ㅋ, mũi hóa → [추카함니다]
+13|초대하다|Mời, mời dự tiệc|Bật hơi ㅊ, nguyên âm ㅐ
+13|초대를 받다|Được mời, nhận lời mời|Căng âm [받따]
+13|꽃|Bông hoa|Patchim ㅊ đọc [ㄷ] → [꼳]; nối âm [꼬치]
+13|장미꽃|Hoa hồng|Patchim ㅊ → [장미꼳]
+13|반지|Chiếc nhẫn|Danh từ trang sức
+13|금반지|Nhẫn vàng (quà truyền thống thôi nôi)|금 (vàng) + 반지 (nhẫn)
+13|카드|Tấm thiệp, thẻ (card)|Bật hơi ㅋ
+13|축하 카드|Thiệp chúc mừng|Bật hơi → [추카 카드]
+13|뷔페|Tiệc đứng, tiệc buffet|Nguyên âm ㅟ và ㅔ
+13|스파게티|Mì Ý Spaghetti|Chú ý nguyên âm ㅔ
+13|이탈리아 식당|Nhà hàng Ý|Căng âm sau ㄱ → [식땅]
+13|노래를 부르다|Hát bài hát|Bất quy tắc 르 → [불러요]
+13|기쁘다|Vui mừng, hạnh phúc|Phụ âm căng ㅃ, BQT ㅡ → [기뻐요]
+14|취미|Sở thích|Bật hơi ㅊ, nguyên âm ghép ㅟ
+14|특기|Sở trường, năng khiếu|Căng âm sau ㄱ → [특끼]
+14|사진|Bức ảnh, tấm hình|Đơn vị đếm: 장
+14|사진을 찍다|Chụp ảnh|Nối âm [사지늘], căng âm [찍따]
+14|경치|Cảnh trí, phong cảnh|Bật hơi ㅊ
+14|카메라|Máy ảnh (camera)|Bật hơi ㅋ, nguyên âm ㅔ
+14|디지털카메라|Máy ảnh kỹ thuật số|Từ mượn tiếng Anh
+14|자주|Thường xuyên|Phó từ tần suất
+14|가끔|Thỉnh thoảng, đôi khi|Phụ âm căng ㄲ
+14|항상 / 언제나|Luôn luôn, lúc nào cũng|Phó từ tần suất
+14|배드민턴을 치다|Đánh cầu lông|Động từ 치다 dùng cho môn có vợt/đàn
+14|테니스를 치다|Đánh quần vợt (tennis)|Chú ý nguyên âm ㅔ
+14|피아노를 치다|Chơi đàn piano|Bật hơi ㅍ
+14|기타를 치다|Chơi đàn guitar|Bật hơi ㅌ
+14|노래방|Phòng hát karaoke|Gốc 방 (Phòng)
+14|가요|Bài hát đại chúng, ca khúc nhạc trẻ|Hán-Hàn: Ca dao
+14|독서|Việc đọc sách|Căng âm sau ㄱ → [독써]
+14|운동경기|Trận đấu thể thao|운동 (thể thao) + 경기 (thi đấu)
+14|야구|Môn bóng chày|Gốc 구 (Cầu - bóng)
+14|동아리|Câu lạc bộ học đường|Từ thuần Hàn
+14|문화|Văn hóa|Hán-Hàn: Văn hóa
+15|교통|Giao thông|Bật hơi ㅌ
+15|버스|Xe buýt (bus)|Phương tiện công cộng
+15|버스 정류장|Trạm dừng xe buýt|Biến âm mũi: ㅇ + ㄹ → [정뉴장]
+15|지하철|Tàu điện ngầm|Bật hơi ㅊ
+15|지하철역|Ga tàu điện ngầm|Thêm âm ㄴ & lỏng hóa → [지하철력]
+15|기차|Tàu hỏa, xe lửa|Gốc 차 (Xa - xe)
+15|기차역|Ga tàu hỏa|Gốc 역 (Dịch - nhà ga)
+15|택시|Xe taxi|Bật hơi ㅌ, nguyên âm ㅐ
+15|비행기|Máy bay, phi cơ|Hán-Hàn: Phi hành cơ
+15|오토바이|Xe máy, xe mô tô|Bật hơi ㅌ
+15|자전거|Xe đạp|Phương tiện cá nhân
+15|배|Thuyền, tàu thủy (cũng là bụng, quả lê)|Chú ý nguyên âm ㅐ
+15|걸어가다|Đi bộ đi (xa người nói)|Nối âm ㄹ sang 어 → [거러가다]
+15|걸어오다|Đi bộ lại/đến (gần người nói)|Nối âm ㄹ sang 어 → [거러오다]
+15|타다|Lên xe, đi (tàu, xe, máy bay)|Bật hơi ㅌ, đối lập 내리다
+15|내리다|Xuống (tàu, xe)|Chú ý nguyên âm ㅐ
+15|갈아타다|Đổi xe, chuyển tuyến|Nối âm ㄹ sang 아 → [가라타다]
+15|시간|Thời gian, tiếng đồng hồ|Gốc 시 (Thời)
+15|분|Phút|Đi với số Hán-Hàn
+15|걸리다|Mất, tốn (thời gian)|Biến âm ㄹ-ㄹ → [걸리다]
+15|얼마나 걸려요?|Mất bao lâu thời gian?|Mẫu câu hỏi thời gian di chuyển
+15|길|Đường sá, con đường|Nối âm khi gắn 이 ([기리])
+15|길이 막히다|Kẹt xe, tắc đường|Nối âm [기리], bật hơi ㄱ+ㅎ → [마키다]
+15|교통사고|Tai nạn giao thông|교통 (giao thông) + 사고 (sự cố)
+15|사고가 나다|Xảy ra tai nạn|Cụm động từ cố định
+15|지각하다|Đi muộn, đến trễ|Bật hơi: ㄱ + ㅎ → ㅋ [지가카다]
+`.trim();
 
-  RAW_LESSONS.forEach(raw => {
-    const words = raw.words.split('|').filter(Boolean).map((entry, idx) => {
-      const parts = entry.split('^');
-      const w = {
-        id: `b${raw.id}_w${idx + 1}`,
-        lessonId: raw.id,
-        kr: (parts[0] || '').trim(),
-        vi: (parts[1] || '').trim(),
-        note: (parts[2] || '').trim()
-      };
-      ALL_WORDS.push(w);
-      return w;
-    });
+  // Format: lessonId|formula|desc|anchor|meaning (45 grammars)
+  const RAW_GRAMMAR = `
+1|N + 입니다 / 입니까?|Gắn sau danh từ để trần thuật ("là N") hoặc nghi vấn ("là N phải không?").|저는 회사원입니다.|Tôi là nhân viên công ty.
+1|Quốc tịch: Tên quốc gia + 사람|Trật tự ngược với tiếng Việt: tên quốc gia đứng trước "사람" (người).|저는 베트남 사람입니다.|Tôi là người Việt Nam.
+1|Tiểu từ chủ thể 은 / 는|Danh từ có patchim + 은 (제 이름은); không có patchim + 는 (저는).|제 이름은 흐엉입니다.|Tên của tôi là Hương.
+2|여기/거기/저기 & 이것/그것/저것|여기/거기/저기 chỉ vị trí (đây/đó/kia). 이것/그것/저것 chỉ đồ vật (cái này/đó/kia).|여기는 사무실입니다. 이것은 노트북입니다.|Đây là văn phòng. Cái này là laptop.
+2|N(địa điểm) + 에 있습니다 / 없습니다|Chỉ sự tồn tại ("Ở N có / không có..."). Danh từ chủ ngữ đi với 이/가.|사무실에 커피가 있습니다.|Ở văn phòng có cà phê.
+2|N + 이/가 아닙니다|Phủ định danh từ ("Không phải là N"). Có patchim + 이, không patchim + 가.|저는 한국 사람이 아닙니다.|Tôi không phải là người Hàn Quốc.
+3|Đuôi câu trang trọng: -ㅂ니다/습니다 & -ㅂ니까/습니까?|Thân V/A không patchim + ㅂ니다/ㅂ니까; có patchim + 습니다/습니까.|저는 매일 한국어를 공부합니다.|Mỗi ngày tôi đều học tiếng Hàn.
+3|Tiểu từ tân ngữ 을 / 를|Gắn sau danh từ chịu tác động của động từ. Có patchim + 을 (책을), không patchim + 를 (영화를).|저녁에 책을 읽습니다.|Buổi tối tôi đọc sách.
+3|Phân biệt 에 và 에서|"에" chỉ sự tồn tại (있다/없다) hoặc đích đến; "에서" chỉ nơi hành động xảy ra.|집에 있어요. 집에서 공부해요.|Tôi ở nhà. Tôi học ở nhà.
+4|Trật tự thời gian: Năm (년) → Tháng (월) → Ngày (일)|Tiếng Hàn viết từ đơn vị lớn đến nhỏ, dùng số từ Hán-Hàn.|제 생일은 3월 20일입니다.|Sinh nhật tôi là ngày 20 tháng 3.
+4|N1 + 와/과 + N2 (Và)|Nối hai danh từ: N1 có patchim + 과, không patchim + 와.|가방에 공책과 사전이 있습니다.|Trong cặp có vở và từ điển.
+4|Tiểu từ thời gian 에|Gắn sau danh từ chỉ thời gian (trừ 어제, 오늘, 내일, 모레, 언제).|토요일에 학교에 갑니다.|Thứ Bảy tôi đi học.
+5|Nói giờ & phút: Giờ (Thuần) + 시 + Phút (Hán) + 분|1→한, 2→두, 3→세, 4→네, 20→스무 trước danh từ đơn vị 시, 명, 개.|아침 일곱 시 삼십 분에 일어나요.|Tôi dậy lúc 7 giờ 30 sáng.
+5|Đuôi câu thân mật -아요 / 어요 / 해요|Gốc chứa ㅏ/ㅗ + 아요 (가요, 와요); nguyên âm khác + 어요 (먹어요); 하다 → 해요.|아침에 회사에 가요.|Buổi sáng tôi đi đến công ty.
+5|Phủ định 안 + V/A (Danh từ + 안 + 하다)|Với động từ dạng N하다, đặt "안" giữa danh từ và 하다 (공부 안 해요).|일요일에는 출근 안 해요.|Chủ Nhật tôi không đi làm.
+6|Phân biệt 무슨 / 어떤 / 어느 + Danh từ|무슨 (cái gì?), 어떤 (tính chất thế nào?), 어느 (lựa chọn cái nào trong tập hợp?).|무슨 음식을 좋아해요?|Bạn thích món ăn gì?
+6|Thì quá khứ: -았어요 / 었어요 / 했어요|Gắn vào thân V/A để diễn tả việc đã xảy ra (갔어요, 먹었어요, 했어요).|어제 친구를 만났어요.|Hôm qua tôi đã gặp bạn.
+6|Đuôi câu rủ rê: -(으)ㅂ시다|Rủ rê cùng làm gì ("Chúng ta hãy cùng..."). Không dùng với từ để hỏi.|주말에 같이 영화 봅시다.|Cuối tuần chúng ta cùng xem phim nhé.
+7|Số Thuần Hàn + Danh từ đơn vị|Số đếm đứng sau danh từ: Danh từ + Số Thuần Hàn + Đơn vị (개, 명, 권, 잔...).|커피 한 잔하고 빵 두 개를 샀어요.|Tôi đã mua 1 ly cà phê và 2 cái bánh mì.
+7|Động từ + -고 싶다 / -고 싶어 하다|Ngôi 1, 2 dùng -고 싶다 ("muốn..."); ngôi 3 dùng -고 싶어 하다.|저는 한국에 여행 가고 싶어요.|Tôi muốn đi du lịch Hàn Quốc.
+7|Hỏi giá tiền: 얼마예요? / N(đơn vị) + 에 + Giá + 원|Hỏi giá và báo giá theo đơn vị hàng hóa kèm đồng tiền 원.|사과 세 개에 오천 원이에요.|Ba quả táo giá 5.000 won.
+8|Đuôi ý định: V + -겠- (Sẽ...)|Diễn tả quyết định tức thì ngay lúc nói (gọi món, lời hứa) hoặc hỏi ý khách.|저는 비빔밥을 먹겠습니다.|Tôi sẽ ăn cơm trộn.
+8|Phủ định dài: V/A + -지 않다 (Không...)|Gắn trực tiếp vào thân V/A (không cần tách N+하다), sắc thái trang trọng hơn 안.|저는 밤에 커피를 마시지 않아요.|Buổi tối tôi không uống cà phê.
+8|Mệnh lệnh / Đề nghị lịch sự: V + -(으)세요|Không patchim hoặc patchim ㄹ + 세요; có patchim + 으세요 (앉으세요).|아이스 커피 한 잔 주세요.|Cho tôi một ly cà phê đá ạ.
+9|N(hướng) + (으)로 가다 / 오다|Chỉ phương hướng di chuyển: có patchim + 으로, không patchim hoặc ㄹ + 로.|오른쪽으로 가세요.|Hãy đi về phía bên phải.
+9|V + -(으)ㄹ래요? (Rủ rê thân mật / Hỏi ý muốn)|Hỏi ý thích hoặc rủ rê thân mật với bạn bè, người ngang hàng.|퇴근하고 같이 저녁 먹을래요?|Tan làm xong đi ăn tối cùng nhau không?
+9|Tiểu từ 도 ("Cũng")|Thay thế hoàn toàn vị trí của 은/는, 이/가, 을/를 để mang nghĩa "cũng".|저는 커피도 좋아하고 차도 좋아해요.|Tôi thích cà phê và cũng thích trà.
+10|Tiểu từ chủ ngữ kính ngữ: 께서 / 께서는|Dạng kính ngữ của 이/가 và 은/는, dùng cho ông bà, cha mẹ, thầy cô.|부모님께서는 건강하십니다.|Bố mẹ tôi đều khỏe mạnh.
+10|Kính ngữ động/tính từ: -(으)시-|Thân có patchim + 으시, không patchim + 시 (lưu ý từ đặc biệt: 계시다, 드시다, 주무시다).|할머니께서는 일찍 주무십니다.|Bà tôi đi ngủ sớm.
+10|Nói tuổi kính ngữ & Giản lược ㄹ|Hỏi tuổi kính ngữ bằng 연세; thân động từ kết thúc bằng ㄹ lược bỏ ㄹ trước ㄴ, ㅂ, ㅅ.|할아버지께서는 일흔 살이십니다.|Ông tôi 70 tuổi ạ.
+11|Liên kết -고 ("Và / Rồi") & 부터 ~ 까지 ("Từ ~ Đến")|-고 nối 2 vế câu/hành động theo trình tự; 부터 ~ 까지 chỉ khoảng thời gian.|9시부터 6시까지 일하고 집에 가요.|Tôi làm từ 9h đến 6h rồi về nhà.
+11|Thì tương lai / Phỏng đoán: -(으)ㄹ 거예요|Diễn tả kế hoạch đã dự tính trong tương lai hoặc phỏng đoán.|이번 주말에 집에서 쉴 거예요.|Cuối tuần này tôi sẽ nghỉ ngơi ở nhà.
+11|Bất quy tắc của ㅂ|Đa số tính từ patchim ㅂ (춥다, 덥다, 무겁다...) đổi ㅂ thành 우 trước nguyên âm (추워요).|오늘 날씨가 아주 추워요.|Thời tiết hôm nay rất lạnh.
+12|Tiểu từ chỉ đối tượng tiếp nhận: 에게 / 한테 / 께|에게 (văn viết), 한테 (văn nói thân mật), 께 (kính ngữ bắt buộc).|친구한테 문자를 보냈어요.|Tôi đã nhắn tin cho bạn.
+12|Liên từ tương phản: V/A + -지만 ("Nhưng")|Gắn trực tiếp sau thân V/A để nối hai mệnh đề đối lập nhau.|한국어는 어렵지만 재미있어요.|Tiếng Hàn khó nhưng thú vị.
+12|Định làm gì: V + -(으)려고 하다|Diễn tả ý định, kế hoạch cụ thể của chủ ngữ (không dùng cho câu rủ rê/mệnh lệnh).|내년에 한국어를 잘하려고 해요.|Năm sau tôi định giỏi tiếng Hàn.
+13|Nguyên nhân – Kết quả: V/A + -아서 / 어서 / 해서|Nối vế nguyên nhân (không chia quá khứ 았/었 ở vế trước) với kết quả tự nhiên.|비가 와서 집에 있었어요.|Vì trời mưa nên tôi đã ở nhà.
+13|Hỏi ý kiến / Rủ rê: V + -(으)ㄹ까요?|Hỏi ý kiến người nghe hoặc rủ rê lịch sự (đi được cùng từ để hỏi).|내일 몇 시에 만날까요?|Ngày mai mấy giờ chúng ta gặp nhau nhỉ?
+13|Phủ định khả năng: 못 + V ("Không thể...")|Diễn tả không thể làm do thiếu năng lực hoặc hoàn cảnh khách quan (N + 못 + 하다).|바빠서 운동을 못 했어요.|Vì bận nên tôi không thể tập thể dục.
+14|Khả năng: V + -(으)ㄹ 수 있다 / 없다|Diễn tả năng lực hoặc khả năng làm việc gì ("có thể / không thể...").|저는 한국어를 조금 읽을 수 있어요.|Tôi có thể đọc tiếng Hàn một chút.
+14|Danh từ hóa động từ: V + -기|Biến động từ thành danh từ để làm chủ ngữ hoặc tân ngữ (읽기, 듣기, 부르기).|제 취미는 음악 듣기예요.|Sở thích của tôi là nghe nhạc.
+14|Thử làm gì: V + -아/어 보다 & Bất quy tắc ㄷ|Diễn tả trải nghiệm/thử làm gì; BQT ㄷ (듣다, 묻다, 걷다) đổi ㄷ thành ㄹ trước nguyên âm.|이 한국 노래를 들어 보세요.|Hãy thử nghe bài hát Hàn này xem.
+15|N1(địa điểm) + 에서 ~ N2(địa điểm) + 까지 ("Từ ~ Đến")|Chỉ khoảng cách điểm đầu và điểm cuối về không gian/địa điểm.|집에서 회사까지 20분 걸려요.|Từ nhà đến công ty mất 20 phút.
+15|Phương tiện / Công cụ: N + (으)로|Chỉ phương tiện di chuyển hoặc công cụ thực hiện hành động (지하철로, 연필로).|매일 오토바이로 출근해요.|Mỗi ngày tôi đi làm bằng xe máy.
+15|Mục đích di chuyển: V + -(으)러 가다 / 오다 / 다니다|Diễn tả mục đích của hành động di chuyển ("đi/đến để làm gì").|점심을 먹으러 식당에 가요.|Tôi đến nhà hàng để ăn trưa.
+`.trim();
 
-    // Split ~6 words/day
-    const days = [];
-    for (let i = 0; i < words.length; i += 6) {
-      days.push(words.slice(i, i + 6));
+  // Format: lessonId|speaker|kr|vi (15 Dialogues)
+  const RAW_DIALOGUE = `
+1|A (준영)|안녕하세요? 저는 박준영입니다.|Xin chào? Tôi là Park Jun-yeong.
+1|B (흐엉)|안녕하세요? 제 이름은 흐엉입니다.|Xin chào? Tên của tôi là Hương.
+1|A (준영)|흐엉 씨는 말레이시아 사람입니까?|Hương có phải là người Malaysia không?
+1|B (흐엉)|아니요, 저는 베트남 사람입니다.|Không, tôi là người Việt Nam.
+2|A|여기는 어디입니까?|Đây là đâu vậy?
+2|B|여기는 동아리방입니다.|Đây là phòng câu lạc bộ.
+2|A|저기는 식당입니까?|Kia có phải là nhà ăn không?
+2|B|아니요, 저기는 식당이 아닙니다. 도서관입니다.|Không, kia không phải nhà ăn. Là thư viện.
+3|A|오늘 무엇을 합니까?|Hôm nay bạn làm gì?
+3|B|도서관에서 한국어를 공부합니다.|Tôi học tiếng Hàn ở thư viện.
+3|A|커피숍에서 누구를 만납니까?|Bạn gặp ai ở quán cà phê?
+3|B|친구를 만납니다. 그리고 영화를 봅니다.|Tôi gặp bạn. Và xem phim.
+4|A|오늘이 무슨 요일입니까?|Hôm nay là thứ mấy?
+4|B|토요일입니다. 4월 9일입니다.|Là thứ Bảy. Ngày 9 tháng 4.
+4|A|주말에 무엇을 합니까?|Cuối tuần bạn làm gì?
+4|B|도서관에서 한국어 시험 공부를 합니다.|Tôi ôn thi tiếng Hàn ở thư viện.
+5|A|오전에 무엇을 해요?|Buổi sáng bạn làm gì?
+5|B|학교에서 공부해요.|Tôi học bài ở trường.
+5|A|오후에는 무엇을 해요?|Buổi chiều bạn làm gì?
+5|B|집에서 숙제를 해요. 밤 11시에 자요.|Tôi làm bài tập ở nhà. 11 giờ đêm đi ngủ.
+6|A|주말 잘 보냈어요?|Cuối tuần bạn đã nghỉ vui chứ?
+6|B|네, 지리산에 다녀왔어요.|Vâng, tôi đã đi núi Jirisan về.
+6|A|등산했어요?|Bạn đã leo núi à?
+6|B|네, 동생하고 함께 산에 올라갔어요. 다음에는 같이 갑시다!|Ừ, tôi đã lên núi cùng em. Lần sau cùng đi nhé!
+7|Khách|모자 하나 사고 싶어요.|Tôi muốn mua một chiếc mũ.
+7|Chủ quán|네, 이 모자는 어때요?|Vâng, chiếc mũ này thế nào ạ?
+7|Khách|너무 작아요.|Nhỏ quá ạ.
+7|Chủ quán|그럼 이 모자는 어때요?|Vậy chiếc mũ này thế nào ạ?
+7|Khách|예뻐요! 얼마예요?|Đẹp quá! Bao nhiêu tiền ạ?
+7|Chủ quán|만 이천 원이에요.|12.000 won ạ.
+8|Nhân viên|어서 오세요. 여기에 앉으세요. 무엇을 드시겠어요?|Xin mời vào. Mời quý khách ngồi đây. Anh/chị dùng gì ạ?
+8|Khách A|저는 불고기를 먹겠습니다. 김치찌개는 매워요?|Tôi sẽ ăn Bulgogi. Canh kim chi có cay không ạ?
+8|Nhân viên|아니요, 아주 맵지 않아요.|Không, không cay lắm đâu ạ.
+8|Khách A|그럼 불고기하고 김치찌개 주세요.|Vậy cho tôi Bulgogi và canh kim chi nhé.
+9|A|지금 어디에 있어요?|Bây giờ bạn đang ở đâu thế?
+9|B|병원 앞에 있어요. 우리 집에 어떻게 가요?|Tôi đang ở trước bệnh viện. Đến nhà bạn đi thế nào?
+9|A|병원 앞에서 똑바로 가세요. 그리고 오른쪽으로 가세요.|Từ trước bệnh viện bạn đi thẳng. Sau đó rẽ sang bên phải.
+9|B|네, 알겠어요. 금방 갈게요.|Ừ, tôi hiểu rồi. Tôi sẽ tới ngay.
+10|Yoona|우리 가족사진 좀 보세요.|Hãy xem ảnh gia đình mình này.
+10|Bạn|가족이 모두 몇 명이에요?|Gia đình bạn có tất cả mấy người vậy?
+10|Yoona|네 명이에요. 아버지, 어머니, 오빠 그리고 저예요.|Có 4 người. Bố, mẹ, anh trai và mình.
+10|Bạn|아버지는 올해 연세가 어떻게 되세요?|Bố bạn năm nay bao nhiêu tuổi rồi?
+10|Yoona|쉰일곱 이세요. 이분은 어머니세요.|Bố mình 57 tuổi. Còn vị này là mẹ mình.
+11|A|저는 8월에 한국에 갈 거예요.|Tháng 8 tôi sẽ đi Hàn Quốc.
+11|B|그래요? 한국에서 무엇을 할 거예요?|Thế à? Ở Hàn Quốc bạn sẽ làm gì?
+11|A|여행을 할 거예요. 그런데 8월 한국 날씨가 어때요?|Mình sẽ đi du lịch. Nhưng thời tiết tháng 8 ở Hàn thế nào?
+11|B|아주 더워요. 반팔 옷을 준비하세요.|Rất nóng đấy. Hãy chuẩn bị quần áo ngắn tay nhé.
+12|A|여보세요? 베트남 대학교 한국어과 사무실입니다.|Alo? Đây là văn phòng khoa tiếng Hàn ĐH Việt Nam ạ.
+12|B|안녕하세요? 저는 윤아입니다. 란 선생님 계세요?|Em chào cô. Em là Yoona. Có cô Lan ở đó không ạ?
+12|A|미안하지만 지금 안 계세요. 2시쯤 들어오실 거예요.|Xin lỗi nhưng bây giờ cô không có ở đây. Khoảng 2 giờ cô mới về.
+12|B|제 연락처는 010-7234-5678입니다. 말씀 좀 전해 주세요.|Số liên lạc của em là 010-7234-5678. Nhờ cô chuyển lời giúp em ạ.
+13|A|현우 씨 생일 선물을 샀어요?|Cậu đã mua quà sinh nhật cho Hyeon-woo chưa?
+13|B|아니요, 아직 안 샀어요. 내일 같이 백화점에 갈까요?|Chưa, tớ vẫn chưa mua. Ngày mai cùng đi TTTM nhé?
+13|A|좋아요! 내일 몇 시에 만날까요?|Được đấy! Ngày mai mấy giờ gặp nhau nhỉ?
+13|B|3시에 학교 앞에서 만납시다. 이 모자는 어때요?|3 giờ gặp trước cổng trường nhé. Cái mũ này thế nào?
+14|A|취미가 뭐예요?|Sở thích của bạn là gì?
+14|B|제 취미는 노래 부르기예요. 한국 가요도 부를 수 있어요.|Sở thích của tôi là hát. Tôi cũng có thể hát nhạc Hàn nữa.
+14|A|우와, 한국 노래를 정말 잘하시네요! 저도 한 번 들어 볼래요.|Oa, bạn hát tiếng Hàn giỏi quá! Tôi cũng muốn nghe thử một lần.
+14|B|요즘은 한국 문화를 알고 싶어서 책도 많이 읽어요.|Dạo này muốn biết văn hóa Hàn nên mình đọc nhiều sách lắm.
+15|A|집에서 회사까지 어떻게 가요?|Từ nhà đến công ty bạn đi bằng gì?
+15|B|지하철이나 자전거로 가요.|Tôi đi bằng tàu điện ngầm hoặc xe đạp.
+15|A|시간이 얼마나 걸려요?|Mất khoảng bao lâu vậy?
+15|B|자전거로 15분쯤 걸려요. 이번 주말에 공원에 놀러 갈래요?|Đi xe đạp mất khoảng 15 phút. Cuối tuần này đi công viên chơi không?
+`.trim();
+
+  // Format: lessonId|kr|vi (15 Reading passages)
+  const RAW_READING = `
+1|안녕하세요? 제 이름은 흐엉입니다. 베트남 대학교 한국어과 학생입니다. 반갑습니다.|Xin chào! Tên tôi là Hương. Tôi là sinh viên khoa tiếng Hàn trường Đại học Việt Nam. Rất vui được gặp các bạn.
+2|여기는 베트남 대학교입니다. 여기에 강의실과 도서관이 있습니다. 은행은 없습니다.|Đây là trường Đại học Việt Nam. Ở đây có giảng đường và thư viện. Không có ngân hàng.
+3|저는 학교에서 공부를 합니다. 학생 식당에서 친구와 점심을 먹습니다. 오후에는 도서관에서 책을 읽습니다.|Tôi học bài ở trường. Tôi ăn trưa cùng bạn ở nhà ăn sinh viên. Buổi chiều tôi đọc sách ở thư viện.
+4|오늘은 4월 9일 토요일입니다. 오늘 한국 친구를 만납니다. 다음 주 수요일에 한국어 시험을 봅니다. 내일은 도서관에서 한국어 시험 공부를 합니다. 그리고 다음 주말에 다낭에 여행을 갑니다.|Hôm nay là thứ Bảy ngày 9/4. Hôm nay tôi gặp bạn Hàn Quốc. Thứ Tư tuần sau tôi thi tiếng Hàn. Ngày mai tôi ôn thi ở thư viện. Cuối tuần sau tôi đi du lịch Đà Nẵng.
+5|민준 씨는 한국 대학교에 다닙니다. 수업은 9시에 시작합니다. 12시부터 1시까지 점심시간입니다. 오후 수업은 1시에 시작합니다. 그리고 오후 5시 50분에 끝납니다. 토요일에 학교에 안 갑니다.|Min-jun học tại trường Đại học Hàn Quốc. Tiết học bắt đầu lúc 9 giờ. Từ 12h đến 1h là giờ nghỉ trưa. Tiết chiều bắt đầu lúc 1h và kết thúc lúc 5h50 chiều. Thứ Bảy không đến trường.
+6|지난 토요일에 현우 씨와 남대문 시장에서 쇼핑했습니다. 저는 한국 모자를 샀습니다. 시장에 사람이 많았습니다. 여러 음식을 먹었습니다. 그리고 음악에 맞춰 같이 춤을 추었습니다.|Thứ Bảy tuần trước tôi đã mua sắm ở chợ Namdaemun cùng Hyeon-woo. Tôi đã mua mũ Hàn Quốc. Ở chợ có rất nhiều người, ăn nhiều món và cùng nhảy theo tiếng nhạc.
+7|다음 주 금요일은 동생 생일입니다. 동생이 책을 좋아합니다. 그래서 어제 서점에서 소설책 한 권을 샀습니다. 동생은 옷을 받고 싶어 합니다. 하지만 옷이 너무 비쌉니다. 그래서 안 샀습니다.|Thứ Sáu tuần sau là sinh nhật em tôi. Em tôi thích sách nên hôm qua tôi đã mua 1 quyển tiểu thuyết ở hiệu sách. Em muốn nhận quần áo nhưng đắt quá nên tôi đã không mua.
+8|저는 한국 음식을 좋아합니다. 특히 비빔밥과 불고기가 맛있습니다. 오늘은 친구와 한국 식당에 갔습니다. 식당에 손님이 많았습니다. 우리는 비빔밥과 된장찌개를 주문했습니다. 음식이 맵지 않고 아주 맛있었습니다.|Tôi thích món ăn Hàn Quốc. Đặc biệt cơm trộn và Bulgogi rất ngon. Hôm nay tôi đến quán ăn Hàn Quốc cùng bạn. Quán rất đông khách. Chúng tôi gọi cơm trộn và canh tương. Đồ ăn không cay và rất ngon.
+9|저는 대학교 기숙사에 삽니다. 기숙사는 학교 안에 있습니다. 그래서 학교에 걸어서 갑니다. 제 친구 민지는 하숙집에 삽니다. 하숙집에는 방도 깨끗하고 아주머니가 맛있는 음식도 만들어 주십니다.|Tôi sống ở ký túc xá đại học. Ký túc xá ở trong trường nên tôi đi bộ đến trường. Bạn tôi Min-ji sống ở nhà trọ (하숙집), phòng sạch sẽ và cô chủ cũng nấu đồ ăn ngon cho.
+10|우리 가족은 대가족입니다. 할아버지, 할머니, 삼촌과 같이 함께 삽니다. 아버지와 어머니께서는 모두 회사에 다니십니다. 저는 언니와 오빠가 없습니다. 외동딸입니다.|Gia đình tôi là đại gia đình. Chúng tôi sống cùng ông, bà và chú. Bố và mẹ tôi đều đi làm ở công ty. Tôi không có chị gái và anh trai. Tôi là con gái một.
+11|여름 방학에 한국 친구 두 명, 베트남 친구 두 명과 같이 바베 호수에 여행을 갔습니다. 호수가 크고 아름다웠습니다. 우리는 사진도 많이 찍고 낚시도 했습니다. 잡은 물고기로 요리도 해 먹었습니다. 밤에는 호수 근처 나무 집에서 잤습니다. 밖은 더웠지만 집 안은 시원했습니다.|Vào kỳ nghỉ hè, tôi cùng 2 bạn Hàn và 2 bạn Việt Nam đã đi du lịch Hồ Ba Bể. Hồ lớn và đẹp. Chúng tôi chụp nhiều ảnh, câu cá và nấu ăn từ cá bắt được. Đêm ngủ ở nhà sàn gần hồ; bên ngoài nóng nhưng trong nhà rất mát.
+12|민수 씨는 아직 휴대 전화가 없습니다. 주로 회사 근처 공중전화를 이용합니다. 공중전화는 요금이 비싸지 않지만 요즘 시내에 공중전화가 많지 않아서 조금 불편합니다. 한편 저는 하루에 문자 메시지를 열 번쯤 보냅니다. 문자 메시지는 정말 편리합니다.|Min-su vẫn chưa có điện thoại di động nên chủ yếu dùng điện thoại công cộng gần công ty. Phí không đắt nhưng dạo này trong thành phố không có nhiều nên hơi bất tiện. Còn tôi gửi khoảng 10 tin nhắn mỗi ngày vì rất tiện lợi.
+13|오늘은 우리 아들의 첫 번째 생일(돌잔치)입니다. 호텔에서 생일 파티를 했습니다. 친척과 친구들이 많이 왔습니다. 사진도 많이 찍었습니다. 사람들은 아기에게 옷과 금반지를 선물로 주었습니다.|Hôm nay là sinh nhật đầu tiên (tiệc thôi nôi) của con trai tôi. Chúng tôi tổ chức tiệc ở khách sạn. Họ hàng và bạn bè đến rất đông, chụp nhiều ảnh và tặng quần áo cùng nhẫn vàng cho bé.
+14|제 취미는 책 읽기입니다. 그래서 주말에 언제나 도서관에 갑니다. 한국 문화를 알고 싶어서 한국 문화 책들을 많이 읽습니다. 그리고 가끔 한국 노래도 들어 봅니다.|Sở thích của tôi là đọc sách. Vì vậy cuối tuần tôi luôn luôn đến thư viện. Vì muốn hiểu văn hóa Hàn Quốc nên tôi đọc nhiều sách về văn hóa Hàn. Thỉnh thoảng tôi cũng nghe thử nhạc Hàn.
+15|저는 한국어 선생님입니다. 한국어 수업이 있어서 매일 학교에 갑니다. 집에서 학교까지 거리가 가까워서 자전거로 15분쯤 걸립니다. 이번 주말에는 친구를 만나러 시내에 갈 거예요.|Tôi là giáo viên tiếng Hàn. Vì có tiết dạy nên mỗi ngày tôi đều đến trường. Từ nhà đến trường khá gần nên đi xe đạp mất khoảng 15 phút. Cuối tuần này tôi sẽ lên trung tâm thành phố để gặp bạn.
+`.trim();
+
+  // Drill A for Module 7 (15 lessons)
+  const DRILL_A_MAP = {
+    1: {
+      template: '저는 [Quốc gia] 사람입니다.',
+      prompts: [
+        { word: '한국 (Hàn Quốc)', ans: '저는 한국 사람입니다.' },
+        { word: '베트남 (Việt Nam)', ans: '저는 베트남 사람입니다.' },
+        { word: '일본 (Nhật Bản)', ans: '저는 일본 사람입니다.' }
+      ]
+    },
+    2: {
+      template: '여기는 [Địa điểm]입니다.',
+      prompts: [
+        { word: '도서관 (Thư viện)', ans: '여기는 도서관입니다.' },
+        { word: '교실 (Phòng học)', ans: '여기는 교실입니다.' },
+        { word: '식당 (Nhà ăn)', ans: '여기는 식당입니다.' }
+      ]
+    },
+    3: {
+      template: '저는 [Tân ngữ]을/를 좋아합니다.',
+      prompts: [
+        { word: '한국어 (Tiếng Hàn)', ans: '저는 한국어를 좋아합니다.' },
+        { word: '영화 (Phim ảnh)', ans: '저는 영화를 좋아합니다.' },
+        { word: '음악 (Âm nhạc)', ans: '저는 음악을 좋아합니다.' }
+      ]
+    },
+    4: {
+      template: '[Thứ]에 한국어를 공부합니다.',
+      prompts: [
+        { word: '월요일 (Thứ Hai)', ans: '월요일에 한국어를 공부합니다.' },
+        { word: '수요일 (Thứ Tư)', ans: '수요일에 한국어를 공부합니다.' },
+        { word: '토요일 (Thứ Bảy)', ans: '토요일에 한국어를 공부합니다.' }
+      ]
+    },
+    5: {
+      template: '아침에 [Động từ]-아요/어요/해요.',
+      prompts: [
+        { word: '일어나다 (Thức dậy)', ans: '아침에 일어나요.' },
+        { word: '밥을 먹다 (Ăn cơm)', ans: '아침에 밥을 먹어요.' },
+        { word: '출근하다 (Đi làm)', ans: '아침에 출근해요.' }
+      ]
+    },
+    6: {
+      template: '어제 [Hành động]-았/었/했어요.',
+      prompts: [
+        { word: '학교에 가다 (Đi học)', ans: '어제 학교에 갔어요.' },
+        { word: '김밥을 먹다 (Ăn kimbap)', ans: '어제 김밥을 먹었어요.' },
+        { word: '운동하다 (Tập thể dục)', ans: '어제 운동했어요.' }
+      ]
+    },
+    7: {
+      template: '저는 [Hành động]-고 싶어요.',
+      prompts: [
+        { word: '한국에 가다 (Đi Hàn Quốc)', ans: '저는 한국에 가고 싶어요.' },
+        { word: '모자를 사다 (Mua mũ)', ans: '저는 모자를 사고 싶어요.' },
+        { word: '커피를 마시다 (Uống cà phê)', ans: '저는 커피를 마시고 싶어요.' }
+      ]
+    },
+    8: {
+      template: '[Món ăn/uống] 좀 주세요.',
+      prompts: [
+        { word: '물 (Nước)', ans: '물 좀 주세요.' },
+        { word: '비빔밥 (Cơm trộn)', ans: '비빔밥 좀 주세요.' },
+        { word: '김치 (Kim chi)', ans: '김치 좀 주세요.' }
+      ]
+    },
+    9: {
+      template: '[Hướng](으)로 가세요.',
+      prompts: [
+        { word: '오른쪽 (Bên phải)', ans: '오른쪽으로 가세요.' },
+        { word: '왼쪽 (Bên trái)', ans: '왼쪽으로 가세요.' },
+        { word: '앞 (Phía trước)', ans: '앞으로 가세요.' }
+      ]
+    },
+    10: {
+      template: '아버지께서는 [Hành động]-(으)십니다.',
+      prompts: [
+        { word: '신문을 읽다 (Đọc báo)', ans: '아버지께서는 신문을 읽으십니다.' },
+        { word: '회사에 가다 (Đi công ty)', ans: '아버지께서는 회사에 가십니다.' },
+        { word: '주무시다 (Ngủ)', ans: '아버지께서는 주무십니다.' }
+      ]
+    },
+    11: {
+      template: '주말에 [Hành động]-(으)ㄹ 거예요.',
+      prompts: [
+        { word: '여행하다 (Đi du lịch)', ans: '주말에 여행할 거예요.' },
+        { word: '집에서 쉬다 (Nghỉ ở nhà)', ans: '주말에 집에서 쉴 거예요.' },
+        { word: '친구를 만나다 (Gặp bạn)', ans: '주말에 친구를 만날 거예요.' }
+      ]
+    },
+    12: {
+      template: '[Đối tượng]한테/께 전화를 해요.',
+      prompts: [
+        { word: '친구 (Bạn bè)', ans: '친구한테 전화를 해요.' },
+        { word: '동생 (Em)', ans: '동생한테 전화를 해요.' },
+        { word: '선생님 (Giáo viên — dùng 드려요)', ans: '선생님께 전화를 드려요.' }
+      ]
+    },
+    13: {
+      template: '바빠서 [Danh từ]을/를 못 했어요.',
+      prompts: [
+        { word: '숙제 (Bài tập)', ans: '바빠서 숙제를 못 했어요.' },
+        { word: '운동 (Thể dục)', ans: '바빠서 운동을 못 했어요.' },
+        { word: '청소 (Dọn dẹp)', ans: '바빠서 청소를 못 했어요.' }
+      ]
+    },
+    14: {
+      template: '저는 [Hành động]-(으)ㄹ 수 있어요.',
+      prompts: [
+        { word: '한국어를 읽다 (Đọc tiếng Hàn)', ans: '저는 한국어를 읽을 수 있어요.' },
+        { word: '수영하다 (Bơi lội)', ans: '저는 수영할 수 있어요.' },
+        { word: '기타를 치다 (Chơi guitar)', ans: '저는 기타를 칠 수 있어요.' }
+      ]
+    },
+    15: {
+      template: '[Phương tiện](으)로 학교에 가요.',
+      prompts: [
+        { word: '버스 (Xe buýt)', ans: '버스로 학교에 가요.' },
+        { word: '지하철 (Tàu điện ngầm)', ans: '지하철로 학교에 가요.' },
+        { word: '자전거 (Xe đạp)', ans: '자전거로 학교에 가요.' }
+      ]
     }
+  };
 
-    const grammars = raw.grammars.split('|').filter(Boolean).map(entry => {
-      const parts = entry.split('^');
-      const g = {
-        id: gCounter++,
-        lessonId: raw.id,
-        formula: (parts[0] || '').trim(),
-        desc: (parts[1] || '').trim(),
-        anchor: (parts[2] || '').trim(),
-        meaning: (parts[3] || '').trim()
-      };
-      ALL_GRAMMARS.push(g);
-      return g;
-    });
-
-    const dialogue = raw.dialogue.split('|').filter(Boolean).map(entry => {
-      const parts = entry.split('^');
-      return { sp: parts[0] || '', kr: parts[1] || '', vi: parts[2] || '' };
-    });
-
-    const reading = raw.reading.split('|').filter(Boolean).map(entry => {
-      const parts = entry.split('^');
-      return { kr: parts[0] || '', vi: parts[1] || '' };
-    });
-
-    const drillA = {
-      template: raw.drillA.tpl,
-      prompts: raw.drillA.items.split('|').filter(Boolean).map(entry => {
-        const parts = entry.split('^');
-        return { word: parts[0] || '', ans: parts[1] || '' };
-      })
+  // Parse raw datasets into structured LESSONS, ALL_WORDS, ALL_GRAMMARS
+  const ALL_WORDS = RAW_VOCAB.split('\n').map(function (line, idx) {
+    const p = line.split('|');
+    return {
+      id: 'w' + (idx + 1),
+      lessonId: Number(p[0]),
+      kr: (p[1] || '').trim(),
+      vi: (p[2] || '').trim(),
+      note: (p[3] || '').trim()
     };
-
-    LESSONS.push({
-      id: raw.id,
-      title: raw.title,
-      words,
-      days,
-      grammars,
-      dialogue,
-      reading,
-      drillA
-    });
   });
 
-  // 14 Hanja Roots & 4 Native Systems
+  const ALL_GRAMMARS = RAW_GRAMMAR.split('\n').map(function (line, idx) {
+    const p = line.split('|');
+    return {
+      id: idx + 1,
+      lessonId: Number(p[0]),
+      formula: (p[1] || '').trim(),
+      desc: (p[2] || '').trim(),
+      anchor: (p[3] || '').trim(),
+      meaning: (p[4] || '').trim()
+    };
+  });
+
+  const ALL_DIALOGUES = RAW_DIALOGUE.split('\n').map(function (line) {
+    const p = line.split('|');
+    return {
+      lessonId: Number(p[0]),
+      sp: (p[1] || '').trim(),
+      kr: (p[2] || '').trim(),
+      vi: (p[3] || '').trim()
+    };
+  });
+
+  const ALL_READINGS = RAW_READING.split('\n').map(function (line) {
+    const p = line.split('|');
+    return {
+      lessonId: Number(p[0]),
+      kr: (p[1] || '').trim(),
+      vi: (p[2] || '').trim()
+    };
+  });
+
+  const LESSONS = [];
+  for (let lid = 1; lid <= 15; lid++) {
+    LESSONS.push({
+      id: lid,
+      title: LESSON_TITLES[lid],
+      words: ALL_WORDS.filter(function (w) { return w.lessonId === lid; }),
+      grammars: ALL_GRAMMARS.filter(function (g) { return g.lessonId === lid; }),
+      dialogue: ALL_DIALOGUES.filter(function (d) { return d.lessonId === lid; }),
+      reading: ALL_READINGS.filter(function (r) { return r.lessonId === lid; }),
+      drillA: DRILL_A_MAP[lid]
+    });
+  }
+
+  // 14 Hanja Roots & 4 Native Systems (with Vietnamese meanings)
   const HANJA_ROOTS = [
-    { root: '학 (Học)', words: ['학생', '대학생', '대학교', '학교', '학생식당', '어학실', '방학'], chunks: ['대학교에 다니다 (học đại học)', '방학이 시작하다 (kỳ nghỉ bắt đầu)'] },
-    { root: '실 / 방 (Thất / Phòng)', words: ['교실', '강의실', '휴게실', '사무실', '화장실', '컴퓨터실', '거실', '노래방'], chunks: ['사무실에서 일하다 (làm ở văn phòng)', '노래방에 가다 (đi karaoke)'] },
-    { root: '식 (Thực / Thức)', words: ['식당', '학생식당', '식사하다', '음식', '이탈리아 식당', '결혼식'], chunks: ['한국 음식을 먹다 (ăn món Hàn)', '식당에서 식사하다 (dùng bữa ở nhà hàng)'] },
-    { root: '일 (Nhật — Ngày)', words: ['월요일', '평일', '매일', '생일', '일과'], chunks: ['평일에 출근하다 (ngày thường đi làm)', '매일 공부하다 (học mỗi ngày)'] },
-    { root: '생 (Sinh)', words: ['학생', '선생님', '생일', '생선', '남동생', '여동생', '생신'], chunks: ['생일 파티에 초대하다 (mời tiệc sinh nhật)', '생선을 사다 (mua cá)'] },
-    { root: '원 (Viên / Viện)', words: ['회사원', '은행원', '병원', '공원'], chunks: ['공원에서 산책하다 (đi dạo công viên)', '병원에 가다 (đi bệnh viện)'] },
-    { root: '국 / 어 (Quốc / Ngữ)', words: ['한국', '중국', '미국', '약국', '국제전화', '한국어', '베트남어'], chunks: ['한국어를 배우다 (học tiếng Hàn)', '약국에서 약을 사다 (mua thuốc ở hiệu thuốc)'] },
-    { root: '전 / 화 (Điện / Thoại)', words: ['영화', '영화관', '전화', '휴대전화', '공중전화', '전화번호', '한국 문화'], chunks: ['전화를 걸다/받다/끊다 (gọi/nghe/cúp máy)', '영화관에서 영화를 보다 (xem phim ở rạp)'] },
-    { root: '장 (Trường / Trạm)', words: ['극장', '시장', '수영장', '스키장', '버스 정류장'], chunks: ['시장에서 사과를 사다 (mua táo ở chợ)', '버스 정류장에서 내리다 (xuống trạm buýt)'] },
-    { root: '구 (Cầu — Bóng)', words: ['축구하다', '농구', '야구', '배구'], chunks: ['공원에서 축구하다 (đá bóng ở công viên)', '야구를 구경하다 (xem bóng chày)'] },
-    { root: '주 (Chu — Tuần)', words: ['주말', '지난주', '이번 주', '다음 주'], chunks: ['주말을 잘 보내다 (trải qua cuối tuần vui)', '다음 주에 시험을 보다 (tuần sau thi)'] },
-    { root: '공 (Công / Không)', words: ['공책', '공원', '공항', '시험공부하다', '공중전화'], chunks: ['공항에 도착하다 (đến sân bay)', '공책에 쓰다 (viết vào vở)'] },
-    { root: '족 (Tộc — Gia đình)', words: ['가족', '가족사진', '대가족', '핵가족'], chunks: ['가족사진을 찍다 (chụp ảnh gia đình)'] },
-    { root: '차 / 역 (Xa / Ga)', words: ['기차', '기차역', '지하철역', '자전거', '자동차'], chunks: ['지하철역에서 갈아타다 (đổi tuyến ở ga tàu điện)', '기차를 타다 (đi tàu hỏa)'] }
+    {
+      root: '학 (Học)',
+      words: [
+        { kr: '학생', vi: 'Học sinh' },
+        { kr: '대학생', vi: 'Sinh viên đại học' },
+        { kr: '대학교', vi: 'Trường đại học' },
+        { kr: '학교', vi: 'Trường học' },
+        { kr: '학생식당', vi: 'Nhà ăn sinh viên' },
+        { kr: '어학실', vi: 'Phòng ngoại ngữ' },
+        { kr: '방학', vi: 'Kỳ nghỉ (học sinh)' }
+      ],
+      chunks: [
+        { kr: '대학교에 다니다', vi: 'Học đại học' },
+        { kr: '방학이 시작하다', vi: 'Kỳ nghỉ bắt đầu' }
+      ]
+    },
+    {
+      root: '실 / 방 (Thất / Phòng)',
+      words: [
+        { kr: '교실', vi: 'Phòng học' },
+        { kr: '강의실', vi: 'Giảng đường' },
+        { kr: '휴게실', vi: 'Phòng nghỉ' },
+        { kr: '사무실', vi: 'Văn phòng' },
+        { kr: '화장실', vi: 'Nhà vệ sinh' },
+        { kr: '컴퓨터실', vi: 'Phòng máy tính' },
+        { kr: '거실', vi: 'Phòng khách' },
+        { kr: '노래방', vi: 'Phòng karaoke' }
+      ],
+      chunks: [
+        { kr: '사무실에서 일하다', vi: 'Làm việc ở văn phòng' },
+        { kr: '노래방에 가다', vi: 'Đi hát karaoke' }
+      ]
+    },
+    {
+      root: '식 (Thực / Thức)',
+      words: [
+        { kr: '식당', vi: 'Nhà ăn, nhà hàng' },
+        { kr: '학생식당', vi: 'Nhà ăn sinh viên' },
+        { kr: '식사하다', vi: 'Dùng bữa' },
+        { kr: '음식', vi: 'Thức ăn, món ăn' },
+        { kr: '이탈리아 식당', vi: 'Nhà hàng Ý' },
+        { kr: '결혼식', vi: 'Lễ cưới' }
+      ],
+      chunks: [
+        { kr: '한국 음식을 먹다', vi: 'Ăn món Hàn' },
+        { kr: '식당에서 식사하다', vi: 'Dùng bữa ở nhà hàng' }
+      ]
+    },
+    {
+      root: '일 (Nhật — Ngày)',
+      words: [
+        { kr: '월요일', vi: 'Thứ Hai' },
+        { kr: '평일', vi: 'Ngày thường' },
+        { kr: '매일', vi: 'Mỗi ngày' },
+        { kr: '생일', vi: 'Sinh nhật' },
+        { kr: '일과', vi: 'Công việc hằng ngày' }
+      ],
+      chunks: [
+        { kr: '평일에 출근하다', vi: 'Ngày thường đi làm' },
+        { kr: '매일 공부하다', vi: 'Học mỗi ngày' }
+      ]
+    },
+    {
+      root: '생 (Sinh)',
+      words: [
+        { kr: '학생', vi: 'Học sinh' },
+        { kr: '선생님', vi: 'Giáo viên' },
+        { kr: '생일', vi: 'Sinh nhật' },
+        { kr: '생선', vi: 'Cá' },
+        { kr: '남동생', vi: 'Em trai' },
+        { kr: '여동생', vi: 'Em gái' },
+        { kr: '생신', vi: 'Sinh nhật (kính ngữ)' }
+      ],
+      chunks: [
+        { kr: '생일 파티에 초대하다', vi: 'Mời tiệc sinh nhật' },
+        { kr: '생선을 사다', vi: 'Mua cá' }
+      ]
+    },
+    {
+      root: '원 (Viên / Viện)',
+      words: [
+        { kr: '회사원', vi: 'Nhân viên công ty' },
+        { kr: '은행원', vi: 'Nhân viên ngân hàng' },
+        { kr: '병원', vi: 'Bệnh viện' },
+        { kr: '공원', vi: 'Công viên' }
+      ],
+      chunks: [
+        { kr: '공원에서 산책하다', vi: 'Đi dạo ở công viên' },
+        { kr: '병원에 가다', vi: 'Đi bệnh viện' }
+      ]
+    },
+    {
+      root: '국 / 어 (Quốc / Ngữ)',
+      words: [
+        { kr: '한국', vi: 'Hàn Quốc' },
+        { kr: '중국', vi: 'Trung Quốc' },
+        { kr: '미국', vi: 'Mỹ' },
+        { kr: '약국', vi: 'Hiệu thuốc' },
+        { kr: '국제전화', vi: 'Điện thoại quốc tế' },
+        { kr: '한국어', vi: 'Tiếng Hàn' },
+        { kr: '베트남어', vi: 'Tiếng Việt' }
+      ],
+      chunks: [
+        { kr: '한국어를 배우다', vi: 'Học tiếng Hàn' },
+        { kr: '약국에서 약을 사다', vi: 'Mua thuốc ở hiệu thuốc' }
+      ]
+    },
+    {
+      root: '전 / 화 (Điện / Thoại)',
+      words: [
+        { kr: '영화', vi: 'Phim ảnh' },
+        { kr: '영화관', vi: 'Rạp chiếu phim' },
+        { kr: '전화', vi: 'Điện thoại' },
+        { kr: '휴대전화', vi: 'Điện thoại di động' },
+        { kr: '공중전화', vi: 'Điện thoại công cộng' },
+        { kr: '전화번호', vi: 'Số điện thoại' },
+        { kr: '한국 문화', vi: 'Văn hóa Hàn Quốc' }
+      ],
+      chunks: [
+        { kr: '전화를 걸다 / 받다 / 끊다', vi: 'Gọi / nghe / cúp máy' },
+        { kr: '영화관에서 영화를 보다', vi: 'Xem phim ở rạp' }
+      ]
+    },
+    {
+      root: '장 (Trường / Trạm)',
+      words: [
+        { kr: '극장', vi: 'Rạp chiếu phim' },
+        { kr: '시장', vi: 'Chợ' },
+        { kr: '수영장', vi: 'Bể bơi' },
+        { kr: '스키장', vi: 'Khu trượt tuyết' },
+        { kr: '버스 정류장', vi: 'Trạm xe buýt' }
+      ],
+      chunks: [
+        { kr: '시장에서 사과를 사다', vi: 'Mua táo ở chợ' },
+        { kr: '버스 정류장에서 내리다', vi: 'Xuống ở trạm xe buýt' }
+      ]
+    },
+    {
+      root: '구 (Cầu — Bóng)',
+      words: [
+        { kr: '축구하다', vi: 'Đá bóng' },
+        { kr: '농구', vi: 'Bóng rổ' },
+        { kr: '야구', vi: 'Bóng chày' },
+        { kr: '배구', vi: 'Bóng chuyền' }
+      ],
+      chunks: [
+        { kr: '공원에서 축구하다', vi: 'Đá bóng ở công viên' },
+        { kr: '야구를 구경하다', vi: 'Xem đấu bóng chày' }
+      ]
+    },
+    {
+      root: '주 (Chu — Tuần)',
+      words: [
+        { kr: '주말', vi: 'Cuối tuần' },
+        { kr: '지난주', vi: 'Tuần trước' },
+        { kr: '이번 주', vi: 'Tuần này' },
+        { kr: '다음 주', vi: 'Tuần sau' }
+      ],
+      chunks: [
+        { kr: '주말을 잘 보내다', vi: 'Trải qua cuối tuần vui vẻ' },
+        { kr: '다음 주에 시험을 보다', vi: 'Tuần sau đi thi' }
+      ]
+    },
+    {
+      root: '공 (Công / Không)',
+      words: [
+        { kr: '공책', vi: 'Vở ghi chép' },
+        { kr: '공원', vi: 'Công viên' },
+        { kr: '공항', vi: 'Sân bay' },
+        { kr: '시험공부하다', vi: 'Ôn thi' },
+        { kr: '공중전화', vi: 'Điện thoại công cộng' }
+      ],
+      chunks: [
+        { kr: '공항에 도착하다', vi: 'Đến sân bay' },
+        { kr: '공책에 쓰다', vi: 'Viết vào vở' }
+      ]
+    },
+    {
+      root: '족 (Tộc — Gia đình)',
+      words: [
+        { kr: '가족', vi: 'Gia đình' },
+        { kr: '가족사진', vi: 'Ảnh gia đình' },
+        { kr: '대가족', vi: 'Đại gia đình' },
+        { kr: '핵가족', vi: 'Gia đình hạt nhân' }
+      ],
+      chunks: [
+        { kr: '가족사진을 찍다', vi: 'Chụp ảnh gia đình' }
+      ]
+    },
+    {
+      root: '차 / 역 (Xa / Ga)',
+      words: [
+        { kr: '기차', vi: 'Tàu hỏa' },
+        { kr: '기차역', vi: 'Ga tàu hỏa' },
+        { kr: '지하철역', vi: 'Ga tàu điện ngầm' },
+        { kr: '자전거', vi: 'Xe đạp' },
+        { kr: '자동차', vi: 'Ô tô' }
+      ],
+      chunks: [
+        { kr: '지하철역에서 갈아타다', vi: 'Đổi tuyến ở ga tàu điện' },
+        { kr: '기차를 타다', vi: 'Đi tàu hỏa' }
+      ]
+    }
   ];
 
   const NATIVE_SYSTEMS = [
-    { title: 'Cặp tính từ đối lập', items: ['좋아하다 ↔ 싫어하다', '재미있다 ↔ 재미없다', '싸다 ↔ 비싸다', '가볍다 ↔ 무겁다', '좁다 ↔ 넓다', '맛있다 ↔ 맛없다', '가깝다 ↔ 멀다', '깨끗하다 ↔ 더럽다', '조용하다 ↔ 시끄럽다', '덥다 ↔ 춥다', '맑다 ↔ 흐리다'] },
-    { title: 'Vị trí & Di chuyển đối lập', items: ['위 ↔ 아래/밑', '앞 ↔ 뒤', '안 ↔ 밖', '오른쪽 ↔ 왼쪽', '출근하다 ↔ 퇴근하다', '시작하다 ↔ 끝나다', '타다 ↔ 내리다', '걸어가다 ↔ 걸어오다'] },
-    { title: 'Đơn vị đếm gắn số Thuần Hàn', items: ['사과 한 개', '학생 두 명', '선생님 세 분', '강아지 한 마리', '물 두 병', '커피 한 잔', '책 한 권', '컴퓨터 한 대', '옷 한 벌', '운동화 한 켤레', '사진 두 장', '장미꽃 한 송이'] },
-    { title: 'Cặp từ thường → Kính ngữ', items: ['이름 → 성함', '나이 → 연세', '생일 → 생신', '있다 → 계시다', '먹다 → 드시다', '자다 → 주무시다', '말하다 → 말씀하시다', '죽다 → 돌아가시다'] }
+    {
+      title: 'Cặp tính từ đối lập',
+      items: [
+        { kr: '좋아하다 ↔ 싫어하다', vi: 'Thích ↔ Ghét' },
+        { kr: '재미있다 ↔ 재미없다', vi: 'Thú vị ↔ Chán' },
+        { kr: '싸다 ↔ 비싸다', vi: 'Rẻ ↔ Đắt' },
+        { kr: '가볍다 ↔ 무겁다', vi: 'Nhẹ ↔ Nặng' },
+        { kr: '좁다 ↔ 넓다', vi: 'Chật ↔ Rộng' },
+        { kr: '맛있다 ↔ 맛없다', vi: 'Ngon ↔ Không ngon' },
+        { kr: '가깝다 ↔ 멀다', vi: 'Gần ↔ Xa' },
+        { kr: '깨끗하다 ↔ 더럽다', vi: 'Sạch sẽ ↔ Bẩn' },
+        { kr: '조용하다 ↔ 시끄럽다', vi: 'Yên tĩnh ↔ Ồn ào' },
+        { kr: '덥다 ↔ 춥다', vi: 'Nóng ↔ Lạnh' },
+        { kr: '맑다 ↔ 흐리다', vi: 'Trong xanh ↔ Âm u' }
+      ]
+    },
+    {
+      title: 'Vị trí & Di chuyển đối lập',
+      items: [
+        { kr: '위 ↔ 아래/밑', vi: 'Trên ↔ Dưới' },
+        { kr: '앞 ↔ 뒤', vi: 'Trước ↔ Sau' },
+        { kr: '안 ↔ 밖', vi: 'Trong ↔ Ngoài' },
+        { kr: '오른쪽 ↔ 왼쪽', vi: 'Bên phải ↔ Bên trái' },
+        { kr: '출근하다 ↔ 퇴근하다', vi: 'Đi làm ↔ Tan làm' },
+        { kr: '시작하다 ↔ 끝나다', vi: 'Bắt đầu ↔ Kết thúc' },
+        { kr: '타다 ↔ 내리다', vi: 'Lên xe ↔ Xuống xe' },
+        { kr: '걸어가다 ↔ 걸어오다', vi: 'Đi bộ đi ↔ Đi bộ đến' }
+      ]
+    },
+    {
+      title: 'Đơn vị đếm gắn số Thuần Hàn',
+      items: [
+        { kr: '사과 한 개', vi: '1 quả táo' },
+        { kr: '학생 두 명', vi: '2 học sinh' },
+        { kr: '선생님 세 분', vi: '3 vị giáo viên' },
+        { kr: '강아지 한 마리', vi: '1 con cún' },
+        { kr: '물 두 병', vi: '2 chai nước' },
+        { kr: '커피 한 잔', vi: '1 ly cà phê' },
+        { kr: '책 한 권', vi: '1 quyển sách' },
+        { kr: '컴퓨터 한 대', vi: '1 chiếc máy tính' },
+        { kr: '옷 한 벌', vi: '1 bộ quần áo' },
+        { kr: '운동화 한 켤레', vi: '1 đôi giày thể thao' },
+        { kr: '사진 두 장', vi: '2 tấm ảnh' },
+        { kr: '장미꽃 한 송이', vi: '1 bông hoa hồng' }
+      ]
+    },
+    {
+      title: 'Cặp từ thường → Kính ngữ',
+      items: [
+        { kr: '이름 → 성함', vi: 'Tên → Quý danh' },
+        { kr: '나이 → 연세', vi: 'Tuổi → Tuổi tác' },
+        { kr: '생일 → 생신', vi: 'Sinh nhật → Sinh nhật (kính ngữ)' },
+        { kr: '있다 → 계시다', vi: 'Có / Ở' },
+        { kr: '먹다 → 드시다', vi: 'Ăn / Uống' },
+        { kr: '자다 → 주무시다', vi: 'Ngủ' },
+        { kr: '말하다 → 말씀하시다', vi: 'Nói' },
+        { kr: '죽다 → 돌아가시다', vi: 'Qua đời' }
+      ]
+    }
   ];
+
+  // Lesson-by-Lesson Sino-Korean Roots & Chunking (Bài 1 -> Bài 15)
+  const LESSON_HANJA_MAP = {
+    1: {
+      roots: [
+        {
+          root: '학 (Học) · 대 (Đại) · 생 (Sinh) · 교 (Hiệu)',
+          words: [
+            { kr: '학생', hv: 'Học sinh', vi: 'Học sinh, sinh viên' },
+            { kr: '대학생', hv: 'Đại học sinh', vi: 'Sinh viên đại học' },
+            { kr: '대학교', hv: 'Đại học hiệu', vi: 'Trường đại học' },
+            { kr: '선생님', hv: 'Tiên sinh', vi: 'Thầy giáo, cô giáo' }
+          ],
+          chunks: [
+            { kr: '대학교 학생입니다', vi: 'Tôi là sinh viên đại học' },
+            { kr: '한국어 선생님', vi: 'Giáo viên tiếng Hàn' }
+          ]
+        },
+        {
+          root: '국 (Quốc) · 어 (Ngữ) · 과 (Khoa)',
+          words: [
+            { kr: '한국', hv: 'Hàn Quốc', vi: 'Hàn Quốc' },
+            { kr: '중국', hv: 'Trung Quốc', vi: 'Trung Quốc' },
+            { kr: '미국', hv: 'Mỹ Quốc', vi: 'Nước Mỹ' },
+            { kr: '한국어', hv: 'Hàn Quốc ngữ', vi: 'Tiếng Hàn Quốc' },
+            { kr: '베트남어', hv: 'Việt Nam ngữ', vi: 'Tiếng Việt Nam' },
+            { kr: '한국어과', hv: 'Hàn Quốc ngữ khoa', vi: 'Khoa tiếng Hàn' }
+          ],
+          chunks: [
+            { kr: '한국어과 학생입니다', vi: 'Là sinh viên khoa tiếng Hàn' },
+            { kr: '베트남 사람입니다', vi: 'Là người Việt Nam' }
+          ]
+        },
+        {
+          root: '원 (Viên — nhân viên) · 의 (Y) · 사 (Sĩ)',
+          words: [
+            { kr: '회사원', hv: 'Hội xã viên', vi: 'Nhân viên công ty' },
+            { kr: '은행원', hv: 'Ngân hàng viên', vi: 'Nhân viên ngân hàng' },
+            { kr: '의사', hv: 'Y sĩ', vi: 'Bác sĩ' }
+          ],
+          chunks: [
+            { kr: '저는 회사원입니다', vi: 'Tôi là nhân viên công ty' },
+            { kr: '은행원입니까?', vi: 'Bạn là nhân viên ngân hàng à?' }
+          ]
+        },
+        {
+          root: '안녕 (An ninh) · Quốc gia Hán-Hàn',
+          words: [
+            { kr: '안녕하세요', hv: 'An ninh (bình an)', vi: 'Xin chào (thân mật)' },
+            { kr: '안녕하십니까', hv: 'An ninh (kính ngữ)', vi: 'Xin chào (trang trọng)' },
+            { kr: '일본', hv: 'Nhật Bản', vi: 'Nhật Bản' },
+            { kr: '호주', hv: 'Úc Châu', vi: 'Nước Úc' }
+          ],
+          chunks: [
+            { kr: '만나서 반갑습니다', vi: 'Rất vui được gặp bạn' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '이름 / 제 이름', vi: 'Tên / Tên của tôi' },
+        { kr: '저 / 나 / 제', vi: 'Tôi (lịch sự) / Tôi (thân) / Của tôi' },
+        { kr: '사람 / 씨', vi: 'Người / Anh, chị, bạn (sau tên)' },
+        { kr: '만나다 / 반갑다', vi: 'Gặp gỡ / Vui mừng' },
+        { kr: '네 ↔ 아니요', vi: 'Vâng ↔ Không' },
+        { kr: '베트남 / 말레이시아', vi: 'Việt Nam / Malaysia (phiên âm)' }
+      ]
+    },
+    2: {
+      roots: [
+        {
+          root: '실 (Thất — phòng) · 방 (Phòng)',
+          words: [
+            { kr: '교실', hv: 'Giáo thất', vi: 'Phòng học, lớp học' },
+            { kr: '강의실', hv: 'Giảng nghĩa thất', vi: 'Giảng đường' },
+            { kr: '휴게실', hv: 'Hưu khế thất', vi: 'Phòng nghỉ ngơi' },
+            { kr: '어학실', hv: 'Ngữ học thất', vi: 'Phòng lab ngoại ngữ' },
+            { kr: '사무실', hv: 'Sự vụ thất', vi: 'Văn phòng làm việc' },
+            { kr: '화장실', hv: 'Hóa trang thất', vi: 'Nhà vệ sinh' },
+            { kr: '동아리방', hv: 'CLB + Phòng', vi: 'Phòng câu lạc bộ' }
+          ],
+          chunks: [
+            { kr: '여기는 강의실입니다', vi: 'Đây là giảng đường' },
+            { kr: '화장실이 어디입니까?', vi: 'Nhà vệ sinh ở đâu ạ?' }
+          ]
+        },
+        {
+          root: '학 (Học) · 식 (Thực) · 관 (Quán)',
+          words: [
+            { kr: '학교', hv: 'Học hiệu', vi: 'Trường học' },
+            { kr: '식당', hv: 'Thực đường', vi: 'Nhà ăn, quán ăn' },
+            { kr: '학생식당', hv: 'Học sinh thực đường', vi: 'Nhà ăn sinh viên' },
+            { kr: '도서관', hv: 'Đồ thư quán', vi: 'Thư viện' }
+          ],
+          chunks: [
+            { kr: '도서관에 있습니다', vi: 'Có ở thư viện' },
+            { kr: '학생식당에 갑니다', vi: 'Đi đến nhà ăn sinh viên' }
+          ]
+        },
+        {
+          root: '원 (Viện) · 국 (Cục) · 점 (Điếm) · 행 (Hàng)',
+          words: [
+            { kr: '병원', hv: 'Bệnh viện', vi: 'Bệnh viện' },
+            { kr: '약국', hv: 'Dược cục', vi: 'Hiệu thuốc' },
+            { kr: '백화점', hv: 'Bách hóa điếm', vi: 'Trung tâm thương mại' },
+            { kr: '은행', hv: 'Ngân hàng', vi: 'Ngân hàng' }
+          ],
+          chunks: [
+            { kr: '학교에 은행은 없습니다', vi: 'Ở trường không có ngân hàng' },
+            { kr: '백화점에 갑니다', vi: 'Đi trung tâm thương mại' }
+          ]
+        },
+        {
+          root: '책 (Sách) · 문 (Môn — cửa) · Đồ vật học tập',
+          words: [
+            { kr: '책', hv: 'Sách', vi: 'Quyển sách' },
+            { kr: '공책', hv: 'Không sách', vi: 'Quyển vở' },
+            { kr: '책상', hv: 'Sách sàng', vi: 'Bàn học, bàn làm việc' },
+            { kr: '사전', hv: 'Từ điển', vi: 'Từ điển' },
+            { kr: '시계', hv: 'Thời kế', vi: 'Đồng hồ' },
+            { kr: '의자', hv: 'Ỷ tử', vi: 'Cái ghế' },
+            { kr: '칠판', hv: 'Tất bản', vi: 'Bảng lớp học' },
+            { kr: '문 / 창문', hv: 'Môn / Song môn', vi: 'Cửa chính / Cửa sổ' }
+          ],
+          chunks: [
+            { kr: '교실에 책상과 의자가 있습니다', vi: 'Trong lớp có bàn và ghế' },
+            { kr: '이것은 사전입니다', vi: 'Cái này là từ điển' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '여기 / 거기 / 저기', vi: 'Ở đây / Ở đó / Ở kia' },
+        { kr: '어디', vi: 'Ở đâu' },
+        { kr: '가게', vi: 'Cửa hàng nhỏ' },
+        { kr: '컴퓨터 / 랩실 / 명동', vi: 'Máy tính / Phòng lab / Phố Myeongdong' }
+      ]
+    },
+    3: {
+      roots: [
+        {
+          root: '화 (Họa) · 장 (Trường) · 원 (Viên) · 내 (Nội)',
+          words: [
+            { kr: '영화', hv: 'Ảnh họa', vi: 'Bộ phim, phim ảnh' },
+            { kr: '극장', hv: 'Kịch trường', vi: 'Rạp chiếu phim' },
+            { kr: '공원', hv: 'Công viên', vi: 'Công viên' },
+            { kr: '시내', hv: 'Thị nội', vi: 'Khu nội thành' }
+          ],
+          chunks: [
+            { kr: '극장에서 영화를 봅니다', vi: 'Xem phim ở rạp' },
+            { kr: '공원에서 산책합니다', vi: 'Đi dạo ở công viên' }
+          ]
+        },
+        {
+          root: '동 (Động) · 구 (Cầu) · 행 (Hành) · 책 (Bước)',
+          words: [
+            { kr: '운동하다', hv: 'Vận động', vi: 'Tập thể dục' },
+            { kr: '축구하다', hv: 'Túc cầu', vi: 'Đá bóng' },
+            { kr: '여행하다', hv: 'Lữ hành', vi: 'Đi du lịch' },
+            { kr: '산책하다', hv: 'Tản sách', vi: 'Đi dạo' }
+          ],
+          chunks: [
+            { kr: '공원에서 축구합니다', vi: 'Đá bóng ở công viên' },
+            { kr: '매일 운동합니다', vi: 'Tập thể dục mỗi ngày' }
+          ]
+        },
+        {
+          root: '음 (Âm) · 악 (Nhạc) · 구 (Hữu — bạn)',
+          words: [
+            { kr: '음악', hv: 'Âm nhạc', vi: 'Âm nhạc' },
+            { kr: '친구', hv: 'Thân cựu', vi: 'Bạn bè' }
+          ],
+          chunks: [
+            { kr: '음악을 듣습니다', vi: 'Nghe nhạc' },
+            { kr: '시내에서 친구를 만납니다', vi: 'Gặp bạn ở trung tâm phố' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '좋아하다 ↔ 싫어하다', vi: 'Thích ↔ Ghét' },
+        { kr: '재미있다 ↔ 재미없다', vi: 'Thú vị ↔ Chán' },
+        { kr: '책을 읽다 / 노래', vi: 'Đọc sách / Bài hát' },
+        { kr: '먹다 / 마시다', vi: 'Ăn / Uống' },
+        { kr: '오늘 / 집 / 아주 / 정말', vi: 'Hôm nay / Nhà / Rất / Thực sự' },
+        { kr: '쇼핑하다 / 헬스클럽 / 빌딩', vi: 'Mua sắm / Phòng gym / Tòa nhà' }
+      ]
+    },
+    4: {
+      roots: [
+        {
+          root: '일 (Nhật — Ngày) · 요일 (Diệu nhật — Thứ)',
+          words: [
+            { kr: '월요일', hv: 'Nguyệt diệu nhật', vi: 'Thứ Hai' },
+            { kr: '화요일', hv: 'Hỏa diệu nhật', vi: 'Thứ Ba' },
+            { kr: '수요일', hv: 'Thủy diệu nhật', vi: 'Thứ Tư' },
+            { kr: '목요일', hv: 'Mộc diệu nhật', vi: 'Thứ Năm' },
+            { kr: '금요일', hv: 'Kim diệu nhật', vi: 'Thứ Sáu' },
+            { kr: '토요일', hv: 'Thổ diệu nhật', vi: 'Thứ Bảy' },
+            { kr: '일요일', hv: 'Nhật diệu nhật', vi: 'Chủ Nhật' },
+            { kr: '평일 / 매일', hv: 'Bình nhật / Mỗi nhật', vi: 'Ngày thường / Mỗi ngày' },
+            { kr: '생일', hv: 'Sinh nhật', vi: 'Ngày sinh nhật' }
+          ],
+          chunks: [
+            { kr: '토요일에 친구를 만납니다', vi: 'Thứ Bảy gặp bạn' },
+            { kr: '매일 한국어를 배웁니다', vi: 'Mỗi ngày học tiếng Hàn' }
+          ]
+        },
+        {
+          root: '주 (Chu — Tuần)',
+          words: [
+            { kr: '주말', hv: 'Chu mạt', vi: 'Cuối tuần' },
+            { kr: '지난주', hv: 'Qua + Chu', vi: 'Tuần trước' },
+            { kr: '이번 주', hv: 'Lần này + Chu', vi: 'Tuần này' },
+            { kr: '다음 주', hv: 'Sau + Chu', vi: 'Tuần sau' }
+          ],
+          chunks: [
+            { kr: '다음 주에 시험을 봅니다', vi: 'Tuần sau dự thi' },
+            { kr: '주말에 등산합니다', vi: 'Cuối tuần đi leo núi' }
+          ]
+        },
+        {
+          root: '시 (Thí) · 수 (Thụ) · 산 (Sơn) · 영 (Vịnh) · 공 (Không)',
+          words: [
+            { kr: '시험', hv: 'Thí nghiệm', vi: 'Kỳ thi, bài thi' },
+            { kr: '시험공부하다', hv: 'Thí nghiệm công phu', vi: 'Ôn thi' },
+            { kr: '수업', hv: 'Thụ nghiệp', vi: 'Tiết học, buổi học' },
+            { kr: '등산하다', hv: 'Đăng sơn', vi: 'Leo núi' },
+            { kr: '수영하다', hv: 'Thủy vịnh', vi: 'Bơi lội' },
+            { kr: '구경하다', hv: 'Cầu cảnh', vi: 'Ngắm cảnh, tham quan' },
+            { kr: '공항 / 도착하다', hv: 'Không cảng / Đáo trước', vi: 'Sân bay / Đến nơi' }
+          ],
+          chunks: [
+            { kr: '도서관에서 시험공부합니다', vi: 'Ôn thi ở thư viện' },
+            { kr: '공항에 도착합니다', vi: 'Đến sân bay' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '언제 / 몇 / 몇 월 / 며칠', vi: 'Khi nào / Mấy / Tháng mấy / Ngày mấy' },
+        { kr: '날마다', vi: 'Mỗi ngày (thuần Hàn = 매일)' },
+        { kr: '가르치다 ↔ 배우다', vi: 'Dạy ↔ Học' },
+        { kr: '아르바이트 / 파티', vi: 'Làm thêm / Bữa tiệc' }
+      ]
+    },
+    5: {
+      roots: [
+        {
+          root: '오 (Ngọ — 12h) · 일 (Nhật) · 식 (Thực) · 숙 (Túc)',
+          words: [
+            { kr: '오전', hv: 'Ngọ tiền', vi: 'Buổi sáng (AM)' },
+            { kr: '오후', hv: 'Ngọ hậu', vi: 'Buổi chiều (PM)' },
+            { kr: '일과', hv: 'Nhật khóa', vi: 'Công việc thường nhật' },
+            { kr: '식사하다', hv: 'Thực sự', vi: 'Dùng bữa, ăn cơm' },
+            { kr: '숙제하다', hv: 'Túc đề', vi: 'Làm bài tập về nhà' }
+          ],
+          chunks: [
+            { kr: '오전에 수업이 있어요', vi: 'Buổi sáng có tiết học' },
+            { kr: '집에서 숙제해요', vi: 'Làm bài tập ở nhà' }
+          ]
+        },
+        {
+          root: '근 (Cần — công việc) · 전 (Chuyển) · 시 (Thủy)',
+          words: [
+            { kr: '출근하다', hv: 'Xuất cần', vi: 'Đi làm' },
+            { kr: '퇴근하다', hv: 'Thoái cần', vi: 'Tan ca, hết giờ làm' },
+            { kr: '운전하다', hv: 'Vận chuyển', vi: 'Lái xe' },
+            { kr: '시작하다', hv: 'Thủy tác', vi: 'Bắt đầu' }
+          ],
+          chunks: [
+            { kr: '아침 8시에 출근해요', vi: '8 giờ sáng đi làm' },
+            { kr: '수업이 9시에 시작해요', vi: 'Tiết học bắt đầu lúc 9 giờ' }
+          ]
+        },
+        {
+          root: '방 (Phóng) · 휴 (Hưu) · 향 (Hương) · 통 (Thông)',
+          words: [
+            { kr: '방학', hv: 'Phóng học', vi: 'Kỳ nghỉ hè/đông (HS)' },
+            { kr: '휴가', hv: 'Hưu giả', vi: 'Kỳ nghỉ phép (đi làm)' },
+            { kr: '고향', hv: 'Cố hương', vi: 'Quê hương' },
+            { kr: '보통', hv: 'Phổ thông', vi: 'Thông thường, bình thường' }
+          ],
+          chunks: [
+            { kr: '휴가에 고향에 가요', vi: 'Nghỉ phép tôi về quê' },
+            { kr: '보통 7시에 일어나요', vi: 'Thường dậy lúc 7 giờ' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '새벽 → 아침 → 점심 → 저녁 → 밤', vi: 'Rạng sáng → Sáng → Trưa → Tối → Đêm' },
+        { kr: '하루', vi: 'Một ngày' },
+        { kr: '일어나다 ↔ 자다 (잠을 자다)', vi: 'Thức dậy ↔ Ngủ' },
+        { kr: '밥을 먹다 / 끝나다', vi: 'Ăn cơm / Kết thúc' },
+        { kr: '컴퓨터실 / 인터넷을 하다', vi: 'Phòng máy tính / Lướt mạng' }
+      ]
+    },
+    6: {
+      roots: [
+        {
+          root: '구 (Cầu — bóng) · 동 (Động)',
+          words: [
+            { kr: '운동', hv: 'Vận động', vi: 'Thể dục, thể thao' },
+            { kr: '농구', hv: 'Lung cầu', vi: 'Môn bóng rổ' },
+            { kr: '야구', hv: 'Dã cầu', vi: 'Môn bóng chày' },
+            { kr: '배구', hv: 'Bài cầu', vi: 'Môn bóng chuyền' }
+          ],
+          chunks: [
+            { kr: '친구와 농구를 해요', vi: 'Chơi bóng rổ cùng bạn' },
+            { kr: '야구를 좋아해요', vi: 'Thích bóng chày' }
+          ]
+        },
+        {
+          root: '장 (Trường) · 관 (Quán) · 가 (Giá/Ca) · 모 (Mạo)',
+          words: [
+            { kr: '시장', hv: 'Thị trường', vi: 'Chợ' },
+            { kr: '영화관', hv: 'Ảnh họa quán', vi: 'Rạp chiếu phim' },
+            { kr: '가격', hv: 'Giá cách', vi: 'Mức giá, giá thành' },
+            { kr: '가수', hv: 'Ca thủ', vi: 'Ca sĩ' },
+            { kr: '모자', hv: 'Mạo tử', vi: 'Mũ, nón' },
+            { kr: '주말', hv: 'Chu mạt', vi: 'Cuối tuần' }
+          ],
+          chunks: [
+            { kr: '시장에서 모자를 샀어요', vi: 'Đã mua mũ ở chợ' },
+            { kr: '가격이 아주 싸요', vi: 'Giá rất rẻ' }
+          ]
+        },
+        {
+          root: '소 (Tảo — quét) · 곤 (Khốn — mệt) · 면 (Miến)',
+          words: [
+            { kr: '청소하다', hv: 'Thanh tảo', vi: 'Dọn dẹp, quét dọn' },
+            { kr: '피곤하다', hv: 'Bì khốn', vi: 'Mệt mỏi' },
+            { kr: '라면', hv: 'Lạp miến', vi: 'Mì gói, mì tôm' }
+          ],
+          chunks: [
+            { kr: '주말에 방을 청소했어요', vi: 'Cuối tuần đã dọn phòng' },
+            { kr: '어제 아주 피곤했어요', vi: 'Hôm qua rất mệt' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '일찍 ↔ 늦게', vi: 'Sớm ↔ Muộn' },
+        { kr: '싸다 ↔ 비싸다', vi: 'Rẻ ↔ Đắt' },
+        { kr: '치마 / 바지 / 옷 / 값', vi: 'Váy / Quần / Quần áo / Giá cả' },
+        { kr: '빨래하다 / 김밥 / 강아지', vi: 'Giặt giũ / Cơm cuộn / Cún con' },
+        { kr: '노래하다 / 춤을 추다 / 잘 보내다', vi: 'Ca hát / Nhảy múa / Trải qua vui vẻ' },
+        { kr: '테니스 / 배드민턴', vi: 'Quần vợt / Cầu lông' }
+      ]
+    },
+    7: {
+      roots: [
+        {
+          root: 'Đơn vị đếm gốc Hán-Hàn',
+          words: [
+            { kr: '명', hv: 'Danh', vi: 'Người (đếm người thường)' },
+            { kr: '병', hv: 'Bình', vi: 'Chai, bình' },
+            { kr: '잔', hv: 'Trản', vi: 'Tách, ly, chén' },
+            { kr: '권', hv: 'Quyển', vi: 'Quyển, cuốn (sách)' },
+            { kr: '대', hv: 'Đài', vi: 'Chiếc (máy móc, xe)' },
+            { kr: '장', hv: 'Trương', vi: 'Tờ, tấm, vé' },
+            { kr: '원 / 동', hv: 'Nguyên / Đồng', vi: 'Won (Hàn) / Đồng (VN)' }
+          ],
+          chunks: [
+            { kr: '물 두 병 주세요', vi: 'Cho tôi 2 chai nước' },
+            { kr: '소설책 한 권을 샀어요', vi: 'Đã mua 1 quyển tiểu thuyết' }
+          ]
+        },
+        {
+          root: '주 (Chủ) · 화 (Giày) · 설 (Thuyết) · 장 (Tàng) · 색 (Sắc)',
+          words: [
+            { kr: '주인', hv: 'Chủ nhân', vi: 'Chủ cửa hàng, chủ nhà' },
+            { kr: '운동화', hv: 'Vận động ngoa', vi: 'Giày thể thao' },
+            { kr: '소설책', hv: 'Tiểu thuyết sách', vi: 'Sách tiểu thuyết' },
+            { kr: '냉장고', hv: 'Lãnh tàng khố', vi: 'Tủ lạnh' },
+            { kr: '색상 / 색깔', hv: 'Sắc tương', vi: 'Màu sắc' },
+            { kr: '사과 / 귤', hv: 'Sa quả / Quýt', vi: 'Quả táo / Quả quýt' }
+          ],
+          chunks: [
+            { kr: '운동화 한 켤레 사고 싶어요', vi: 'Muốn mua 1 đôi giày thể thao' },
+            { kr: '사과 세 개에 오천 원이에요', vi: '3 quả táo 5.000 won' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '사다 ↔ 팔다', vi: 'Mua ↔ Bán' },
+        { kr: '가볍다 ↔ 무겁다', vi: 'Nhẹ ↔ Nặng' },
+        { kr: '좁다 ↔ 넓다', vi: 'Hẹp ↔ Rộng' },
+        { kr: '크다 ↔ 작다', vi: 'To ↔ Nhỏ' },
+        { kr: '개 / 분 / 마리 / 벌 / 켤레 / 송이', vi: 'Đơn vị Thuần Hàn (cái/vị/con/bộ/đôi/bông)' },
+        { kr: '손님 / 얼마 / 신발 / 구두', vi: 'Khách hàng / Bao nhiêu / Giày dép / Giày da' },
+        { kr: '쇼핑 / 텔레비전 / 노트북 / 카메라 / 디자인', vi: 'Từ mượn mua sắm & đồ điện tử' }
+      ]
+    },
+    8: {
+      roots: [
+        {
+          root: '식 (Thực) · 생 (Sinh) · 찬 (Soạn) · 유 (Nhũ) · 차 (Trà)',
+          words: [
+            { kr: '음식', hv: 'Ẩm thực', vi: 'Thức ăn, món ăn' },
+            { kr: '식당', hv: 'Thực đường', vi: 'Nhà hàng, quán ăn' },
+            { kr: '생선', hv: 'Sinh tiên', vi: 'Con cá (để ăn)' },
+            { kr: '반찬', hv: 'Phạn soạn', vi: 'Món ăn kèm (panchan)' },
+            { kr: '우유', hv: 'Ngưu nhũ', vi: 'Sữa tươi' },
+            { kr: '차', hv: 'Trà', vi: 'Nước trà' }
+          ],
+          chunks: [
+            { kr: '한국 음식이 아주 맛있어요', vi: 'Món ăn Hàn rất ngon' },
+            { kr: '반찬 좀 더 주세요', vi: 'Cho tôi thêm chút món ăn kèm' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '맛있다 ↔ 맛없다', vi: 'Ngon ↔ Dở, không ngon' },
+        { kr: '밥 / 국 / 찌개 / 김치 / 국수', vi: 'Cơm / Canh / Canh hầm / Kim chi / Mì' },
+        { kr: '비빔밥 / 불고기', vi: 'Cơm trộn / Thịt bò xào nướng Bulgogi' },
+        { kr: '고기 / 닭고기 / 소고기 / 돼지고기', vi: 'Thịt / Thịt gà / Thịt bò / Thịt lợn' },
+        { kr: '물 / 조금 (좀)', vi: 'Nước uống / Một chút' },
+        { kr: '어서 오세요 / 앉으세요 / 주세요 / 잠깐만 기다리세요', vi: 'Cụm giao tiếp tại nhà hàng' },
+        { kr: '메뉴 / 콜라 / 빵 / 커피 / 사이다 / 포', vi: 'Thực đơn / Cola / Bánh mì / Cà phê / Nước ngọt / Phở' }
+      ]
+    },
+    9: {
+      roots: [
+        {
+          root: '실 (Thất) · 방 (Phòng) · 숙 (Túc — ở trọ) · 문 (Môn)',
+          words: [
+            { kr: '방', hv: 'Phòng', vi: 'Căn phòng' },
+            { kr: '거실', hv: 'Cư thất', vi: 'Phòng khách' },
+            { kr: '화장실', hv: 'Hóa trang thất', vi: 'Nhà vệ sinh' },
+            { kr: '기숙사', hv: 'Ký túc xá', vi: 'Ký túc xá' },
+            { kr: '하숙집', hv: 'Hạ túc + Nhà', vi: 'Nhà trọ bao ăn' },
+            { kr: '자취집', hv: 'Tự xuy + Nhà', vi: 'Nhà trọ tự nấu ăn' },
+            { kr: '문 / 창문', hv: 'Môn / Song môn', vi: 'Cửa chính / Cửa sổ' }
+          ],
+          chunks: [
+            { kr: '대학교 기숙사에 살아요', vi: 'Sống ở ký túc xá đại học' },
+            { kr: '거실이 넓고 깨끗해요', vi: 'Phòng khách rộng và sạch sẽ' }
+          ]
+        },
+        {
+          root: '편 (Tiện) · 근 (Cận) · 중 (Trung) · 조 (Tĩnh)',
+          words: [
+            { kr: '편리하다', hv: 'Tiện lợi', vi: 'Tiện lợi' },
+            { kr: '불편하다', hv: 'Bất tiện', vi: 'Bất tiện' },
+            { kr: '근처', hv: 'Cận xứ', vi: 'Gần đây, lân cận' },
+            { kr: '중간', hv: 'Trung gian', vi: 'Ở chính giữa' },
+            { kr: '조용하다', hv: 'Tĩnh (yên)', vi: 'Yên tĩnh' }
+          ],
+          chunks: [
+            { kr: '학교 근처에 집이 있어요', vi: 'Có nhà ở gần trường' },
+            { kr: '생활이 아주 편리해요', vi: 'Sinh hoạt rất tiện lợi' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '위 ↔ 아래 / 밑', vi: 'Trên ↔ Dưới / Đáy' },
+        { kr: '앞 ↔ 뒤', vi: 'Trước ↔ Sau' },
+        { kr: '안 ↔ 밖', vi: 'Trong ↔ Ngoài' },
+        { kr: '오른쪽 ↔ 왼쪽', vi: 'Bên phải ↔ Bên trái' },
+        { kr: '옆 / 사이 / 가운데 / 건너편', vi: 'Bên cạnh / Ở giữa / Chính giữa / Đối diện' },
+        { kr: '가깝다 ↔ 멀다', vi: 'Gần ↔ Xa' },
+        { kr: '깨끗하다 ↔ 더럽다', vi: 'Sạch sẽ ↔ Bẩn' },
+        { kr: '조용하다 ↔ 시끄럽다', vi: 'Yên tĩnh ↔ Ồn ào' },
+        { kr: '집 / 부엌', vi: 'Nhà / Nhà bếp' }
+      ]
+    },
+    10: {
+      roots: [
+        {
+          root: '족 (Tộc — Gia đình) · 진 (Chân) · 친 (Thân)',
+          words: [
+            { kr: '가족', hv: 'Gia tộc', vi: 'Gia đình' },
+            { kr: '가족사진', hv: 'Gia tộc tả chân', vi: 'Ảnh gia đình' },
+            { kr: '대가족', hv: 'Đại gia tộc', vi: 'Đại gia đình' },
+            { kr: '핵가족', hv: 'Hạch gia tộc', vi: 'Gia đình hạt nhân' },
+            { kr: '친척', hv: 'Thân thích', vi: 'Họ hàng, bà con' }
+          ],
+          chunks: [
+            { kr: '우리 가족은 대가족이에요', vi: 'Nhà tôi là đại gia đình' },
+            { kr: '가족사진 좀 보세요', vi: 'Hãy xem ảnh gia đình mình' }
+          ]
+        },
+        {
+          root: '부 (Phụ) · 모 (Mẫu) · 형 (Huynh) · 생 (Sinh) · 촌 (Thốn)',
+          words: [
+            { kr: '부모님', hv: 'Phụ mẫu', vi: 'Bố mẹ, phụ huynh' },
+            { kr: '형', hv: 'Huynh', vi: 'Anh trai (nam gọi)' },
+            { kr: '남동생', hv: 'Nam đồng sinh', vi: 'Em trai' },
+            { kr: '여동생', hv: 'Nữ đồng sinh', vi: 'Em gái' },
+            { kr: '삼촌', hv: 'Tam thốn', vi: 'Chú, bác, cậu (chưa cưới)' },
+            { kr: '고모 / 고모부', hv: 'Cô mẫu / Cô mẫu phụ', vi: 'Cô / Chú dượng (nội)' },
+            { kr: '이모 / 이모부', hv: 'Di mẫu / Di mẫu phụ', vi: 'Dì / Chú dượng (ngoại)' }
+          ],
+          chunks: [
+            { kr: '부모님께서는 회사에 다니십니다', vi: 'Bố mẹ tôi đều đi làm công ty' }
+          ]
+        },
+        {
+          root: 'Kính ngữ & Hôn lễ Hán-Hàn',
+          words: [
+            { kr: '성함', hv: 'Tính hàm', vi: 'Quý danh (kính ngữ 이름)' },
+            { kr: '연세', hv: 'Niên tuế', vi: 'Tuổi tác (kính ngữ 나이)' },
+            { kr: '세', hv: 'Tuế', vi: 'Tuổi (đi số Hán-Hàn)' },
+            { kr: '결혼식', hv: 'Kết hôn thức', vi: 'Đám cưới, lễ kết hôn' }
+          ],
+          chunks: [
+            { kr: '연세가 어떻게 되세요?', vi: 'Bác/ông/bà bao nhiêu tuổi ạ?' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '할아버지 / 할머니', vi: 'Ông / Bà' },
+        { kr: '아버지 (아빠) / 어머니 (엄마)', vi: 'Bố / Mẹ' },
+        { kr: '오빠 / 누나 / 언니', vi: 'Anh trai (nữ gọi) / Chị (nam) / Chị (nữ)' },
+        { kr: '외아들 / 외동딸 / 살', vi: 'Con trai một / Con gái một / Tuổi (thuần Hàn)' },
+        { kr: '큰아버지 / 큰어머니', vi: 'Bác trai / Bác gái' },
+        { kr: '계시다 / 드시다 / 주무시다 / 말씀하시다 / 돌아가시다', vi: '5 động từ kính ngữ đặc biệt' }
+      ]
+    },
+    11: {
+      roots: [
+        {
+          root: '기 (Khí) · 온 (Ôn) · 도 (Độ) · 영 (Linh — 0°C)',
+          words: [
+            { kr: '기온', hv: 'Khí ôn', vi: 'Nhiệt độ không khí' },
+            { kr: '도', hv: 'Độ', vi: 'Độ (°C)' },
+            { kr: '영상', hv: 'Linh thượng', vi: 'Độ dương (trên 0°C)' },
+            { kr: '영하', hv: 'Linh hạ', vi: 'Độ âm (dưới 0°C)' }
+          ],
+          chunks: [
+            { kr: '오늘은 영하 5도예요', vi: 'Hôm nay âm 5 độ' },
+            { kr: '기온이 아주 높아요', vi: 'Nhiệt độ rất cao' }
+          ]
+        },
+        {
+          root: '계 (Quý) · 풍 (Phong) · 수 (Thủy) · 장 (Trường)',
+          words: [
+            { kr: '계절', hv: 'Quý tiết', vi: 'Mùa trong năm' },
+            { kr: '단풍', hv: 'Đan phong', vi: 'Lá đỏ mùa thu' },
+            { kr: '호수', hv: 'Hồ thủy', vi: 'Hồ nước' },
+            { kr: '스키장', hv: 'Ski + Trường', vi: 'Khu trượt tuyết' }
+          ],
+          chunks: [
+            { kr: '겨울에 스키장에 갈 거예요', vi: 'Mùa đông sẽ đi khu trượt tuyết' },
+            { kr: '가을 단풍이 예뻐요', vi: 'Lá đỏ mùa thu đẹp' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '봄 → 여름 → 가을 → 겨울', vi: 'Xuân → Hè → Thu → Đông' },
+        { kr: '따뜻하다 ↔ 쌀쌀하다', vi: 'Ấm áp ↔ Se lạnh' },
+        { kr: '덥다 ↔ 춥다 / 시원하다', vi: 'Nóng ↔ Lạnh / Mát mẻ' },
+        { kr: '맑다 ↔ 흐리다', vi: 'Quang đãng ↔ Âm u' },
+        { kr: '비가 오다 / 눈이 오다 / 바람이 불다', vi: 'Mưa rơi / Tuyết rơi / Gió thổi' },
+        { kr: '날씨 / 구름 / 안개 / 바다', vi: 'Thời tiết / Mây / Sương mù / Biển' }
+      ]
+    },
+    12: {
+      roots: [
+        {
+          root: '전 (Điện) · 화 (Thoại) · 번 (Phiên) · 호 (Hiệu)',
+          words: [
+            { kr: '전화', hv: 'Điện thoại', vi: 'Điện thoại, cuộc gọi' },
+            { kr: '휴대전화', hv: 'Huề đới điện thoại', vi: 'Điện thoại di động' },
+            { kr: '공중전화', hv: 'Công chúng điện thoại', vi: 'Điện thoại công cộng' },
+            { kr: '국제전화', hv: 'Quốc tế điện thoại', vi: 'Điện thoại quốc tế' },
+            { kr: '전화번호', hv: 'Điện thoại phiên hiệu', vi: 'Số điện thoại' },
+            { kr: '통화 중이다', hv: 'Thông thoại trung', vi: 'Đang bận máy' }
+          ],
+          chunks: [
+            { kr: '전화를 걸다 / 받다 / 끊다', vi: 'Gọi / nghe / cúp máy' },
+            { kr: '전화번호가 몇 번이에요?', vi: 'Số điện thoại là mấy vậy?' }
+          ]
+        },
+        {
+          root: '연 (Liên) · 락 (Lạc) · 문 (Văn) · 용 (Dụng) · 금 (Kim)',
+          words: [
+            { kr: '연락처', hv: 'Liên lạc xứ', vi: 'Thông tin liên lạc' },
+            { kr: '문자메시지', hv: 'Văn tự + Message', vi: 'Tin nhắn văn bản (SMS)' },
+            { kr: '요금', hv: 'Liệu kim', vi: 'Cước phí, giá cước' },
+            { kr: '이용하다', hv: 'Lợi dụng', vi: 'Sử dụng, dùng' }
+          ],
+          chunks: [
+            { kr: '친구한테 문자를 보내요', vi: 'Gửi tin nhắn cho bạn' },
+            { kr: '공중전화를 이용해요', vi: 'Sử dụng điện thoại công cộng' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '여보세요', vi: 'A-lô! (khi nghe điện thoại)' },
+        { kr: '전화를 바꾸다 / 바꿔 주다', vi: 'Chuyển máy / Chuyển máy giúp' },
+        { kr: '잘못 걸었습니다', vi: 'Bạn gọi nhầm số rồi ạ' },
+        { kr: '휴대폰 / 메시지', vi: 'Điện thoại di động / Tin nhắn' }
+      ]
+    },
+    13: {
+      roots: [
+        {
+          root: '생 (Sinh) · 축 (Chúc) · 초 (Chiêu) · 선 (Tặng)',
+          words: [
+            { kr: '생일', hv: 'Sinh nhật', vi: 'Ngày sinh nhật' },
+            { kr: '생신', hv: 'Sinh thần', vi: 'Sinh nhật (kính ngữ)' },
+            { kr: '생일 축하합니다', hv: 'Sinh nhật chúc hạ', vi: 'Chúc mừng sinh nhật' },
+            { kr: '축하 카드', hv: 'Chúc hạ + Card', vi: 'Thiệp chúc mừng' },
+            { kr: '초대하다', hv: 'Chiêu đãi', vi: 'Mời, mời dự tiệc' },
+            { kr: '선물', hv: 'Tặng vật', vi: 'Món quà, quà tặng' }
+          ],
+          chunks: [
+            { kr: '생일 파티에 초대해요', vi: 'Mời đến tiệc sinh nhật' },
+            { kr: '선물을 주다 / 받다', vi: 'Tặng quà / Nhận quà' }
+          ]
+        },
+        {
+          root: '갑 (Giáp) · 순 (Tuần) · 금 (Kim) · 지 (Chỉ) · 식 (Thực)',
+          words: [
+            { kr: '환갑 / 회갑', hv: 'Hoàn/Hồi giáp', vi: 'Lễ mừng thọ 60 tuổi' },
+            { kr: '칠순', hv: 'Thất tuần', vi: 'Lễ mừng thọ 70 tuổi' },
+            { kr: '반지', hv: 'Bàn chỉ', vi: 'Chiếc nhẫn' },
+            { kr: '금반지', hv: 'Kim bàn chỉ', vi: 'Nhẫn vàng (quà thôi nôi)' },
+            { kr: '장미꽃', hv: 'Tường vi + Hoa', vi: 'Hoa hồng' },
+            { kr: '이탈리아 식당', hv: 'Ý + Thực đường', vi: 'Nhà hàng Ý' }
+          ],
+          chunks: [
+            { kr: '아기에게 금반지를 줘요', vi: 'Tặng nhẫn vàng cho em bé' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '첫 번째 생일 / 돌', vi: 'Thôi nôi, sinh nhật tròn 1 tuổi' },
+        { kr: '꽃 / 초대를 받다', vi: 'Bông hoa / Được mời' },
+        { kr: '노래를 부르다 / 기쁘다', vi: 'Hát bài hát / Vui mừng' },
+        { kr: '파티 / 카드 / 뷔페 / 스파게티', vi: 'Tiệc / Thiệp / Tiệc buffet / Mì Ý' }
+      ]
+    },
+    14: {
+      roots: [
+        {
+          root: '취 (Thú) · 특 (Đặc) · 독 (Độc) · 문 (Văn) · 가 (Ca)',
+          words: [
+            { kr: '취미', hv: 'Thú vị', vi: 'Sở thích' },
+            { kr: '특기', hv: 'Đặc kỹ', vi: 'Sở trường, năng khiếu' },
+            { kr: '독서', hv: 'Độc thư', vi: 'Việc đọc sách' },
+            { kr: '문화', hv: 'Văn hóa', vi: 'Văn hóa' },
+            { kr: '가요', hv: 'Ca dao', vi: 'Nhạc trẻ, ca khúc đại chúng' }
+          ],
+          chunks: [
+            { kr: '제 취미는 독서예요', vi: 'Sở thích của tôi là đọc sách' },
+            { kr: '한국 문화를 알고 싶어요', vi: 'Muốn hiểu về văn hóa Hàn' }
+          ]
+        },
+        {
+          root: '사 (Tả) · 경 (Cảnh/Cạnh) · 구 (Cầu) · 방 (Phòng)',
+          words: [
+            { kr: '사진', hv: 'Tả chân', vi: 'Bức ảnh, tấm hình' },
+            { kr: '경치', hv: 'Cảnh trí', vi: 'Phong cảnh' },
+            { kr: '운동경기', hv: 'Vận động cạnh kỹ', vi: 'Trận đấu thể thao' },
+            { kr: '야구', hv: 'Dã cầu', vi: 'Môn bóng chày' },
+            { kr: '노래방', hv: 'Hát + Phòng', vi: 'Phòng karaoke' }
+          ],
+          chunks: [
+            { kr: '사진을 찍을 수 있어요', vi: 'Có thể chụp ảnh' },
+            { kr: '노래방에서 가요를 불러요', vi: 'Hát nhạc trẻ ở quán karaoke' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '항상 (언제나) → 자주 → 가끔', vi: 'Luôn luôn → Thường xuyên → Thỉnh thoảng' },
+        { kr: '배드민턴 / 테니스 / 피아노 / 기타를 치다', vi: 'Động từ 치다 cho môn vợt & nhạc cụ' },
+        { kr: '사진을 찍다 / 동아리', vi: 'Chụp ảnh / Câu lạc bộ' },
+        { kr: '카메라 / 디지털카메라', vi: 'Máy ảnh / Máy ảnh kỹ thuật số' }
+      ]
+    },
+    15: {
+      roots: [
+        {
+          root: '교 (Giao) · 차 (Xa — xe) · 역 (Dịch — ga) · 철 (Thiết)',
+          words: [
+            { kr: '교통', hv: 'Giao thông', vi: 'Giao thông' },
+            { kr: '교통사고', hv: 'Giao thông sự cố', vi: 'Tai nạn giao thông' },
+            { kr: '기차 / 기차역', hv: 'Khí xa / Dịch', vi: 'Tàu hỏa / Ga tàu hỏa' },
+            { kr: '지하철 / 지하철역', hv: 'Địa hạ thiết / Dịch', vi: 'Tàu điện ngầm / Ga tàu điện' },
+            { kr: '자전거', hv: 'Tự chuyển xa', vi: 'Xe đạp' },
+            { kr: '비행기', hv: 'Phi hành cơ', vi: 'Máy bay' },
+            { kr: '버스 정류장', hv: 'Bus + Đình lưu trường', vi: 'Trạm xe buýt' }
+          ],
+          chunks: [
+            { kr: '지하철역에서 갈아타요', vi: 'Đổi tuyến ở ga tàu điện ngầm' },
+            { kr: '자전거로 학교에 가요', vi: 'Đi học bằng xe đạp' }
+          ]
+        },
+        {
+          root: '시 (Thời) · 분 (Phút) · 지 (Trì — muộn)',
+          words: [
+            { kr: '시간', hv: 'Thời gian', vi: 'Thời gian, tiếng đồng hồ' },
+            { kr: '분', hv: 'Phân', vi: 'Phút' },
+            { kr: '지각하다', hv: 'Trì giác', vi: 'Đi muộn, đến trễ' }
+          ],
+          chunks: [
+            { kr: '집에서 회사까지 20분 걸려요', vi: 'Từ nhà đến công ty mất 20 phút' },
+            { kr: '길이 막혀서 지각했어요', vi: 'Vì tắc đường nên đi muộn' }
+          ]
+        }
+      ],
+      native: [
+        { kr: '타다 ↔ 내리다 ↔ 갈아타다', vi: 'Lên xe ↔ Xuống xe ↔ Đổi tuyến' },
+        { kr: '걸어가다 ↔ 걸어오다', vi: 'Đi bộ đi ↔ Đi bộ đến' },
+        { kr: '걸리다 / 얼마나 걸려요?', vi: 'Mất thời gian / Mất bao lâu?' },
+        { kr: '길 / 길이 막히다 / 사고가 나다', vi: 'Đường / Kẹt xe / Xảy ra tai nạn' },
+        { kr: '배 / 버스 / 택시 / 오토바이', vi: 'Thuyền / Xe buýt / Taxi / Xe máy' }
+      ]
+    }
+  };
 
   // Pronunciation Bank (Dạng 2)
   const PRONUNCIATION_BANK = [
@@ -2033,6 +3673,7 @@
      ========================================================================== */
   // Module 1 State
   let m1SubTab = 'cards';
+  let m1HanjaScope = 'lesson';
   let m1Idx = 0;
   let m1Flipped = false;
   let m1Match = null;
@@ -2142,45 +3783,130 @@
         </div>
       `;
     } else {
-      bodyHtml = `
-        <div class="card">
-          <h3 style="font-size:15.5px;font-weight:800;margin-bottom:4px;">🌳 Tra cứu 14 Gốc Hán-Hàn cốt lõi</h3>
-          <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Bấm vào từng từ để nghe phát âm bản xứ và nhớ theo cụm cố định.</p>
-          <div class="grid-2">
-            ${HANJA_ROOTS.map(r => `
-              <div style="padding:14px;border-radius:13px;background:#F8FAFC;border:1px solid var(--border);">
-                <div style="font-size:14px;font-weight:800;color:var(--blue-dark);margin-bottom:8px;">${escHtml(r.root)}</div>
-                <div class="row-wrap mb-2">
-                  ${r.words.map(w => `<button type="button" class="btn btn-white btn-sm kr" data-speak="${escHtml(w)}">🔊 ${escHtml(w)}</button>`).join('')}
-                </div>
-                <div style="font-size:12px;color:#065F46;background:var(--green-soft);border:1px solid var(--green-border);padding:6px 10px;border-radius:9px;">
-                  <b>Cụm nhớ nhanh:</b> ${escHtml(r.chunks.join(' · '))}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
+      const curL = getCurrentLesson();
+      const lData = LESSON_HANJA_MAP[curL.id];
 
-        <div class="card">
-          <h3 style="font-size:15.5px;font-weight:800;margin-bottom:12px;">🌿 4 Hệ thống Thuần Hàn & Kính ngữ</h3>
-          <div class="grid-2">
-            ${NATIVE_SYSTEMS.map(sys => `
-              <div style="padding:14px;border-radius:13px;background:var(--green-soft);border:1px solid var(--green-border);">
-                <div style="font-size:13.5px;font-weight:800;color:var(--green-dark);margin-bottom:8px;">${escHtml(sys.title)}</div>
-                <div class="row-wrap">
-                  ${sys.items.map(it => `<button type="button" class="btn btn-white btn-sm kr" data-speak="${escHtml(it.replace(/[↔→]/g, ', '))}">${escHtml(it)}</button>`).join('')}
-                </div>
-              </div>
-            `).join('')}
+      const scopeToggleHtml = `
+        <div class="card between" style="padding:12px 16px;">
+          <div class="row-wrap">
+            <button type="button" class="btn btn-sm ${m1HanjaScope === 'lesson' ? 'btn-blue' : 'btn-gray'}" data-action="m1-hanja-scope" data-scope="lesson">
+              📘 Gốc Hán-Hàn Bài ${curL.id}: ${escHtml(curL.title)}
+            </button>
+            <button type="button" class="btn btn-sm ${m1HanjaScope === 'all' ? 'btn-green' : 'btn-gray'}" data-action="m1-hanja-scope" data-scope="all">
+              🌐 Tổng hợp toàn khóa (14 gốc chung)
+            </button>
           </div>
+          <span style="font-size:12.5px;font-weight:600;color:var(--muted);">Áp dụng phương pháp Gốc Hán-Hàn + Cụm từ trực tiếp vào từng bài</span>
         </div>
       `;
+
+      if (m1HanjaScope === 'lesson' && lData) {
+        bodyHtml = `
+          ${scopeToggleHtml}
+          <div class="card">
+            <h3 style="font-size:18px;font-weight:800;margin-bottom:6px;">🌳 Gốc Hán-Hàn & Cụm từ — Bài ${curL.id}: ${escHtml(curL.title)}</h3>
+            <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Lọc toàn bộ từ gốc Hán-Hàn của <b>Bài ${curL.id}</b> theo âm Hán-Việt + cụm câu ngắn. Bấm vào từng thẻ để nghe phát âm bản xứ.</p>
+            <div class="hanja-grid">
+              ${lData.roots.map(r => `
+                <div class="hanja-card">
+                  <div class="hanja-root-title">${escHtml(r.root)}</div>
+                  <div class="hanja-chips">
+                    ${r.words.map(w => `
+                      <button type="button" class="hanja-chip" data-speak="${escHtml(w.kr.replace(/\//g, ', '))}" title="Bấm để nghe phát âm">
+                        <span class="hanja-chip-kr kr">🔊 ${escHtml(w.kr)}</span>
+                        <span class="hanja-chip-hv">Hán-Việt: ${escHtml(w.hv)}</span>
+                        <span class="hanja-chip-vi">${escHtml(w.vi)}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                  <div class="hanja-chunk-box">
+                    <div style="font-weight:800;font-size:13px;">💡 Cụm từ (Chunking) Bài ${curL.id}:</div>
+                    ${r.chunks.map(c => `
+                      <div class="hanja-chunk-item">
+                        <button type="button" class="hanja-chunk-btn kr" data-speak="${escHtml(c.kr.replace(/\//g, ', '))}">🔊 ${escHtml(c.kr)}</button>
+                        <span style="font-weight:600;color:#065F46;">— ${escHtml(c.vi)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:18px;font-weight:800;margin-bottom:6px;">🌿 Từ Thuần Hàn, Cặp đối lập & Cụm giao tiếp — Bài ${curL.id}</h3>
+            <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">Các từ còn lại trong <b>Bài ${curL.id}</b> (không thuộc gốc Hán-Hàn) được gom theo cặp đối lập & nhóm chức năng để nhớ nhanh.</p>
+            <div class="native-card">
+              <div class="hanja-chips">
+                ${lData.native.map(it => `
+                  <button type="button" class="hanja-chip" data-speak="${escHtml(it.kr.replace(/[↔→/()]/g, ', '))}" title="Bấm để nghe phát âm">
+                    <span class="hanja-chip-kr kr">🔊 ${escHtml(it.kr)}</span>
+                    <span class="hanja-chip-vi">${escHtml(it.vi)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          ${scopeToggleHtml}
+          <div class="card">
+            <h3 style="font-size:18px;font-weight:800;margin-bottom:6px;">🌳 Tổng hợp 14 Gốc Hán-Hàn cốt lõi (Toàn khóa Bài 1 → 15)</h3>
+            <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Bấm vào từng thẻ từ hoặc cụm câu để nghe phát âm bản xứ kèm nghĩa tiếng Việt rõ ràng.</p>
+            <div class="hanja-grid">
+              ${HANJA_ROOTS.map(r => `
+                <div class="hanja-card">
+                  <div class="hanja-root-title">${escHtml(r.root)}</div>
+                  <div class="hanja-chips">
+                    ${r.words.map(w => `
+                      <button type="button" class="hanja-chip" data-speak="${escHtml(w.kr)}" title="Bấm để nghe phát âm">
+                        <span class="hanja-chip-kr kr">🔊 ${escHtml(w.kr)}</span>
+                        <span class="hanja-chip-vi">${escHtml(w.vi)}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                  <div class="hanja-chunk-box">
+                    <div style="font-weight:800;font-size:13px;">💡 Cụm nhớ nhanh:</div>
+                    ${r.chunks.map(c => `
+                      <div class="hanja-chunk-item">
+                        <button type="button" class="hanja-chunk-btn kr" data-speak="${escHtml(c.kr.replace(/\//g, ', '))}">🔊 ${escHtml(c.kr)}</button>
+                        <span style="font-weight:600;color:#065F46;">— ${escHtml(c.vi)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:18px;font-weight:800;margin-bottom:6px;">🌿 4 Hệ thống Thuần Hàn & Kính ngữ (Toàn khóa)</h3>
+            <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Bấm vào từng thẻ để nghe cách đọc cặp từ đối lập, đơn vị đếm và kính ngữ.</p>
+            <div class="hanja-grid">
+              ${NATIVE_SYSTEMS.map(sys => `
+                <div class="native-card">
+                  <div class="native-title">${escHtml(sys.title)}</div>
+                  <div class="hanja-chips">
+                    ${sys.items.map(it => `
+                      <button type="button" class="hanja-chip" data-speak="${escHtml(it.kr.replace(/[↔→/]/g, ', '))}" title="Bấm để nghe phát âm">
+                        <span class="hanja-chip-kr kr">🔊 ${escHtml(it.kr)}</span>
+                        <span class="hanja-chip-vi">${escHtml(it.vi)}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
     }
 
     container.innerHTML = `
       <div class="pill-switch">
         <button type="button" class="btn btn-sm ${m1SubTab === 'cards' ? 'btn-blue' : ''}" data-action="m1-subtab" data-tab="cards">1A. Flashcard & Ghép cặp</button>
-        <button type="button" class="btn btn-sm ${m1SubTab === 'hanja' ? 'btn-green' : ''}" data-action="m1-subtab" data-tab="hanja">1B. 14 Gốc Hán-Hàn & Thuần Hàn</button>
+        <button type="button" class="btn btn-sm ${m1SubTab === 'hanja' ? 'btn-green' : ''}" data-action="m1-subtab" data-tab="hanja">1B. Gốc Hán-Hàn & Cụm từ (Bài ${state.lessonId})</button>
       </div>
       ${bodyHtml}
     `;
@@ -2997,6 +4723,11 @@
       /* Module 1 */
       case 'm1-subtab': {
         m1SubTab = actEl.dataset.tab;
+        renderCurrentModule();
+        break;
+      }
+      case 'm1-hanja-scope': {
+        m1HanjaScope = actEl.dataset.scope;
         renderCurrentModule();
         break;
       }
